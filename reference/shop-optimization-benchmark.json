@@ -1,0 +1,10 @@
+[
+  {
+    "version": "uploaded",
+    "result": "{\"variantCalls\":56,\"stockCount\":0,\"onlyBookTags\":true}"
+  },
+  {
+    "version": "updated",
+    "result": "{\"variantCalls\":0,\"stockCount\":0,\"onlyBookTags\":true}"
+  }
+]

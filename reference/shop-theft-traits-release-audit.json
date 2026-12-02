@@ -1,0 +1,27 @@
+{
+  "source": "fantasy-game (3).zip",
+  "existingContentUnchanged": true,
+  "addedTraits": [
+    "goodFirstImpression",
+    "philosophy",
+    "kleptomania",
+    "homesickness",
+    "wanderlust"
+  ],
+  "testPassed": 100,
+  "testTotal": 109,
+  "preExistingFailures": [
+    "camp-simple-cooking.test.cjs",
+    "cooking-engine.test.cjs",
+    "cooking-interface.test.cjs",
+    "food-life.test.cjs",
+    "furry-common-equipment.test.cjs",
+    "kitchen-purchase.test.cjs",
+    "recipe-names.test.cjs",
+    "recipes-500.test.cjs",
+    "prose-stability.test.cjs"
+  ],
+  "newRegressions": [],
+  "extraProposedTraitsImplemented": false,
+  "browserVisualReview": false
+}

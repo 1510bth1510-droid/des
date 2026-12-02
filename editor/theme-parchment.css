@@ -1,0 +1,40 @@
+:root{color-scheme:light;--bg:#e9e0ca;--panel:#fff9eb;--line:#b9a47a;--muted:#494235;--text:#111;--accent:#a28345}
+body :where(*){background-color:transparent!important;background-image:none!important}
+body{background:var(--bg)!important;color:#111!important}
+body *{color:#111!important;text-shadow:none!important}
+.top,nav,aside,main,section,article,.panel,.card,.field,.object-editor,.array-editor,dialog{background-color:#fff9eb!important;border-color:#b9a47a!important}
+button{background-color:#eee0c0!important;border-color:#9e814c!important}button:hover{background-color:#ddc68e!important}
+button[aria-pressed="true"],.primary{background-color:#d9bc79!important}button:disabled{opacity:.6}
+input,textarea,select,pre,code{background:#fffdf5!important;border-color:#a58e60!important;caret-color:#111}
+a{text-decoration:underline}dialog::backdrop{background:#252a2080!important}
+.folder-entry{background:#f1e6ca!important}.folder-path{font-weight:600}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #40573e!important;outline-offset:2px}
+
+body .folder-entry,body .folder-path{color:#111!important}
+
+.item-config-panel{border:1px solid #ad9665;border-radius:8px;padding:14px;margin-bottom:18px}.item-spec-card{border:1px solid #c2b08b;border-radius:6px;padding:10px;margin:10px 0;display:flex;flex-wrap:wrap;gap:10px}.spec-control{display:flex;flex-direction:column;gap:4px;min-width:120px;max-width:100%}.spec-control select{max-width:320px}.spec-control input{width:110px}.spec-preview,.spec-error{flex-basis:100%;margin:5px 0!important}.spec-error{border-left:3px solid #9e4836;padding-left:8px}
+
+/* Keep field labels and nested content legible while editing long records. */
+.item-config-panel { border: 1px solid #b9a47a; border-radius: 8px; padding: 12px; margin-bottom: 14px; }
+.item-spec-card { border: 1px solid #c5b28a; padding: 10px; border-radius: 6px; }
+.spec-control select, .spec-control input { min-height: 34px; max-width: 100%; }
+.item-config-panel h3 { margin: 10px 0 6px; }
+.item-config-panel p { line-height: 1.6; }
+
+@font-face {
+  font-family: DNFBitBit;
+  src: url("../assets/DNFBitBitv2.otf") format("opentype");
+  font-display: swap;
+}
+body, body * { font-family: DNFBitBit, monospace !important; }
+button, input, select, textarea, dialog { border-radius: 0 !important; }
+
+.trait-preview-lore, .trait-preview-effect {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.trait-preview-effect {
+  padding: .35rem .55rem;
+  border: 1px solid #baa980;
+  background: #f5ead0;
+}

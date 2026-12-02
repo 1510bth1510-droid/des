@@ -1,0 +1,1682 @@
+[
+  {
+    "id": "detectLies",
+    "name": "거짓말 간파",
+    "eventReferences": 40,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "missing_tail",
+    "name": "꼬리 결손",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "missing_rightFoot",
+    "name": "오른발 결손",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "missing_rightHand",
+    "name": "오른손 결손",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "missing_leftFoot",
+    "name": "왼발 결손",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "missing_leftHand",
+    "name": "왼손 결손",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "congenital_tail",
+    "name": "선천적 꼬리 결손",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "congenital_rightLeg",
+    "name": "선천적 오른다리 결손",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "congenital_rightFoot",
+    "name": "선천적 오른발 결손",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "congenital_rightHand",
+    "name": "선천적 오른손 결손",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "congenital_rightArm",
+    "name": "선천적 오른팔 결손",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "congenital_leftLeg",
+    "name": "선천적 왼다리 결손",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "congenital_leftFoot",
+    "name": "선천적 왼발 결손",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "congenital_leftHand",
+    "name": "선천적 왼손 결손",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "congenital_leftArm",
+    "name": "선천적 왼팔 결손",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "missing_rightLeg",
+    "name": "오른다리 결손",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "missing_rightArm",
+    "name": "오른팔 결손",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "missing_leftLeg",
+    "name": "왼다리 결손",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "missing_leftArm",
+    "name": "왼팔 결손",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "emptySaint",
+    "name": "원시인",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "sleepIdentity",
+    "name": "삘 가는 대로",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "loneWalker",
+    "name": "자발적 아싸",
+    "eventReferences": 47,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "martyr",
+    "name": "고기 방패",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "deathThreshold",
+    "name": "2페이즈",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "slowForever",
+    "name": "대기만성",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "bloodCasting",
+    "name": "혈중마나농도 0.2%",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "paperCannon",
+    "name": "종이 대포",
+    "eventReferences": 13,
+    "runtimeOrPrefix": false,
+    "stats": true,
+    "flags": true
+  },
+  {
+    "id": "slowRunner",
+    "name": "느림",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": true,
+    "flags": false
+  },
+  {
+    "id": "fastLegs",
+    "name": "빠른 다리",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": true,
+    "flags": false
+  },
+  {
+    "id": "turtlePace",
+    "name": "거북이",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": true,
+    "flags": false
+  },
+  {
+    "id": "swiftStep",
+    "name": "축지법",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": true,
+    "flags": false
+  },
+  {
+    "id": "martialMemory",
+    "name": "무술 재능",
+    "eventReferences": 13,
+    "runtimeOrPrefix": false,
+    "stats": true,
+    "flags": false
+  },
+  {
+    "id": "beautiful",
+    "name": "미인",
+    "eventReferences": 47,
+    "runtimeOrPrefix": true,
+    "stats": true,
+    "flags": false
+  },
+  {
+    "id": "unnoticed",
+    "name": "존재감 없음",
+    "eventReferences": 2,
+    "runtimeOrPrefix": true,
+    "stats": true,
+    "flags": true
+  },
+  {
+    "id": "ugly",
+    "name": "추함",
+    "eventReferences": 47,
+    "runtimeOrPrefix": false,
+    "stats": true,
+    "flags": false
+  },
+  {
+    "id": "peerlessBeauty",
+    "name": "경국지색",
+    "eventReferences": 47,
+    "runtimeOrPrefix": true,
+    "stats": true,
+    "flags": false
+  },
+  {
+    "id": "hideous",
+    "name": "혐오스러움",
+    "eventReferences": 47,
+    "runtimeOrPrefix": false,
+    "stats": true,
+    "flags": false
+  },
+  {
+    "id": "weakManaCirculation",
+    "name": "부족한 마력",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": true,
+    "flags": false
+  },
+  {
+    "id": "softSkin",
+    "name": "연약한 신체",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": true,
+    "flags": false
+  },
+  {
+    "id": "toughSkin",
+    "name": "질긴 피부",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": true,
+    "flags": false
+  },
+  {
+    "id": "leatherSkin",
+    "name": "가죽 같은 피부",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": true,
+    "flags": false
+  },
+  {
+    "id": "fineFingers",
+    "name": "가느다란 손",
+    "eventReferences": 16,
+    "runtimeOrPrefix": true,
+    "stats": true,
+    "flags": false
+  },
+  {
+    "id": "rough",
+    "name": "거침",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": true,
+    "flags": false
+  },
+  {
+    "id": "shakyHands",
+    "name": "떨리는 손",
+    "eventReferences": 16,
+    "runtimeOrPrefix": false,
+    "stats": true,
+    "flags": true
+  },
+  {
+    "id": "delicateFingers",
+    "name": "섬세한 손끝",
+    "eventReferences": 16,
+    "runtimeOrPrefix": true,
+    "stats": true,
+    "flags": false
+  },
+  {
+    "id": "tremor",
+    "name": "수전증",
+    "eventReferences": 16,
+    "runtimeOrPrefix": false,
+    "stats": true,
+    "flags": false
+  },
+  {
+    "id": "healthyBody",
+    "name": "건강한 몸",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": true,
+    "flags": false
+  },
+  {
+    "id": "frail",
+    "name": "병약함",
+    "eventReferences": 14,
+    "runtimeOrPrefix": false,
+    "stats": true,
+    "flags": false
+  },
+  {
+    "id": "osteoporosis",
+    "name": "골다공증",
+    "eventReferences": 13,
+    "runtimeOrPrefix": false,
+    "stats": true,
+    "flags": false
+  },
+  {
+    "id": "thinSkin",
+    "name": "얇은 피부",
+    "eventReferences": 13,
+    "runtimeOrPrefix": false,
+    "stats": true,
+    "flags": false
+  },
+  {
+    "id": "perfectBody",
+    "name": "완벽한 몸",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": true,
+    "flags": false
+  },
+  {
+    "id": "packrat",
+    "name": "테트리스 장인",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": true,
+    "flags": false
+  },
+  {
+    "id": "spellMemory",
+    "name": "마법 재능",
+    "eventReferences": 17,
+    "runtimeOrPrefix": false,
+    "stats": true,
+    "flags": false
+  },
+  {
+    "id": "manaChannels",
+    "name": "마력관",
+    "eventReferences": 17,
+    "runtimeOrPrefix": true,
+    "stats": true,
+    "flags": false
+  },
+  {
+    "id": "manaHeart",
+    "name": "마력심",
+    "eventReferences": 17,
+    "runtimeOrPrefix": true,
+    "stats": true,
+    "flags": false
+  },
+  {
+    "id": "lowStamina",
+    "name": "저질체력",
+    "eventReferences": 14,
+    "runtimeOrPrefix": false,
+    "stats": true,
+    "flags": false
+  },
+  {
+    "id": "cardiacDisease",
+    "name": "심장질환",
+    "eventReferences": 14,
+    "runtimeOrPrefix": true,
+    "stats": true,
+    "flags": false
+  },
+  {
+    "id": "strength",
+    "name": "강한 힘",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": true,
+    "flags": false
+  },
+  {
+    "id": "weakling",
+    "name": "약골",
+    "eventReferences": 13,
+    "runtimeOrPrefix": false,
+    "stats": true,
+    "flags": false
+  },
+  {
+    "id": "glassCannon",
+    "name": "유리 대포",
+    "eventReferences": 13,
+    "runtimeOrPrefix": false,
+    "stats": true,
+    "flags": false
+  },
+  {
+    "id": "twig",
+    "name": "수수깡",
+    "eventReferences": 13,
+    "runtimeOrPrefix": false,
+    "stats": true,
+    "flags": false
+  },
+  {
+    "id": "muscleEnthusiast",
+    "name": "헬창",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": true,
+    "flags": false
+  },
+  {
+    "id": "halfSleep",
+    "name": "반구 수면",
+    "eventReferences": 7,
+    "runtimeOrPrefix": false,
+    "stats": true,
+    "flags": true
+  },
+  {
+    "id": "foolish",
+    "name": "어리버리함",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": true,
+    "flags": false
+  },
+  {
+    "id": "giftedMind",
+    "name": "영재",
+    "eventReferences": 44,
+    "runtimeOrPrefix": true,
+    "stats": true,
+    "flags": false
+  },
+  {
+    "id": "manaScholar",
+    "name": "책상 위의 마법사",
+    "eventReferences": 17,
+    "runtimeOrPrefix": false,
+    "stats": true,
+    "flags": false
+  },
+  {
+    "id": "idiot",
+    "name": "바보",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": true,
+    "flags": false
+  },
+  {
+    "id": "worldReadingGenius",
+    "name": "세상을 읽는 눈 · 천재",
+    "eventReferences": 74,
+    "runtimeOrPrefix": true,
+    "stats": true,
+    "flags": false
+  },
+  {
+    "id": "immune_bound",
+    "name": "구속 저항",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "poisonProof",
+    "name": "만독불침",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "immune_frozen",
+    "name": "빙결 면역",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "immune_blind",
+    "name": "실명 면역",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "immune_stat",
+    "name": "약화 면역",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "immune_curse",
+    "name": "저주 면역",
+    "eventReferences": 13,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "immune_control",
+    "name": "정신 지배 면역",
+    "eventReferences": 12,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "sleep_resistance",
+    "name": "졸음 면역",
+    "eventReferences": 7,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "immune_bleeding",
+    "name": "지혈 체질",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "immune_disease",
+    "name": "질병 면역",
+    "eventReferences": 1,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "immune_silence",
+    "name": "침묵 면역",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "painBlock",
+    "name": "통각 차단",
+    "eventReferences": 14,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "amygdala",
+    "name": "편도체 개조",
+    "eventReferences": 10,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "immune_confusion",
+    "name": "혼란 면역",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "immune_burning",
+    "name": "화염 면역",
+    "eventReferences": 1,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "immune_stun",
+    "name": "흔들리지 않는 정신",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "immune",
+    "name": "강한 면역력",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "strongWill",
+    "name": "강한 의지",
+    "eventReferences": 12,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "strongMind",
+    "name": "강한 정신력",
+    "eventReferences": 10,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "weakMind",
+    "name": "겁쟁이",
+    "eventReferences": 10,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "scurvy",
+    "name": "괴혈병",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "vulnerable_bound",
+    "name": "구속 취약",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "vulnerable_stun",
+    "name": "기절 취약",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "vulnerable_stat",
+    "name": "능력치 변화 취약",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "vulnerable_frozen",
+    "name": "빙결 취약",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "sensitive",
+    "name": "신경 과민",
+    "eventReferences": 14,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "vulnerable_blind",
+    "name": "실명 취약",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "weakImmune",
+    "name": "약한 면역 체계",
+    "eventReferences": 14,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "weakWill",
+    "name": "약한 의지",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "vulnerable_burning",
+    "name": "연소 취약",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "curseBurden",
+    "name": "저주받기 쉬운 영혼",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "vulnerable_silence",
+    "name": "침묵 취약",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "migraine",
+    "name": "편두통",
+    "eventReferences": 14,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "vulnerable_confusion",
+    "name": "혼란 취약",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "narcolepsy",
+    "name": "기면증",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "regeneration",
+    "name": "높은 재생력",
+    "eventReferences": 15,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "dull",
+    "name": "둔재",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "muscleMemory",
+    "name": "머슬 메모리",
+    "eventReferences": 13,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "ageless",
+    "name": "불로",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "insomnia",
+    "name": "불면증",
+    "eventReferences": 21,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "distracted",
+    "name": "산만함",
+    "eventReferences": 7,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "swimmer",
+    "name": "수영 가능",
+    "eventReferences": 1,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "goodSleep",
+    "name": "숙면가",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "threatSense",
+    "name": "위협 감지",
+    "eventReferences": 47,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "thirdEye",
+    "name": "제3의 눈",
+    "eventReferences": 48,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "badAim",
+    "name": "조준 실수",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "calm",
+    "name": "침착함",
+    "eventReferences": 21,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "bald",
+    "name": "탈모",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "element_earth",
+    "name": "땅의 부름",
+    "eventReferences": 9,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "element_water",
+    "name": "물의 부름",
+    "eventReferences": 21,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "element_wind",
+    "name": "바람의 부름",
+    "eventReferences": 21,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "element_fire",
+    "name": "불의 부름",
+    "eventReferences": 6,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "element_light",
+    "name": "빛의 부름",
+    "eventReferences": 44,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "element_dark",
+    "name": "어둠의 부름",
+    "eventReferences": 12,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "thirdPhase",
+    "name": "3페이즈",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "battleSwap",
+    "name": "전장의 환복술",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "missing_chest",
+    "name": "가슴 결손",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "congenital_chest",
+    "name": "선천적 가슴 결손",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "missing_groin",
+    "name": "사타구니 결손",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "congenital_groin",
+    "name": "선천적 사타구니 결손",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "missing_waist",
+    "name": "허리 결손",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "congenital_waist",
+    "name": "선천적 허리 결손",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "missing_leftShoulder",
+    "name": "왼어깨 결손",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "congenital_leftShoulder",
+    "name": "선천적 왼어깨 결손",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "missing_rightShoulder",
+    "name": "오른어깨 결손",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "congenital_rightShoulder",
+    "name": "선천적 오른어깨 결손",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "rightHanded",
+    "name": "오른손잡이",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "leftHanded",
+    "name": "왼손잡이",
+    "eventReferences": 16,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "ambidextrous",
+    "name": "양손잡이",
+    "eventReferences": 13,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "lucky",
+    "name": "행운아",
+    "eventReferences": 13,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "heavyDrinker",
+    "name": "주당",
+    "eventReferences": 2,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "overflow",
+    "name": "오버플로우",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "quickReflex",
+    "name": "빠른 반사 신경",
+    "eventReferences": 1,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "combatSense",
+    "name": "전투신경",
+    "eventReferences": 14,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "teratoma",
+    "name": "기형종",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "treeSyndrome",
+    "name": "나무인간 증후군",
+    "eventReferences": 1,
+    "runtimeOrPrefix": true,
+    "stats": true,
+    "flags": false
+  },
+  {
+    "id": "polydactyly",
+    "name": "다지증",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": true,
+    "flags": false
+  },
+  {
+    "id": "beautifulSkin",
+    "name": "아름다운 피부",
+    "eventReferences": 47,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "shinyHair",
+    "name": "윤기나는 머릿결",
+    "eventReferences": 47,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "beautifulVoice",
+    "name": "아름다운 목소리",
+    "eventReferences": 77,
+    "runtimeOrPrefix": false,
+    "stats": true,
+    "flags": false
+  },
+  {
+    "id": "bodyHairControl",
+    "name": "체모 조절",
+    "eventReferences": 47,
+    "runtimeOrPrefix": false,
+    "stats": true,
+    "flags": false
+  },
+  {
+    "id": "protagonist",
+    "name": "주인공 보정",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "silentPresence",
+    "name": "기척 없애기",
+    "eventReferences": 47,
+    "runtimeOrPrefix": false,
+    "stats": true,
+    "flags": false
+  },
+  {
+    "id": "findWeakness",
+    "name": "약점 파악",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "uglyVoice",
+    "name": "역겨운 목소리",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": true,
+    "flags": false
+  },
+  {
+    "id": "combatRoutine",
+    "name": "전투 루틴",
+    "eventReferences": 13,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "badDirection",
+    "name": "길치",
+    "eventReferences": 21,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "manaSurge",
+    "name": "마나 폭주",
+    "eventReferences": 17,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "cannibal",
+    "name": "식인",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "extra",
+    "name": "엑스트라",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "positive",
+    "name": "긍정적",
+    "eventReferences": 47,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "optimistic",
+    "name": "낙천적",
+    "eventReferences": 47,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "courage",
+    "name": "용기",
+    "eventReferences": 11,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "hope",
+    "name": "희망",
+    "eventReferences": 9,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "sociable",
+    "name": "친화력",
+    "eventReferences": 77,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "outsider",
+    "name": "아웃사이더",
+    "eventReferences": 69,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "adventurerInstinct",
+    "name": "모험가",
+    "eventReferences": 21,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "flashThought",
+    "name": "번뜩이는 생각",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "intimidating",
+    "name": "위압감",
+    "eventReferences": 1,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "upright",
+    "name": "올곧음",
+    "eventReferences": 10,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "liar",
+    "name": "거짓말쟁이",
+    "eventReferences": 30,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "famousMind",
+    "name": "유명",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "imaginaryFriend",
+    "name": "상상 속의 친구",
+    "eventReferences": 1,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "ascension",
+    "name": "승격",
+    "eventReferences": 1,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "fragileMind",
+    "name": "유리멘탈",
+    "eventReferences": 10,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "pettyCitizen",
+    "name": "소시민",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "lightweight",
+    "name": "알쓰",
+    "eventReferences": 3,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "flightHabit",
+    "name": "도주벽",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "happinessAddiction",
+    "name": "행복 중독",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "smoker",
+    "name": "흡연자",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "solitude",
+    "name": "고독",
+    "eventReferences": 68,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "psychopath",
+    "name": "사이코패스",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "emptiness",
+    "name": "공허감",
+    "eventReferences": 21,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "impatient",
+    "name": "참을성 없음",
+    "eventReferences": 44,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "selfLoathing",
+    "name": "자괴감",
+    "eventReferences": 21,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "battleManiac",
+    "name": "전투광",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "coward",
+    "name": "겁쟁이",
+    "eventReferences": 10,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "pacifist",
+    "name": "불살주의",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "merciless",
+    "name": "무자비",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "selfHarm",
+    "name": "자해",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "growthLimit1",
+    "name": "성장 제한 1",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "growthLimit2",
+    "name": "성장 제한 2",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "growthLimit3",
+    "name": "성장 제한 3",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "growthLimit4",
+    "name": "성장 제한 4",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "growthLimit5",
+    "name": "성장 제한 5",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "growthLimit6",
+    "name": "성장 제한 6",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "weakPart_leftArm",
+    "name": "약점 · 왼팔",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "weakPart_rightArm",
+    "name": "약점 · 오른팔",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "weakPart_leftHand",
+    "name": "약점 · 왼손",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "weakPart_rightHand",
+    "name": "약점 · 오른손",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "weakPart_leftLeg",
+    "name": "약점 · 왼다리",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "weakPart_rightLeg",
+    "name": "약점 · 오른다리",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "weakPart_leftFoot",
+    "name": "약점 · 왼발",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "weakPart_rightFoot",
+    "name": "약점 · 오른발",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "weakPart_leftShoulder",
+    "name": "약점 · 왼어깨",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "weakPart_rightShoulder",
+    "name": "약점 · 오른어깨",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "weakPart_waist",
+    "name": "약점 · 허리",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "weakPart_tail",
+    "name": "약점 · 꼬리",
+    "eventReferences": 0,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "painInsensitivity",
+    "name": "선천적 무통각증",
+    "eventReferences": 14,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "keenEye",
+    "name": "눈썰미",
+    "eventReferences": 86,
+    "runtimeOrPrefix": true,
+    "stats": false,
+    "flags": false
+  },
+  {
+    "id": "chantBreak",
+    "name": "영창 파기",
+    "eventReferences": 0,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  },
+  {
+    "id": "superRegeneration",
+    "name": "초재생",
+    "eventReferences": 14,
+    "runtimeOrPrefix": false,
+    "stats": false,
+    "flags": true
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "eventsReviewed": 506,
+  "openingsRewritten": 505,
+  "neutralPlantOpeningPreserved": true,
+  "approachResultsRewritten": 2090,
+  "directAndRandomResultsRewritten": 133,
+  "staticDataMechanicsUnchanged": true,
+  "originalAssetsUnchanged": 1137,
+  "currencyIconHashes": {
+    "nyang": "87c033098fa0c616e2c8b3a333b880249fb5cf9268a1b5b8551300ff44770c05",
+    "jeon": "c3868a5733bdf8502be5c1ee85b756a60431c64d7385e64d18c62072f7b1d52d",
+    "mun": "efeaeebfbeb096daada45adfccca5f96790287536830b7bfeb7631c8aa5deb9f"
+  },
+  "testsPassed": 102,
+  "contextFixes": [
+    "Acceptance precedes leaving the market stall.",
+    "Inheritance refers consistently to the same deceased parent.",
+    "Living, dead and extorted child outcomes are separate.",
+    "Rescue aftermath follows ally survival.",
+    "Intro in uninhabited regions has no fabricated gatekeeper.",
+    "Followups record their source and use neutral wording for old or different origins.",
+    "NPC roles are retained independently of prose keywords.",
+    "Literal lore denominations are kept distinct from localized prices."
+  ],
+  "nativeMoneyEntry": "Eastern values are entered in mun and converted exactly once; western fields keep copper values. Recruitment progress localizes numerator and target.",
+  "semanticChoices": "Contextual actions and dice wagers use actual reward metadata for greed eligibility rather than wording."
+}

@@ -1,0 +1,9 @@
+#cooking-dock{position:fixed;right:12px;bottom:12px;width:min(760px,calc(100vw - 24px));max-height:78vh;overflow:auto;z-index:1500;background:#fff8e8!important;color:#17130f;border:3px solid #59482e;padding:16px;font-family:inherit;box-sizing:border-box}
+#cooking-dock[hidden]{display:none}
+#cooking-dock header{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #9b855b}
+#cooking-dock p{margin:8px 0}
+#cooking-dock input,#cooking-dock select{background:#fffdf7!important;color:#17130f;max-width:100%;font:inherit;padding:6px;border:1px solid #8b754c;box-sizing:border-box}
+#cooking-dock button{margin:4px 4px 4px 0;padding:8px;font:inherit;background:#ead8af!important;color:#17130f;border:1px solid #8b754c;min-height:38px}
+#cooking-dock button:disabled{opacity:.55}
+#cooking-dock .simple-ingredient{display:flex;gap:.7rem;align-items:center;margin:.6rem 0}
+#cooking-dock .simple-ingredient input[type=number]{width:5rem;margin-left:auto}

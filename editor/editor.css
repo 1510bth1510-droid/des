@@ -1,0 +1,150 @@
+/* 콘텐츠 공방 전용 스타일. editor/index.html에서 상대 경로로 불러옵니다. */
+:root {
+  color-scheme: dark;
+  --bg: #111615;
+  --panel: #191f1c;
+  --line: #344039;
+  --muted: #a2b4a9;
+  --text: #e7eee8;
+  --accent: #d4b779;
+  font: 14px/1.6 system-ui, 'Malgun Gothic', sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--text); }
+button, input, textarea, select { font: inherit; }
+button {
+  border: 1px solid #536459;
+  border-radius: 5px;
+  padding: 7px 11px;
+  background: #233128;
+  color: var(--text);
+  cursor: pointer;
+}
+button:hover { background: #324539; }
+button:disabled { opacity: .4; cursor: default; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.primary { background: var(--accent); border-color: var(--accent); color: #1a211b; font-weight: 700; }
+.primary:hover { background: #e3c98e; }
+.danger { color: #ffaaa3; }
+.top {
+  min-height: 104px;
+  padding: 20px 26px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: #19231d;
+}
+.eyebrow { font-size: 10px; letter-spacing: .18em; color: var(--accent); margin: 0; }
+h1 { font: 600 25px/1.3 Georgia, 'Malgun Gothic', serif; margin: 7px 0; }
+h2 { font-size: 15px; margin: 0 0 15px; }
+h3 { font-size: 14px; }
+.toolbar { display: flex; gap: 7px; flex-wrap: wrap; }
+.workspace {
+  display: grid;
+  grid-template-columns: 172px 250px minmax(340px, 1fr) 275px;
+  height: calc(100dvh - 150px);
+  min-height: 440px;
+}
+.workspace > aside, .workspace > section, .workspace > main {
+  min-width: 0;
+  overflow: auto;
+  padding: 20px;
+  border-right: 1px solid var(--line);
+}
+aside { background: #151d18; }
+nav { display: grid; gap: 3px; margin-bottom: 14px; }
+nav button { text-align: left; border: 0; background: transparent; padding: 8px; }
+nav button[aria-pressed=true] { background: #334536; color: #f0d69c; border-left: 3px solid var(--accent); border-radius: 0; }
+.sidebar-note, .hint { color: var(--muted); font-size: 12px; }
+.sidebar-note { margin-top: 26px; }
+.section-head { display: flex; align-items: start; justify-content: space-between; gap: 8px; }
+.badge { font-size: 12px; color: var(--muted); }
+label { display: block; font-size: 12px; color: #c8d8cc; }
+input, select, textarea {
+  border: 1px solid #425347;
+  border-radius: 4px;
+  padding: 8px;
+  color: var(--text);
+  background: #101812;
+  width: 100%;
+}
+input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--accent); }
+input[type=number] { max-width: 180px; }
+input[type=search] { margin: 5px 0 14px; }
+.library .toolbar select { width: 100%; font-size: 12px; margin-bottom: 4px; }
+#entries { display: grid; gap: 7px; margin-top: 15px; }
+#entries button { display: block; text-align: left; width: 100%; background: var(--panel); padding: 12px; border-color: var(--line); overflow-wrap: anywhere; }
+#entries button[aria-pressed=true] { border-color: var(--accent); background: #2a342b; }
+#entries small { display: block; color: var(--muted); font: 11px monospace; margin-top: 5px; }
+main { background: #19211b; }
+.field { padding: 12px 0; border-bottom: 1px solid #2d3a30; }
+.field-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.field-head label { flex: 1; min-width: 0; font-size: 13px; color: var(--text); overflow-wrap: anywhere; }
+.field-head { margin-bottom: 7px; }
+.key { color: #9aad9c; font: 10px monospace; margin-left: 7px; overflow-wrap: anywhere; }
+.remove { flex-shrink: 0; font-size: 11px; padding: 1px 7px; background: transparent; border-color: #435045; color: #a6b3aa; }
+.field textarea { min-height: 100px; resize: vertical; }
+details { border: 1px solid #39493c; border-radius: 5px; padding: 9px; margin: 8px 0; background: #141c16; }
+summary { cursor: pointer; color: #dfc68f; font-size: 13px; overflow-wrap: anywhere; }
+details > .children { padding: 4px 6px; }
+.add-row { display: flex; gap: 6px; align-items: center; margin: 10px 0; flex-wrap: wrap; }
+.add-row select { max-width: 190px; }
+.add-row button { font-size: 12px; }
+.inspector { background: #131c16; }
+.preview { padding: 15px; background: #202c22; border-left: 2px solid var(--accent); margin-bottom: 28px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; }
+.preview h3 { margin: 0 0 12px; font-size: 16px; }
+.preview p { margin: 7px 0; }
+.preview .choice { border: 1px solid #536551; padding: 6px 10px; margin-top: 8px; border-radius: 4px; }
+.metric { color: #e3c781; }
+.error { border-left: 2px solid #e28d7f; padding: 7px; color: #f3b4a9; font-size: 11px; overflow-wrap: anywhere; }
+.success { color: #9fd3ad; }
+#validation { max-height: 36vh; overflow: auto; }
+#raw { height: 60vh; resize: vertical; font: 12px/1.7 monospace; margin: 10px 0; }
+footer { min-height: 46px; border-top: 1px solid var(--line); padding: 10px 24px; display: flex; justify-content: space-between; gap: 12px; font-size: 12px; background: #19231d; }
+a { color: #dbc58d; }
+dialog { width: min(720px, 94vw); max-height: 85vh; overflow: auto; background: #1b291f; color: var(--text); border: 1px solid var(--accent); border-radius: 8px; padding: 28px; }
+dialog::backdrop { background: #000b; }
+li { margin: 12px 0; }
+code { color: #e7cc91; }
+.empty { color: var(--muted); padding: 25px 0; }
+.value-choice { margin-bottom: 5px; border-color: #9a885b; }
+.field-help { flex-shrink: 0; padding: 1px 7px; font-size: 11px; margin-left: 8px; color: #dfc68f; background: transparent; }
+#formula-dialog { width: min(1000px, 96vw); max-width: 1000px; }
+#formula-dialog pre { padding: 14px; background: #101812; white-space: pre-wrap; overflow-wrap: anywhere; color: #c6d9cb; font: 12px/1.7 monospace; }
+#field-help-text { white-space: pre-wrap; }
+#formula-calculator { border: 1px solid #8a7952; padding: 16px; margin: 15px 0; }
+#formula-calculator > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 12px 0; }
+#formula-calculator output { display: block; padding: 12px; background: #314636; color: #f2d596; font-weight: 700; }
+@media (max-width: 1200px) {
+  .workspace { grid-template-columns: 145px 220px minmax(320px, 1fr); height: auto; }
+  .workspace > aside, .workspace > .library, .workspace > main { max-height: calc(100dvh - 150px); }
+  .workspace > .inspector { grid-column: 1 / -1; border-top: 1px solid var(--line); }
+  .top { align-items: start; }
+  .top .toolbar { max-width: 520px; }
+}
+@media (max-width: 780px) {
+  .workspace { grid-template-columns: 130px minmax(0, 1fr); }
+  .workspace > main { grid-column: 1 / -1; max-height: none; min-height: 60vh; }
+  .workspace > .library, .workspace > aside { max-height: 50vh; }
+  .top { display: block; }
+  .top .toolbar { margin-top: 18px; }
+  footer { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}
+
+.folder-tools{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}.folder-tools button{font-size:11px;padding:5px}.folder-path{color:#bda2e0;overflow-wrap:anywhere}.folder-entry{border-color:#7f6b98!important;color:#dfc4ff!important}
+
+.rich-toolbar{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}.rich-toolbar button{font-size:12px;padding:5px 8px}.rich-field-preview{margin:6px 0;padding:8px;border:1px solid #a89b80}.rich-text{white-space:pre-line}.rich-text pre{white-space:pre-wrap}textarea{min-height:7rem;resize:vertical}
+
+.rich-text[style*="--rich-color"],.rich-text [style*="--rich-color"]{color:var(--rich-color)!important}
+.rich-text[style*="--rich-background"],.rich-text [style*="--rich-background"]{background-color:var(--rich-background)!important}
+
+#form .intro-prose,#form .intro-prose *{color:#111!important;background-color:transparent!important;text-shadow:none!important;animation:none!important;filter:none!important;font-weight:normal!important;font-style:normal!important;text-decoration:none!important}

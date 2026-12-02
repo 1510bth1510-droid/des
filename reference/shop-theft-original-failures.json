@@ -1,0 +1,62 @@
+[
+  {
+    "test": "camp-simple-cooking.test.cjs",
+    "originalPassed": false,
+    "originalError": "node:internal/assert/utils:77\n    throw err;\n    ^\n\nAssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(!fs.existsSync(path.join(__dirname,'../systems/cooking-engine.js')))\n\n    at Object.<anonymous> (/workspace/scratch/6497be5c2689/shop-theft-traits-update/original/fantasy-game/tests/camp-simple-cooking.test.cjs:11:639)\n    at Module._compile (node:internal/modules/cjs/loader:1929:14)\n    at Object..js (node:internal/modules/cjs/loader:2060:10)\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\n    at Module._load (node:internal/modules/cjs/loader:1443:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.22.3\n"
+  },
+  {
+    "test": "cooking-engine.test.cjs",
+    "originalPassed": false,
+    "originalError": "evalmachine.<anonymous>:2\ntestInstallChefTool('pot','iron');testInstallChefTool('pan','iron');ceSyncTools();const pot=ceState().tools.find(t=>t.type==='pot'),pan=ceState().tools.find(t=>t.type==='pan');\n^\n\nReferenceError: testInstallChefTool is not defined\n    at evalmachine.<anonymous>:2:1\n    at Script.runInContext (node:vm:149:12)\n    at Object.runInContext (node:vm:301:6)\n    at Object.run (/workspace/scratch/6497be5c2689/shop-theft-traits-update/original/fantasy-game/tests/harness.cjs:3:1701)\n    at Object.<anonymous> (/workspace/scratch/6497be5c2689/shop-theft-traits-update/original/fantasy-game/tests/cooking-engine.test.cjs:3:10)\n    at Module._compile (node:internal/modules/cjs/loader:1929:14)\n    at Object..js (node:internal/modules/cjs/loader:2060:10)\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\n    at Module._load (node:internal/modules/cjs/loader:1443:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n\nNode.js v24.22.3\n"
+  },
+  {
+    "test": "cooking-interface.test.cjs",
+    "originalPassed": false,
+    "originalError": "evalmachine.<anonymous>:2\ntestInstallChefTool('pot','iron');addGood('plant_ferryRice',1);ceStartAuto('food_ferryPorridge');ceAdvance(30);const pot=ceState().tools.find(t=>t.output),food=pot.output.id,count=pot.output.count;\n^\n\nReferenceError: testInstallChefTool is not defined\n    at evalmachine.<anonymous>:2:1\n    at Script.runInContext (node:vm:149:12)\n    at Object.runInContext (node:vm:301:6)\n    at Object.run (/workspace/scratch/6497be5c2689/shop-theft-traits-update/original/fantasy-game/tests/harness.cjs:3:1701)\n    at Object.<anonymous> (/workspace/scratch/6497be5c2689/shop-theft-traits-update/original/fantasy-game/tests/cooking-interface.test.cjs:3:10)\n    at Module._compile (node:internal/modules/cjs/loader:1929:14)\n    at Object..js (node:internal/modules/cjs/loader:2060:10)\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\n    at Module._load (node:internal/modules/cjs/loader:1443:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n\nNode.js v24.22.3\n"
+  },
+  {
+    "test": "food-life.test.cjs",
+    "originalPassed": false,
+    "originalError": "node:assert:152\n  throw new AssertionError(obj);\n  ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be loosely deep-equal:\n\n[\n  '조리 엔진 데이터가 없습니다.'\n]\n\nshould loosely deep-equal\n\n[]\n    at Object.<anonymous> (/workspace/scratch/6497be5c2689/shop-theft-traits-update/original/fantasy-game/tests/food-life.test.cjs:2:43)\n    at Module._compile (node:internal/modules/cjs/loader:1929:14)\n    at Object..js (node:internal/modules/cjs/loader:2060:10)\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\n    at Module._load (node:internal/modules/cjs/loader:1443:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [ '조리 엔진 데이터가 없습니다.' ],\n  expected: [],\n  operator: 'deepEqual',\n  diff: 'simple'\n}\n\nNode.js v24.22.3\n"
+  },
+  {
+    "test": "furry-common-equipment.test.cjs",
+    "originalPassed": false,
+    "originalError": "node:internal/assert/utils:77\n    throw err;\n    ^\n\nAssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(!fs.existsSync(require('path').resolve(__dirname,'../assets/face/source/acc_Furry2.png')))\n\n    at Object.<anonymous> (/workspace/scratch/6497be5c2689/shop-theft-traits-update/original/fantasy-game/tests/furry-common-equipment.test.cjs:14:1)\n    at Module._compile (node:internal/modules/cjs/loader:1929:14)\n    at Object..js (node:internal/modules/cjs/loader:2060:10)\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\n    at Module._load (node:internal/modules/cjs/loader:1443:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.22.3\n"
+  },
+  {
+    "test": "galion.test.cjs",
+    "originalPassed": true,
+    "originalError": ""
+  },
+  {
+    "test": "kitchen-purchase.test.cjs",
+    "originalPassed": false,
+    "originalError": "node:internal/assert/utils:77\n    throw err;\n    ^\n\nAssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(tools.length)\n\n    at evalmachine.<anonymous>:4:82\n    at Script.runInContext (node:vm:149:12)\n    at Object.runInContext (node:vm:301:6)\n    at Object.run (/workspace/scratch/6497be5c2689/shop-theft-traits-update/original/fantasy-game/tests/harness.cjs:3:1701)\n    at Object.<anonymous> (/workspace/scratch/6497be5c2689/shop-theft-traits-update/original/fantasy-game/tests/kitchen-purchase.test.cjs:2:10)\n    at Module._compile (node:internal/modules/cjs/loader:1929:14)\n    at Object..js (node:internal/modules/cjs/loader:2060:10)\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\n    at Module._load (node:internal/modules/cjs/loader:1443:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19) {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 0,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.22.3\n"
+  },
+  {
+    "test": "lukanta.test.cjs",
+    "originalPassed": true,
+    "originalError": ""
+  },
+  {
+    "test": "recipe-names.test.cjs",
+    "originalPassed": false,
+    "originalError": "/workspace/scratch/6497be5c2689/shop-theft-traits-update/original/fantasy-game/tests/recipe-names.test.cjs:4\nconst ids=d.settings.cookingEngine.recipeCollection.ids,goods=d.tables.goods;\n                                   ^\n\nTypeError: Cannot read properties of undefined (reading 'recipeCollection')\n    at Object.<anonymous> (/workspace/scratch/6497be5c2689/shop-theft-traits-update/original/fantasy-game/tests/recipe-names.test.cjs:4:36)\n    at Module._compile (node:internal/modules/cjs/loader:1929:14)\n    at Object..js (node:internal/modules/cjs/loader:2060:10)\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\n    at Module._load (node:internal/modules/cjs/loader:1443:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47\n\nNode.js v24.22.3\n"
+  },
+  {
+    "test": "recipes-500.test.cjs",
+    "originalPassed": false,
+    "originalError": "/workspace/scratch/6497be5c2689/shop-theft-traits-update/original/fantasy-game/tests/recipes-500.test.cjs:3\nconst ids=d.settings.cookingEngine.recipeCollection.ids;\n                                   ^\n\nTypeError: Cannot read properties of undefined (reading 'recipeCollection')\n    at Object.<anonymous> (/workspace/scratch/6497be5c2689/shop-theft-traits-update/original/fantasy-game/tests/recipes-500.test.cjs:3:36)\n    at Module._compile (node:internal/modules/cjs/loader:1929:14)\n    at Object..js (node:internal/modules/cjs/loader:2060:10)\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\n    at Module._load (node:internal/modules/cjs/loader:1443:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47\n\nNode.js v24.22.3\n"
+  },
+  {
+    "test": "regional-ecology.test.cjs",
+    "originalPassed": true,
+    "originalError": ""
+  },
+  {
+    "test": "prose-stability.test.cjs",
+    "originalPassed": false,
+    "originalError": "node:internal/assert/utils:77\n    throw err;\n    ^\n\nAssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(!fs.existsSync(require('path').resolve(__dirname,'../systems/cooking-engine.js')))\n\n    at Object.<anonymous> (/workspace/scratch/6497be5c2689/shop-theft-traits-update/original/fantasy-game/tests/prose-stability.test.cjs:8:1)\n    at Module._compile (node:internal/modules/cjs/loader:1929:14)\n    at Object..js (node:internal/modules/cjs/loader:2060:10)\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\n    at Module._load (node:internal/modules/cjs/loader:1443:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.22.3\n"
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "testsPassed": 101,
+  "testEntryPoints": 101,
+  "assetsUnchanged": 1137,
+  "dataChanges": "56 edited prose, choice-label and starting-item-hint values only; no numerical data, IDs, gates, stats, rewards, recipes or effect changes.",
+  "codeChanges": [
+    "Starting item selection permits overspend; inventory capacity and final creation affordability stay enforced.",
+    "Mandatory escort progress bypasses narrative trait filters.",
+    "Notices expire by run/event identity; tips rotate every 30000ms with their own PRNG; restore clears notices."
+  ],
+  "scope": "Offline source and Node harness checks; real browser visual review was not performed."
+}

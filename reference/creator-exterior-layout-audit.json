@@ -1,0 +1,19 @@
+{
+  "portraitOutsideWhiteSheet": true,
+  "traitTotalsOutsideWhiteSheet": true,
+  "traitGridMinimumCardWidth": "17rem",
+  "traitHeadingSize": "1.15rem",
+  "startingItemsUseTraitCardLayout": true,
+  "eventChoiceArtwork": "assets/title_option.webp",
+  "titleMenuAdditionalTopMargin": "3rem",
+  "tests": [
+    "exterior DOM ancestry",
+    "unique HTML IDs",
+    "outside-panel visibility",
+    "starting-item card grid",
+    "library-intro",
+    "intro-skip-presets",
+    "intro-world-starting-selection",
+    "title-ui-refresh"
+  ]
+}

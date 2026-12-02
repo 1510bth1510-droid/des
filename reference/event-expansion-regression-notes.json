@@ -1,0 +1,10 @@
+{
+  "baselineVersion": 18,
+  "originalEventsUnchanged": 492,
+  "reviewedTraits": 210,
+  "knownFixtureRepair": {
+    "test": "tests/new-life.test.cjs monthly prisonBrand assertion",
+    "evidence": "Version 18 and current version both stopped the 239-hour survival simulation before the monthly assertion because the unprepared character died.",
+    "change": "Seed 239 direct hourly brand ticks and then advance one real game hour; the final real hour still verifies the clock hook."
+  }
+}

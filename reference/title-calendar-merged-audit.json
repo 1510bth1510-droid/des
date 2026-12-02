@@ -1,0 +1,24 @@
+{
+  "mergedInto": "shop-theft-and-traits latest version",
+  "titleCalendarIncluded": true,
+  "shopTheftAndTraitsPreserved": true,
+  "priorContentDataUnchanged": true,
+  "startDate": "1487-01-01",
+  "titleYearRange": [
+    -9999,
+    9999
+  ],
+  "ruinsRange": [
+    -5000,
+    -1
+  ],
+  "theaterRange": [
+    -9999,
+    -5001
+  ],
+  "glitchSeconds": 3,
+  "targetedTestsPassed": 4,
+  "integrationTestsPassed": 10,
+  "shaderCompileAndLink": true,
+  "browserVisualReview": false
+}

@@ -1,0 +1,30 @@
+{
+  "calendarSensitivity": 2,
+  "edgeDragYearsPerSecond": 1200,
+  "applyBackgroundOnRelease": true,
+  "libraryCalendarNumbersRestored": true,
+  "persistentBackground": "theater",
+  "ruinsRestartBackground": "library",
+  "titleButtonAsset": "assets/title_option.webp",
+  "buttonAssetSha256": "430aabb341e4547310f78a9449e779374f5166f1eaf7c67137c6cee9f09b420a",
+  "portraitSizeBefore": "6rem",
+  "portraitSizeAfter": "18rem",
+  "portraitLayout": "beside dialogue, responsive on small displays",
+  "editorValidationErrors": 0,
+  "nonKeyboardPunctuationInContent": 0,
+  "retiredBrandVisibleFooter": false,
+  "chessEmblem": false,
+  "tests": [
+    "title-ui-refresh",
+    "title-discoveries",
+    "title-calendar-interaction",
+    "title-calendar",
+    "title-theater-alert",
+    "library-intro",
+    "intro-skip-presets",
+    "evolution-update",
+    "camp-simple-cooking",
+    "journal-reputation",
+    "environment-tolerance"
+  ]
+}

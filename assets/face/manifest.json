@@ -1,0 +1,715 @@
+{
+  "width": 64,
+  "height": 64,
+  "sourceArchiveSHA256": "429f9753ae4ffb908f2deb4fc971506ae73b5f8e1bda5eb2480d069493cc412e",
+  "colors": {
+    "검정": "c0",
+    "파랑": "c1",
+    "보라": "c2",
+    "빨강": "c3",
+    "초록": "c4",
+    "노랑": "c5",
+    "흰색": "c6",
+    "갈색": "c7",
+    "주황": "c8",
+    "회색": "c9",
+    "분홍": "c10",
+    "살구색": "c11",
+    "밝은 살구색": "c12"
+  },
+  "layers": {
+    "eyebrow_5": {
+      "source": "plyear_face_eyebrow_5.png",
+      "bounds": [
+        20,
+        33,
+        44,
+        34
+      ]
+    },
+    "eyebrow_4": {
+      "source": "plyear_face_eyebrow_4.png",
+      "bounds": [
+        21,
+        32,
+        43,
+        35
+      ]
+    },
+    "eyebrow_3": {
+      "source": "plyear_face_eyebrow_3.png",
+      "bounds": [
+        20,
+        30,
+        44,
+        32
+      ]
+    },
+    "eyebrow_2": {
+      "source": "plyear_face_eyebrow_2.png",
+      "bounds": [
+        21,
+        31,
+        43,
+        34
+      ]
+    },
+    "eyebrow_1": {
+      "source": "plyear_face_eyebrow_1.png",
+      "bounds": [
+        21,
+        31,
+        43,
+        35
+      ]
+    },
+    "hair_18": {
+      "source": "plyear_face_hair_18.png",
+      "bounds": [
+        9,
+        10,
+        54,
+        50
+      ]
+    },
+    "hair_17": {
+      "source": "plyear_face_hair_17.png",
+      "bounds": [
+        9,
+        10,
+        53,
+        44
+      ]
+    },
+    "hair_16": {
+      "source": "plyear_face_hair_16.png",
+      "bounds": [
+        9,
+        10,
+        54,
+        50
+      ]
+    },
+    "hair_15": {
+      "source": "plyear_face_hair_15.png",
+      "bounds": [
+        9,
+        10,
+        55,
+        59
+      ]
+    },
+    "hair_14": {
+      "source": "overrides/hair_14.png",
+      "bounds": [
+        14,
+        11,
+        50,
+        60
+      ]
+    },
+    "hair_13": {
+      "source": "plyear_face_hair_13.png",
+      "bounds": [
+        8,
+        10,
+        55,
+        58
+      ]
+    },
+    "hair_12": {
+      "source": "plyear_face_hair_12.png",
+      "bounds": [
+        10,
+        10,
+        55,
+        64
+      ]
+    },
+    "hair_11": {
+      "source": "plyear_face_hair_11.png",
+      "bounds": [
+        8,
+        8,
+        54,
+        51
+      ]
+    },
+    "hair_10": {
+      "source": "plyear_face_hair_10.png",
+      "bounds": [
+        11,
+        4,
+        52,
+        50
+      ]
+    },
+    "hair_9": {
+      "source": "plyear_face_hair_9.png",
+      "bounds": [
+        7,
+        12,
+        57,
+        58
+      ]
+    },
+    "hair_8": {
+      "source": "plyear_face_hair_8.png",
+      "bounds": [
+        11,
+        11,
+        57,
+        59
+      ]
+    },
+    "hair_7": {
+      "source": "plyear_face_hair_7.png",
+      "bounds": [
+        8,
+        6,
+        59,
+        60
+      ]
+    },
+    "hair_6": {
+      "source": "plyear_face_hair_6.png",
+      "bounds": [
+        5,
+        10,
+        57,
+        62
+      ]
+    },
+    "hair_5": {
+      "source": "plyear_face_hair_5.png",
+      "bounds": [
+        11,
+        12,
+        53,
+        62
+      ]
+    },
+    "hair_4": {
+      "source": "plyear_face_hair_4.png",
+      "bounds": [
+        14,
+        8,
+        52,
+        42
+      ]
+    },
+    "hair_3": {
+      "source": "plyear_face_hair_3.png",
+      "bounds": [
+        7,
+        9,
+        54,
+        58
+      ]
+    },
+    "hair_2": {
+      "source": "plyear_face_hair_2.png",
+      "bounds": [
+        12,
+        9,
+        53,
+        50
+      ]
+    },
+    "hair_1": {
+      "source": "plyear_face_hair_1.png",
+      "bounds": [
+        5,
+        10,
+        57,
+        60
+      ]
+    },
+    "acc_Ear": {
+      "source": "plyear_face_acc_Ear.png",
+      "bounds": [
+        16,
+        37,
+        48,
+        45
+      ]
+    },
+    "acc_EarLong": {
+      "source": "plyear_face_acc_EarLong.png",
+      "bounds": [
+        15,
+        33,
+        49,
+        45
+      ]
+    },
+    "acc_Fang2": {
+      "source": "plyear_face_acc_Fang2.png",
+      "bounds": [
+        29,
+        44,
+        35,
+        46
+      ]
+    },
+    "acc_Fang1": {
+      "source": "plyear_face_acc_Fang1.png",
+      "bounds": [
+        30,
+        46,
+        34,
+        47
+      ]
+    },
+    "acc_Scale3": {
+      "source": "plyear_face_acc_Scale3.png",
+      "bounds": [
+        21,
+        41,
+        43,
+        44
+      ]
+    },
+    "acc_Hron5": {
+      "source": "plyear_face_acc_Hron5.png",
+      "bounds": [
+        26,
+        28,
+        38,
+        33
+      ]
+    },
+    "acc_Hron4": {
+      "source": "plyear_face_acc_Hron4.png",
+      "bounds": [
+        14,
+        11,
+        50,
+        30
+      ]
+    },
+    "acc_halo1": {
+      "source": "plyear_face_acc_halo1.png",
+      "bounds": [
+        27,
+        6,
+        56,
+        23
+      ]
+    },
+    "acc_halo1-1": {
+      "source": "plyear_face_acc_halo1-1.png",
+      "bounds": [
+        27,
+        8,
+        56,
+        30
+      ]
+    },
+    "acc_Horn3": {
+      "source": "plyear_face_acc_Horn3.png",
+      "bounds": [
+        16,
+        24,
+        48,
+        34
+      ]
+    },
+    "acc_Horn2": {
+      "source": "plyear_face_acc_Horn2.png",
+      "bounds": [
+        13,
+        20,
+        51,
+        37
+      ]
+    },
+    "acc_Horn1": {
+      "source": "plyear_face_acc_Horn1.png",
+      "bounds": [
+        14,
+        10,
+        49,
+        28
+      ]
+    },
+    "acc_Automaton": {
+      "source": "plyear_face_acc_Automaton.png",
+      "bounds": [
+        22,
+        47,
+        42,
+        64
+      ]
+    },
+    "acc_blush": {
+      "source": "plyear_face_acc_blush.png",
+      "bounds": [
+        21,
+        40,
+        43,
+        44
+      ]
+    },
+    "acc_3rdEye": {
+      "source": "plyear_face_acc_3rdEye.png",
+      "bounds": [
+        30,
+        28,
+        34,
+        36
+      ]
+    },
+    "acc_Tattoo5": {
+      "source": "plyear_face_acc_Tattoo5.png",
+      "bounds": [
+        38,
+        59,
+        50,
+        64
+      ]
+    },
+    "acc_Tattoo4": {
+      "source": "plyear_face_acc_Tattoo4.png",
+      "bounds": [
+        21,
+        40,
+        43,
+        45
+      ]
+    },
+    "acc_Tattoo3": {
+      "source": "plyear_face_acc_Tattoo3.png",
+      "bounds": [
+        28,
+        30,
+        36,
+        38
+      ]
+    },
+    "acc_Tattoo2": {
+      "source": "plyear_face_acc_Tattoo2.png",
+      "bounds": [
+        19,
+        31,
+        45,
+        36
+      ]
+    },
+    "acc_Tattoo1": {
+      "source": "plyear_face_acc_Tattoo1.png",
+      "bounds": [
+        19,
+        19,
+        45,
+        30
+      ]
+    },
+    "acc_DemonWing": {
+      "source": "plyear_face_acc_DemonWing.png",
+      "bounds": [
+        0,
+        47,
+        64,
+        64
+      ]
+    },
+    "acc_FurryNose": {
+      "source": "plyear_face_acc_FurryNose.png",
+      "bounds": [
+        28,
+        40,
+        36,
+        44
+      ]
+    },
+    "acc_Furry": {
+      "source": "plyear_face_acc_Furry.png",
+      "bounds": [
+        20,
+        45,
+        44,
+        51
+      ]
+    },
+    "acc_Scale2": {
+      "source": "plyear_face_acc_Scale2.png",
+      "bounds": [
+        20,
+        20,
+        44,
+        50
+      ]
+    },
+    "acc_Scale1": {
+      "source": "plyear_face_acc_Scale1.png",
+      "bounds": [
+        14,
+        57,
+        50,
+        64
+      ]
+    },
+    "acc_Ear4": {
+      "source": "plyear_face_acc_Ear4.png",
+      "bounds": [
+        21,
+        10,
+        41,
+        25
+      ]
+    },
+    "acc_Ear3": {
+      "source": "plyear_face_acc_Ear3.png",
+      "bounds": [
+        18,
+        18,
+        46,
+        26
+      ]
+    },
+    "acc_Ear2-1": {
+      "source": "plyear_face_acc_Ear2-1.png",
+      "bounds": [
+        18,
+        20,
+        46,
+        26
+      ]
+    },
+    "acc_Ear2": {
+      "source": "plyear_face_acc_Ear2.png",
+      "bounds": [
+        19,
+        15,
+        45,
+        26
+      ]
+    },
+    "acc_Ear1": {
+      "source": "plyear_face_acc_Ear1.png",
+      "bounds": [
+        20,
+        20,
+        44,
+        27
+      ]
+    },
+    "acc_AngleWing": {
+      "source": "overrides/acc_AngleWing.png",
+      "bounds": [
+        1,
+        42,
+        63,
+        64
+      ]
+    },
+    "eye_Sad": {
+      "source": "plyear_face_eye_Sad.png",
+      "bounds": [
+        20,
+        34,
+        44,
+        41
+      ]
+    },
+    "eye_Angry": {
+      "source": "plyear_face_eye_Angry.png",
+      "bounds": [
+        20,
+        34,
+        44,
+        41
+      ]
+    },
+    "eye_Open3": {
+      "source": "plyear_face_eye_Open3.png",
+      "bounds": [
+        20,
+        34,
+        44,
+        41
+      ]
+    },
+    "eye_Open2": {
+      "source": "plyear_face_eye_Open2.png",
+      "bounds": [
+        20,
+        34,
+        44,
+        41
+      ]
+    },
+    "eye_Open1": {
+      "source": "plyear_face_eye_Open1.png",
+      "bounds": [
+        20,
+        34,
+        44,
+        41
+      ]
+    },
+    "eye_Close": {
+      "source": "plyear_face_eye_Close.png",
+      "bounds": [
+        20,
+        34,
+        44,
+        41
+      ]
+    },
+    "mouth_Normal": {
+      "source": "plyear_face_mouth_Normal.png",
+      "bounds": [
+        30,
+        46,
+        34,
+        47
+      ]
+    },
+    "mouth_Sad": {
+      "source": "plyear_face_mouth_Sad.png",
+      "bounds": [
+        30,
+        46,
+        34,
+        48
+      ]
+    },
+    "mouth_Open3": {
+      "source": "plyear_face_mouth_Open3.png",
+      "bounds": [
+        29,
+        46,
+        35,
+        48
+      ]
+    },
+    "mouth_Smile": {
+      "source": "plyear_face_mouth_Smile.png",
+      "bounds": [
+        29,
+        46,
+        35,
+        48
+      ]
+    },
+    "mouth_Open2": {
+      "source": "plyear_face_mouth_Open2.png",
+      "bounds": [
+        29,
+        46,
+        35,
+        48
+      ]
+    },
+    "mouth_PuffyCheeks": {
+      "source": "plyear_face_mouth_PuffyCheeks.png",
+      "bounds": [
+        29,
+        45,
+        34,
+        48
+      ]
+    },
+    "mouth_Open1": {
+      "source": "plyear_face_mouth_Open1.png",
+      "bounds": [
+        29,
+        44,
+        35,
+        48
+      ]
+    },
+    "eyeball_Normal": {
+      "source": "plyear_face_eyeball_Normal.png",
+      "bounds": [
+        20,
+        34,
+        44,
+        41
+      ]
+    },
+    "eyeball_Lengh": {
+      "source": "plyear_face_eyeball_Lengh.png",
+      "bounds": [
+        20,
+        34,
+        44,
+        41
+      ]
+    },
+    "eyeball_Width": {
+      "source": "plyear_face_eyeball_Width.png",
+      "bounds": [
+        20,
+        34,
+        44,
+        41
+      ]
+    },
+    "eyeball_Heart": {
+      "source": "plyear_face_eyeball_Heart.png",
+      "bounds": [
+        20,
+        34,
+        44,
+        41
+      ]
+    },
+    "eyeball_Star": {
+      "source": "plyear_face_eyeball_Star.png",
+      "bounds": [
+        20,
+        34,
+        44,
+        41
+      ]
+    },
+    "eyeball_Cross": {
+      "source": "plyear_face_eyeball_Cross.png",
+      "bounds": [
+        20,
+        34,
+        44,
+        41
+      ]
+    },
+    "eyeball_BlackSclera": {
+      "source": "plyear_face_eyeball_BlackSclera.png",
+      "bounds": [
+        20,
+        34,
+        44,
+        41
+      ]
+    },
+    "base": {
+      "source": "plyear_face_mouth_PuffyCheeks.clip:plyear_face_base",
+      "bounds": [
+        12,
+        17,
+        52,
+        64
+      ]
+    },
+    "acc_EgleWing": {
+      "source": "overrides/acc_EgleWing.png",
+      "bounds": [
+        0,
+        42,
+        64,
+        64
+      ]
+    },
+    "acc_FurryNose2": {
+      "source": "overrides/acc_FurryNose2.png",
+      "bounds": [
+        26,
+        41,
+        38,
+        52
+      ]
+    }
+  }
+}

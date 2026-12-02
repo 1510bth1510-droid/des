@@ -1,0 +1,50 @@
+const {create}=require('./harness.cjs');
+const story=`
+draft=newTestDraft();commitCharacter();
+player.region='heartland_city';assert(!eventEligible(EVENTS.thomasRescue));
+player.region='central_town';assert(arrive('thomasRescue'));
+const root=document.createElement('div');
+const click=text=>{root.replaceChildren();renderThomasEvent(root);const choice=root.children.find(x=>x.textContent===formatCharacterText(text));assert(choice,text);choice.fire('click');};
+click('달려가 구한다');assert.equal(currentEvent,'thomasTalk');
+assert.equal(player.thomas.due-player.elapsedHours,HOURS_PER_YEAR);
+root.replaceChildren();renderThomasEvent(root);assert(!root.textContent.includes('함께 가자고 권한다'));
+click('곁에 앉아 이야기를 듣는다');
+`;
+create().run(story+`
+click('함께 가자고 권한다');assert(namedJoined('thomas'));assert.equal(player.thomas.due,undefined);
+let t=companionActor(0);assert(t.equipped.includes('weapon_towerShield'));assert(t.equipped.includes('cuirass'));
+const playerArm=player.body.parts.leftArm.hp,thomasArm=t.body.parts.leftArm.hp,playerStr=player.stats.str;
+withThomasChoice(()=>applyEffects({partDamage:{leftArm:5},stats:{str:-1},sanity:-4,addStates:['disease']}));
+t=companionActor(0);assert.equal(player.body.parts.leftArm.hp,playerArm);assert.equal(t.body.parts.leftArm.hp,thomasArm-5);assert.equal(player.stats.str,playerStr);assert(t.states.includes('disease'));assert(!player.states.includes('disease'));
+assert.equal(player.thomas.burdens,4);
+player.allies.push('guard');startBattle('goblin');t=companionActor(0);
+const hero=battle.actors[0],ally=companionActor(1);
+const hp=ally.current.hp;damagePart(ally,'torso',7);assert.equal(ally.current.hp,hp);
+Math.random=()=>.1;
+addStatus(hero,{id:'fear',turns:2});assert(hasStatus(t,'fear'));assert(!hasStatus(hero,'fear'));
+addStatus(ally,{id:'stat',key:'str',amount:-3,turns:2});assert(t.statuses.some(s=>s.key==='str' && s.amount===-3));
+addStatus(ally,{id:'stat',key:'str',amount:3,turns:2});assert(ally.statuses.some(s=>s.key==='str' && s.amount===3));
+assert.equal(player.thomas.burdens,7);
+player.thomas.burdens=199;const fame=player.fame;
+damagePart(hero,'torso',1);
+assert.equal(player.thomas.burdens,200);assert(thomasAuraActive());assert.equal(player.fame,fame-8);
+damagePart(hero,'torso',1);assert.equal(player.fame,fame-8);
+assert(npcReception().person.includes('토머스'));
+assert(npcReception().shop.includes('토머스'));
+assert(battle.log.some(line=>line.includes('토머스의 몸에서')));
+t.statuses=[];beginRound();assert(!hasStatus(t,'fear'));
+
+battle=null;thomasDay();assert.equal(player.fame,fame-10);
+const saved=JSON.stringify(createGameSave());loadGameSave(saved);
+assert.equal(player.thomas.burdens,201);assert(thomasAuraActive());
+dismissThomas(0);assert(!namedJoined('thomas'));assert(!thomasOutsiderReaction());assert(!namedDead('thomas'));assert.equal(player.allies[0],'guard');
+assert(!discoverThomasAftermath());
+player.elapsedHours=player.thomas.due;assert(discoverThomasAftermath());assert(namedDead('thomas'));
+assert(!discoverThomasAftermath());
+`);
+create().run(story+`
+click('작별하고 길을 떠난다');assert(!namedJoined('thomas'));
+player.elapsedHours=player.thomas.due-1;assert(!discoverThomasAftermath());
+player.elapsedHours++;assert(discoverThomasAftermath());assert.equal(currentEvent,'thomasAftermath');assert(namedDead('thomas'));
+`);
+console.log('PASS: Thomas rescue, recruitment, damage and status redirection, 200 burdens, save, dismissal, and one-year aftermath');

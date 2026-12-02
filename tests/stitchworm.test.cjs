@@ -1,0 +1,31 @@
+const {create}=require('./harness.cjs');
+create().run(`
+draft=newTestDraft();commitCharacter();
+player.inventory.glassBottle=1;
+startBattle(['bestiary_156','goblin']);
+battle.started=true;battle.round=1;battle.waiting=true;battle.activeId='hero';
+const [hero,worm,foe]=battle.actors;
+assert.equal(worm.name,'스티치웜');
+worm.ap=75;hero.ap=149;
+assert(usable(worm,'art','stitchwormSuture')===false);
+use('glassBottle');assert.equal(player.inventory.glassBottle,1);assert(!worm.captured);
+hero.ap=150;battle.targetId=foe.id;use('glassBottle');assert(!worm.captured);
+battle.targetId=worm.id;use('glassBottle');assert(worm.captured);assert.equal(worm.current.hp,0);
+assert(!player.inventory.glassBottle);assert.equal(player.inventory.capturedStitchworm,1);
+assert.equal(hero.ap,50);assert.equal(battle.targetId,foe.id);
+const kills=player.kills;resolveBattleOutcome();assert.equal(player.kills,kills);
+assert.equal(living('enemy').length,1);
+hero.ap=100;assert(changeBattleFormation(hero,'back'));
+assert(!attackReachable(hero,foe,ARTS.basic));assert(attackReachable(hero,foe,ARTS.shortbow_g5_strike));
+assert(resolveGalionCombatSpell('telekinesis',foe,hero));assert.equal(hero.position,'front');
+`);
+create().run(`
+draft=newTestDraft();commitCharacter();startBattle(['bestiary_156','goblin']);
+const [,worm,foe]=battle.actors;
+worm.ap=100;assert(usable(worm,'art','stitchwormSuture'));
+damagePart(foe,'torso',3);
+const before=foe.current.hp;
+doAction(worm,pickedTarget(worm,ARTS.stitchwormSuture),'art','stitchwormSuture');
+assert(foe.current.hp>before);
+`);
+console.log('PASS: formation, stitchworm treatment skill, AP threshold, bottle consumption and nonlethal capture');

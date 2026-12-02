@@ -1,0 +1,30 @@
+{
+  "changes": [
+    "성별 → 종족·출발 지역 → 외모 → 특성 순서",
+    "초기 종족 미선택, 인간 외형 미리보기 및 진행 차단",
+    "종족 비용 이름 옆 표시 제거",
+    "종족·아종별 귀, 동공, 피부 기본값; 털 있는 계열의 볼 털/퍼리 주둥이 선택",
+    "여우 귀 솜털, 독수리 날개, 주둥이 위 입 레이어",
+    "첨부 장발·천사 날개 픽셀 교체, 사이드테일·웨이브 선택지 제거",
+    "날개 검정/흰색/갈색, 살구색 밝기 및 홍채·동공 대비 조정",
+    "천족·마족 혼혈 또는 천족 업 70 이상만 헤일로 흘러내림",
+    "홍조 사용 표정 3개로 축소, 설정 화면 흰 배경"
+  ],
+  "verification": {
+    "automated": [
+      "race-appearance",
+      "creation-update",
+      "library-intro",
+      "player-portrait",
+      "editor",
+      "camp-simple-cooking",
+      "shop-tags",
+      "starting-possessions",
+      "intro-white-shake",
+      "intro-book-cover",
+      "narration-background"
+    ],
+    "visual": "Actual layer composites inspected for races and all 24 expressions.",
+    "browser": "Not run: Chromium executable is unavailable."
+  }
+}

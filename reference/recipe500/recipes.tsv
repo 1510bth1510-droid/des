@@ -1,0 +1,520 @@
+# 달걀·아침
+토마토 달걀볶음|eggstir|tomato200 egg120 oil12 salt3|5|달걀을 먼저 익혀 덜어 두고 붉은등과를 볶은 뒤 다시 합칩니다.
+프렌치 오믈렛|omelet|egg180 butter15 salt2 chive8|4|겉이 마르기 전에 접어 속을 촉촉하게 남깁니다.
+치즈 오믈렛|omelet|egg150 cheese50 butter12 salt2|5|치즈는 접기 직전에 넣어 녹입니다.
+버섯 오믈렛|omelet|egg150 mushroom80 butter12 parsley5 salt2|4|육버섯의 수분을 먼저 날립니다.
+시금치 프리타타|frittata|egg180 spinach100 onion50 cheese35 oil10 salt3|4|잎채소의 물기를 줄여 단단하게 구워 냅니다.
+스페인 감자 오믈렛|frittata|egg160 potato180 onion60 oil20 salt4|4|바늘목을 얇게 익힌 뒤 알물로 굳힙니다.
+샥슈카|shakshuka|tomato260 egg150 onion60 garlic5 cumin2 oil12 salt3|4|향신료를 볶아 붉은등과 소스를 만든 뒤 알을 익힙니다.
+칠비르|eggyogurt|egg120 yogurt120 garlic4 butter10 chili2 salt2|3|익힌 알을 누름풍진 요구르트 위에 올립니다.
+스코치에그|scotchegg|egg120 pork180 flour40 crumbs35 salt3 pepper1|3|익힌 알을 다진 고기로 감싸 튀깁니다.
+에그베네딕트|benedict|egg120 bread90 pork60 butter25 lemon8 vinegar6 salt2|2|빵과 고기를 굽고 따뜻한 알 소스를 따로 만듭니다.
+크로크무슈|toast|bread120 pork70 cheese60 milk60 flour10 butter15 salt2|3|양젖 소스를 바른 빵을 치즈와 함께 굽습니다.
+크로크마담|madame|bread120 pork60 cheese45 milk50 flour8 butter12 egg60 salt2|3|치즈 토스트 위에 따로 익힌 알을 얹습니다.
+프렌치토스트|frenchtoast|bread130 egg80 milk100 sugar15 butter15|5|빵을 알물에 적신 뒤 양면을 굽습니다.
+에그인어홀|egghole|bread100 egg120 butter12 salt2|5|빵 가운데를 비워 그 안에서 알을 굳힙니다.
+스크램블드에그|scramble|egg180 milk35 butter15 salt2|5|작게 저으며 부드러운 덩어리를 만듭니다.
+차완무시|steamegg|egg120 shrimp45 mushroom40 stock140 soy8|4|알물을 거르고 약하게 쪄 잔기포를 줄입니다.
+중국식 달걀찜|steamegg|egg120 stock180 soy8 sesameoil5 scallion8|5|국물에 푼 알물을 조심스럽게 찝니다.
+다마고야키|rolledomelet|egg180 sugar10 soy6 oil10|4|얇게 부은 알물을 여러 번 접어 층을 만듭니다.
+중국식 차 달걀|teaegg|egg180 tea4 soy20 staranise2 sugar8|4|익힌 알의 껍질을 깨 향신 국물에 다시 조립니다.
+달걀장조림|braise|egg180 soy35 sugar12 garlic8 scallion20|5|익힌 알에 짭짤한 양념을 배게 합니다.
+메추리알 조림|braise|quailegg160 soy25 sugar10 garlic6 sesame5|5|작은 알을 뭉개지 않도록 천천히 뒤집습니다.
+달걀샌드위치|eggsandwich|egg150 bread120 yogurt30 mustard5 lettuce30 salt2|5|익힌 알을 다져 요구르트와 섞습니다.
+에그커리|curryegg|egg180 tomato150 onion80 turmeric2 cumin2 oil12 salt3|4|알은 따로 익히고 향신 소스에 마지막으로 넣습니다.
+스코틀랜드식 귀리 팬케이크|pancake|oatflour120 milk140 egg60 butter12 salt2|4|바람귀리 반죽을 작게 나누어 부칩니다.
+팽 페르뒤 브륄레|frenchtoast|bread130 egg80 cream80 sugar25 vanilla2 butter15|3|젖은 빵을 굽고 겉의 설탕을 얇게 졸입니다.
+# 밥·볶음밥
+달걀볶음밥|friedrice|rice180 egg100 scallion25 oil15 soy10|5|밥알을 풀어 알과 섞고 마지막에 향채를 넣습니다.
+새우볶음밥|friedrice|rice180 shrimp100 egg60 carrot40 scallion20 oil15 soy10|4|새우를 따로 익힌 뒤 밥과 합칩니다.
+양저우 볶음밥|friedrice|rice180 shrimp60 pork60 egg60 pea40 carrot30 oil15 soy8|3|잘게 썬 재료를 고르게 나누어 볶습니다.
+김치볶음밥|friedrice|rice180 kimchi130 pork60 scallion20 oil15 sesameoil5|4|익은 절임잎을 볶아 신맛을 누그러뜨립니다.
+닭고기 볶음밥|friedrice|rice180 chicken100 onion50 carrot35 soy12 oil15|5|고기를 충분히 익힌 뒤 밥과 볶습니다.
+파인애플 볶음밥|friedrice|rice180 pineapple90 shrimp70 cashew25 curry3 oil15 soy8|3|향깃잔은 수분이 적어질 때까지 따로 굽습니다.
+나시고렝|friedrice|rice180 pork80 shrimp60 garlic6 chili8 soy15 sugar8 oil15|3|달짝지근한 매운 양념을 밥알에 고르게 입힙니다.
+오므라이스|omurice|rice170 egg150 chicken70 tomato100 onion50 oil15 salt3|3|볶음밥을 만든 뒤 따로 익힌 알막으로 감쌉니다.
+치킨라이스|pilaf|rice180 chicken130 onion60 tomato100 garlic6 oil15 salt3|4|곡물을 기름에 볶고 고기 국물을 흡수시킵니다.
+버섯 필라프|pilaf|rice180 mushroom130 onion60 butter15 stock200 salt3|4|육버섯의 향을 기름에 우려 밥을 짓습니다.
+우즈베크 플로프|pilaf|rice180 lamb130 carrot100 onion60 cumin3 oil18 salt4|3|고기와 돌단추를 볶은 바닥에 쌀을 얹습니다.
+양고기 비리야니|biryani|rice180 lamb150 yogurt60 onion80 saffron1 cumin2 cardamom2 oil15|2|향신료에 재운 고기와 쌀을 겹쳐 찝니다.
+닭고기 비리야니|biryani|rice180 chicken150 yogurt60 onion70 ginger6 turmeric2 cumin2 oil15|3|고기와 쌀을 따로 준비해 마지막에 함께 익힙니다.
+채소 풀라오|pilaf|rice180 pea60 carrot60 onion50 cumin2 oil15 salt3|4|부드러운 채소를 나중에 넣어 모양을 살립니다.
+사프란 라이스|pilaf|rice180 saffron1 butter18 onion40 stock220 salt3|3|노을실을 우린 물로 쌀에 향을 들입니다.
+해산물 파에야|paella|rice180 shrimp80 mussel80 squid80 tomato100 saffron1 oil18 stock250|2|넓게 편 쌀을 많이 젓지 않고 익힙니다.
+아로스네그로|paella|rice180 cuttlefish160 onion60 garlic8 tomato80 stock220 oil15|2|먹물어의 짙은 육즙을 밥에 입힙니다.
+잠발라야|paella|rice180 chicken90 pork70 shrimp70 tomato130 onion60 chili8 oil15|3|고기와 바다 고기의 국물을 함께 흡수시킵니다.
+콩밥|rice|rice180 bean80 salt2|5|불린 거인콩과 쌀을 함께 익힙니다.
+밤밥|rice|rice180 chestnut100 salt2|5|껍질 벗긴 층밤을 얹어 부서지지 않게 익힙니다.
+완두콩밥|rice|rice180 pea100 butter10 salt2|5|샘방울콩의 풋향을 밥에 남깁니다.
+참치마요 덮밥|ricebowl|rice180 tuna100 egg60 yogurt25 soy12 scallion15|4|익힌 참치와 알을 밥 위에 얹습니다.
+소고기 덮밥|ricebowl|rice180 beef130 onion80 soy20 sugar10 ginger5|4|얇게 저민 고기를 단맛 도는 국물에 익힙니다.
+장어덮밥|ricegrill|rice180 eel150 soy20 sugar15 ginger6 sesame5|3|장어를 먼저 굽고 양념을 얇게 덧입힙니다.
+상추쌈밥|ricewrap|rice180 lettuce100 pork100 soy12 sesameoil6 chili5|4|익힌 밥과 고기를 쌈버선 잎에 나누어 쌉니다.
+# 죽·곡물
+흰쌀죽|congee|rice120 salt2|5|쌀알이 부드럽게 풀어질 때까지 저어 줍니다.
+닭죽|congee|rice100 chicken120 garlic6 scallion20 salt3|5|고기를 삶아 찢고 쌀과 다시 끓입니다.
+전복죽|congee|rice100 abalone100 sesameoil8 salt3|3|숨구멍돌귀를 잘게 썰어 곡물과 익힙니다.
+새우죽|congee|rice110 shrimp100 carrot35 scallion15 salt3|4|다진 바다 고기를 넣어 담백하게 끓입니다.
+단호박죽|sweetporridge|riceflour70 pumpkin200 sugar20 salt2|4|익힌 박 과육에 쌀가루를 풀어 농도를 잡습니다.
+팥죽|sweetporridge|adzuki150 riceflour60 sugar15 salt2|4|콩을 부드럽게 삶고 작은 반죽을 띄웁니다.
+잣죽|sweetporridge|rice100 pinenut70 milk80 salt2|3|겨울눈잣을 곱게 갈아 마지막에 섞습니다.
+깨죽|sweetporridge|rice100 sesame70 salt2 sugar10|4|볶아 빻은 쏟음낟으로 고소함을 더합니다.
+귀리죽|porridge|oat100 milk180 sugar15 butter8|5|바람귀리를 천천히 저어 걸쭉하게 만듭니다.
+사과 귀리죽|porridge|oat100 apple120 milk150 syrup15 cinnamon5|5|사과를 잘게 넣고 충연초꿀로 향을 냅니다.
+바나나 귀리죽|porridge|oat100 banana120 milk140 walnut25 sugar10|5|부드러운 솜깍지를 으깨 곡물과 섞습니다.
+보리 포리지|porridge|barley120 milk160 butter10 salt2|5|푸른까락보리를 부드럽게 익힙니다.
+수수죽|porridge|sorghum120 milk150 sugar20 salt2|5|흰수수의 알이 퍼질 때까지 끓입니다.
+기장죽|porridge|millet120 pumpkin100 sugar15 salt2|5|풀종알과 박 과육을 함께 익힙니다.
+조죽|porridge|foxtail120 potato70 salt3|5|빗털조와 구근을 부드럽게 풉니다.
+퀴노아 포리지|porridge|quinoa110 milk160 blueberry70 honey15|4|소금눈알을 씻고 과일은 마지막에 넣습니다.
+테프죽|porridge|teff100 milk180 butter12 sugar15|4|먼지낟을 고르게 저어 작은 덩어리를 풉니다.
+폴렌타|polenta|cornmeal130 milk180 butter20 cheese35 salt3|4|가루를 조금씩 부어 뭉치지 않게 젓습니다.
+치즈 그리츠|polenta|cornmeal120 cream100 cheese60 butter15 salt3|4|부드럽게 익힌 곡물에 유제품을 섞습니다.
+버섯 리소토|risotto|rice150 mushroom120 onion50 butter18 cheese35 stock220|3|국물을 나눠 넣으며 쌀을 저어 익힙니다.
+사프란 리소토|risotto|rice150 saffron1 onion50 butter20 cheese40 stock220|2|노을실 향을 살리고 쌀알의 중심을 남깁니다.
+해산물 리소토|risotto|rice150 shrimp70 squid70 mussel70 onion50 stock220 oil15|3|바다 고기의 국물을 쌀에 조금씩 먹입니다.
+토마토 리소토|risotto|rice150 tomato180 onion50 basil6 butter18 cheese30|4|붉은등과를 졸인 뒤 쌀과 합칩니다.
+굴 리소토|risotto|rice150 oyster120 onion40 cream70 butter15 stock180|3|실드 오이스터를 너무 오래 끓이지 않습니다.
+쿠스쿠스 채소찜|couscous|wheatflour150 carrot70 chickpea70 onion50 cumin2 oil12 salt3|3|잘게 뭉친 곡물을 쪄 채소와 섞습니다.
+# 국수·면
+잔치국수|noodlesoup|wheatflour170 anchovy25 scallion25 egg60 carrot40 soy12|4|가는 면을 삶아 맑은 바다 고기 국물에 담습니다.
+닭칼국수|noodlesoup|wheatflour170 chicken130 garlic6 onion60 scallion20 salt3|4|넓게 민 면을 고기 국물에 넣습니다.
+바지락칼국수|noodlesoup|wheatflour170 clam130 onion50 garlic6 scallion20 salt3|4|조개가 낸 국물에 납작한 면을 익힙니다.
+우동|noodlesoup|wheatflour180 anchovy20 soy18 scallion25 mushroom50|4|굵게 만든 면을 충분히 익힙니다.
+카레우동|currynoodle|wheatflour170 beef90 onion80 curry5 soy10 oil12|3|진한 향신 국물을 면에 얹습니다.
+미소라멘|ramen|wheatflour170 pork130 miso35 garlic6 cabbage70 scallion20|3|발효 콩장 국물에 고기와 면을 넣습니다.
+쇼유라멘|ramen|wheatflour170 chicken130 soy30 egg60 scallion20 ginger6|3|짭짤한 국물과 따로 익힌 알을 곁들입니다.
+탄탄면|ramen|wheatflour170 pork100 sesame35 peanut30 chili8 soy15|3|고소한 씨앗 양념과 매운 다진 고기를 섞습니다.
+짜장면|beanpasteNoodle|wheatflour180 beanpaste60 pork100 onion100 cabbage70 oil15|3|콩장과 채소를 충분히 볶아 면에 얹습니다.
+짬뽕|noodlesoup|wheatflour170 squid80 mussel80 shrimp60 napa80 chili10 garlic8|3|바다 고기와 매운 잎양념으로 국물을 냅니다.
+볶음우동|friednoodle|wheatflour180 pork90 cabbage100 carrot40 soy20 oil15|4|삶은 굵은 면을 채소와 함께 볶습니다.
+야키소바|friednoodle|wheatflour170 pork80 cabbage100 onion60 soy20 vinegar10 oil15|4|면을 풀어 양념이 고르게 스미게 합니다.
+팟타이|friednoodle|riceflour170 shrimp90 egg60 peanut30 tamarind15 sugar12 oil15|3|신맛과 단맛을 맞추고 땅등개암을 뿌립니다.
+쌀국수|noodlesoup|riceflour170 beef130 onion60 coriander8 ginger8 staranise2|3|향신 국물을 먼저 내고 쌀면을 넣습니다.
+카오소이|currynoodle|wheatflour160 chicken140 coconutmilk150 curry5 lime12 chili6 oil15|3|물북씨의 고소한 국물에 면을 담습니다.
+미고렝|friednoodle|wheatflour170 shrimp80 egg60 cabbage70 soy20 sugar10 chili8 oil15|3|면에 달고 매운 양념을 코팅합니다.
+비빔국수|coldnoodle|wheatflour170 cucumber80 chili12 vinegar20 sugar15 sesame8|4|삶아 식힌 면을 새콤한 양념에 버무립니다.
+메밀국수|coldnoodle|buckwheatflour170 soy25 radish50 scallion20 wasabi4|4|세모등 면을 삶아 차게 식힙니다.
+콩국수|coldnoodle|wheatflour160 soymilk220 cucumber70 sesame15 salt3|4|차게 둔 콩물에 삶은 면을 넣습니다.
+비앙비앙면|oilednoodle|wheatflour180 chili10 garlic10 scallion30 vinegar15 oil20 soy12|3|넓은 면 위에 향신 기름을 끼얹습니다.
+단단 볶음면|friednoodle|wheatflour170 pork110 peanut30 chili8 garlic8 soy18 oil15|3|고기 양념이 면 사이에 고르게 배도록 볶습니다.
+라그만|noodlestew|wheatflour180 lamb120 tomato130 onion70 carrot50 cumin3 oil15|3|손으로 늘인 면에 고기 채소 스튜를 얹습니다.
+잡채|friednoodle|starch170 beef80 spinach80 carrot50 onion60 soy20 sesameoil10|3|전분 면과 채소를 따로 익혀 합칩니다.
+분짜|noodlegrill|riceflour160 pork150 lettuce70 lime18 sugar15 soy15 garlic6|3|구운 고기와 가는 쌀면을 새콤한 양념에 곁들입니다.
+완탕면|wontonnoodle|wheatflour170 pork90 shrimp70 scallion25 soy15 ginger6|2|속을 채운 작은 만두와 면을 함께 준비합니다.
+# 파스타
+알리오올리오|pastaOil|wheatflour180 garlic15 oliveoil25 chili5 parsley5 salt3|4|향을 낸 기름에 삶은 면을 섞습니다.
+토마토 스파게티|pastaTomato|wheatflour180 tomato220 garlic8 onion50 basil6 oliveoil15|4|붉은등과 소스를 따로 졸여 면과 합칩니다.
+아라비아타|pastaTomato|wheatflour180 tomato210 chili12 garlic12 oliveoil20 parsley5|4|매운 잎과 누름풍진을 기름에 먼저 볶습니다.
+푸타네스카|pastaTomato|wheatflour180 tomato180 anchovy35 olive40 garlic8 chili5 oil15|3|짠 바다 고기와 절인 열매로 감칠맛을 냅니다.
+볼로네제|pastaRagu|wheatflour180 beef140 tomato150 onion60 carrot50 celery30 oil15|3|잘게 다진 고기와 채소를 충분히 조립니다.
+카르보나라|pastaEgg|wheatflour180 pork90 egg120 cheese60 pepper2 salt2|3|불을 낮추고 알물을 섞어 과하게 굳지 않게 합니다.
+알프레도|pastaCream|wheatflour180 cream150 butter25 cheese55 salt2|3|양젖 지방과 치즈로 면을 매끈하게 감쌉니다.
+버섯 크림 파스타|pastaCream|wheatflour180 mushroom140 cream130 onion50 butter15 cheese30|4|육버섯을 먼저 구워 진한 향을 냅니다.
+시금치 크림 파스타|pastaCream|wheatflour180 spinach120 cream130 garlic8 butter15 cheese35|4|한철깃의 수분을 줄여 크림과 합칩니다.
+페스토 파스타|pastaPesto|wheatflour180 basil35 pinenut35 cheese45 oliveoil25 garlic6|3|향잎과 씨앗을 절구에 갈아 삶은 면에 섞습니다.
+봉골레|pastaClam|wheatflour180 clam180 garlic12 oliveoil25 parsley6 wine50|3|조개가 입을 벌리며 낸 국물을 면에 먹입니다.
+홍합 토마토 파스타|pastaTomato|wheatflour180 mussel160 tomato180 garlic8 oil15 parsley6|3|조개 국물과 붉은등과를 함께 졸입니다.
+새우 레몬 파스타|pastaOil|wheatflour180 shrimp130 lemon20 garlic10 oliveoil20 parsley6|3|새우를 익히고 신맛은 마지막에 더합니다.
+게살 크림 파스타|pastaCream|wheatflour180 crab140 cream140 onion40 butter15 cheese30|2|발라낸 게살을 부드러운 소스에 섞습니다.
+오징어 먹물 파스타|pastaOil|wheatflour180 cuttlefish160 garlic10 oliveoil20 tomato80|2|먹물어의 진한 즙을 면에 입힙니다.
+연어 크림 파스타|pastaCream|wheatflour180 salmon140 cream140 dill6 butter15 lemon12|3|익힌 기름진 생선살을 크림과 섞습니다.
+참치 토마토 파스타|pastaTomato|wheatflour180 tuna130 tomato190 onion50 olive30 oil15|4|참치를 부수어 소스 속에 고르게 섞습니다.
+오레키에테 브로콜리|pastaVeg|wheatflour180 broccoli160 anchovy25 garlic10 oliveoil20|3|작게 빚은 면에 부드러운 꽃채소 소스를 묻힙니다.
+호박 라비올리|ravioli|wheatflour180 pumpkin150 cheese50 egg60 nutmeg1 butter20|2|박과 치즈 속을 반죽에 봉하고 삶습니다.
+시금치 치즈 라비올리|ravioli|wheatflour180 spinach130 cheese80 egg60 butter20 sage5|2|익힌 잎과 치즈를 속으로 채웁니다.
+고기 라자냐|lasagna|wheatflour160 beef150 tomato170 milk130 cheese90 onion50 butter15|2|면과 고기 소스를 여러 겹 쌓아 굽습니다.
+가지 파르미자나|gratin|eggplant230 tomato180 cheese100 basil6 oil18 salt3|3|구운 열매 채소와 소스를 겹쳐 굽습니다.
+감자 뇨키|gnocchi|potato230 wheatflour100 egg50 butter20 sage5 salt3|3|익힌 구근을 반죽해 작은 조각으로 삶습니다.
+마카로니 앤 치즈|pastabake|wheatflour180 milk150 cheese110 butter20 flour15 salt3|4|삶은 면에 치즈 소스를 입혀 다시 굽습니다.
+파스타 에 파졸리|pastasoup|wheatflour120 kidney100 tomato150 onion60 celery35 oil15|4|콩을 푹 익힌 국물에 짧은 면을 넣습니다.
+# 수프·탕
+프렌치 어니언 수프|onionsoup|onion260 butter20 stock250 bread60 cheese40|3|흰마디를 갈색이 될 때까지 볶고 빵과 치즈를 올립니다.
+토마토 수프|soup|tomato240 onion70 garlic8 stock220 cream50 oil12|5|붉은등과를 뭉근히 끓여 부드럽게 풉니다.
+당근 포타주|pureesoup|carrot230 potato80 onion60 milk180 butter15|4|삶은 덩이를 으깨 매끈한 수프로 만듭니다.
+감자 수프|pureesoup|potato250 onion60 milk180 cream60 butter15 salt3|5|바늘목의 거친 맛을 양젖으로 누그러뜨립니다.
+비시수아즈|pureesoup|potato220 leek120 stock200 cream80 butter15|3|구근과 잎자루를 익혀 걸러 식힙니다.
+브로콜리 수프|pureesoup|broccoli220 onion60 milk180 cheese40 butter15|4|청솔방울을 푹 익혀 부드럽게 갈아 냅니다.
+콜리플라워 수프|pureesoup|cauliflower220 onion60 stock180 cream70 butter15|4|분필덩이의 단맛을 살려 매끈하게 만듭니다.
+버섯 크림 수프|pureesoup|mushroom220 onion70 cream130 milk130 butter18|4|육버섯 일부를 먼저 구워 향을 더합니다.
+완두콩 수프|pureesoup|pea220 onion60 stock200 milk80 mint4 butter12|4|샘방울콩을 푼 뒤 혀박하를 조금 넣습니다.
+옥수수 차우더|chowder|corn180 potato100 milk200 onion60 butter15 flour15|4|곱게 간 곡물과 알갱이를 함께 남깁니다.
+클램 차우더|chowder|clam160 potato140 milk180 cream70 onion60 butter18|3|조개와 구근을 양젖 국물에 익힙니다.
+미네스트로네|soup|tomato160 kidney70 cabbage80 carrot60 onion60 celery30 stock200|4|단단한 콩부터 익히고 잎은 마지막에 넣습니다.
+가스파초|coldsoup|tomato250 cucumber120 bread50 garlic6 oliveoil18 vinegar12|4|생재료를 곱게 갈아 신맛을 맞춥니다.
+보르시|soup|beet160 cabbage120 beef100 tomato120 onion60 stock220 vinegar12|3|붉은굽의 빛과 산미가 남도록 끓입니다.
+렌틸 수프|soup|lentil150 carrot80 onion70 cumin3 stock240 oil12|5|납작동전콩을 부드럽게 풀어 익힙니다.
+하리라|soup|lamb90 chickpea80 lentil60 tomato180 onion60 coriander8 cumin3|3|고기와 콩이 충분히 익은 뒤 향잎을 넣습니다.
+타르하나 수프|soup|wheatflour80 yogurt130 tomato160 onion60 mint4 stock180|3|발효 유제품과 곡물을 국물에 고르게 풉니다.
+똠얌꿍|spicysoup|shrimp160 lemonflower8 lime20 chili10 mushroom100 stock250|3|향초를 먼저 우려 새우와 신맛을 더합니다.
+톰카가이|spicysoup|chicken150 coconutmilk200 ginger10 lime15 lemonflower8 mushroom80|3|고기를 물북씨의 고소한 국물에 익힙니다.
+미소시루|soup|tofu120 miso35 scallion25 mushroom60 stock250|5|발효 콩장은 국물에 풀어 넣습니다.
+소고기뭇국|soup|beef130 radish180 scallion30 garlic8 soy12|5|무 대체 구근과 고기를 맑게 끓입니다.
+콩나물국|soup|beansprout200 garlic6 scallion25 salt3 anchovy20|5|새로 기른 콩싹의 풋내를 충분히 익힙니다.
+닭곰탕|soup|chicken220 garlic10 scallion40 salt4 pepper1|4|고기를 삶아 결대로 찢고 국물에 돌려 넣습니다.
+대구맑은탕|soup|cod200 radish150 scallion35 garlic8 salt3|4|흰살을 부수지 않도록 잔잔하게 끓입니다.
+홍합탕|soup|mussel250 garlic8 leek60 salt3 pepper1|5|입을 벌린 조개의 국물을 살려 냅니다.
+# 찌개·스튜
+김치찌개|stew|kimchi220 pork150 tofu100 scallion30 chili8 garlic8|4|절임잎과 고기를 먼저 볶아 국물을 냅니다.
+된장찌개|stew|miso45 tofu150 potato120 mushroom80 onion60 chili5|5|콩장의 짠맛과 구근의 단맛을 맞춥니다.
+순두부찌개|stew|softtofu250 clam100 egg60 chili10 scallion25 garlic6|4|연한 콩굳힘은 마지막에 넣습니다.
+청국장찌개|stew|fermentedbean80 tofu120 radish100 kimchi80 scallion25|4|콩 향이 살아 있도록 마지막에 콩장을 풉니다.
+감자탕|stew|pork220 potato180 napa100 miso25 garlic10 chili10|3|질긴 고기와 잎을 뭉근하게 익힙니다.
+닭볶음탕|stew|chicken220 potato180 carrot70 onion80 chili15 soy25 sugar12|3|단단한 구근을 먼저 익히고 고기에 양념을 배게 합니다.
+매운탕|spicystew|carp220 radish150 scallion40 chili15 garlic10 coriander8|3|민물고기의 향을 매운 잎과 향채로 잡습니다.
+부야베스|seafoodstew|cod120 shrimp90 mussel100 tomato160 fennel50 saffron1 oil15|2|서로 다른 바다 고기를 익는 순서대로 넣습니다.
+치오피노|seafoodstew|clam100 mussel100 squid100 tomato200 onion70 wine60 garlic10|3|붉은 국물에 해산물을 나누어 익힙니다.
+비프 부르기뇽|winebraise|beef220 wine130 mushroom100 onion100 carrot80 thyme4 butter15|2|고기를 먼저 구워 향을 내고 포도주에 조립니다.
+굴라시|stew|beef200 onion140 tomato140 potato130 chili8 cumin3 oil15|3|흰마디와 매운 양념을 고기에 충분히 배게 합니다.
+아이리시 스튜|stew|lamb220 potato180 onion100 carrot90 thyme4 salt4|4|향이 강한 고기를 구근과 함께 뭉근히 익힙니다.
+카술레|stew|kidney150 pork150 duck100 onion80 tomato120 garlic10|2|콩을 먼저 익히고 서로 다른 고기를 합칩니다.
+라타투이|vegetablestew|eggplant160 tomato180 onion100 pumpkin120 oregano4 oliveoil20|4|채소를 먼저 구워 모양을 남기고 조립니다.
+치킨 카차토레|stew|chicken220 tomato180 onion80 mushroom100 olive40 wine60|3|구운 가금 고기를 새콤한 소스에 익힙니다.
+오소부코|braise|beef230 carrot90 onion80 celery40 tomato120 wine70|2|두툼한 고기에 채소 소스가 배게 합니다.
+나바랭|stew|lamb200 turnip120 carrot90 pea60 onion70 tomato100|3|단단한 뿌리와 연한 콩을 시차를 두고 넣습니다.
+모로코 양고기 타진|tagine|lamb200 apricot100 chickpea80 onion80 cumin3 cinnamon8 oil15|2|말랑한 열매의 단맛을 고기 소스에 들입니다.
+닭고기 올리브 타진|tagine|chicken220 olive70 lemon25 onion100 coriander8 cumin3 oil15|3|짠 열매와 신맛이 고기 속까지 스미게 합니다.
+칠리 콘 카르네|stew|beef160 kidney140 tomato200 onion80 chili15 cumin4|3|콩이 부드러워진 뒤 고기 소스와 합칩니다.
+검보|stew|chicken130 shrimp100 okra130 onion80 celery40 flour30 oil25|2|구운 가루로 국물의 바탕을 만듭니다.
+렌당|coconutbraise|beef230 coconutmilk220 ginger10 turmeric3 chili12 lemongrass8|2|양념 국물을 졸여 고기 표면에 입힙니다.
+버터치킨|curry|chicken220 tomato180 cream100 butter25 yogurt60 curry5|3|양젖 소스의 지방과 신맛을 조화시킵니다.
+치킨 코르마|curry|chicken220 yogurt100 cashew45 onion80 cardamom2 cream60|2|곱게 간 견과를 소스에 풀어 걸쭉하게 합니다.
+병아리콩 커리|curry|chickpea200 tomato180 onion80 cumin4 turmeric3 chili8 oil15|4|충분히 익힌 마라카스콩에 양념을 입힙니다.
+# 돼지고기·소고기
+돼지고기 생강구이|panmeat|pork220 ginger18 soy20 sugar10 oil12|4|얇은 고기에 물매듭 양념을 입혀 굽습니다.
+제육볶음|stirfry|pork220 onion100 scallion40 chili18 soy20 sugar12 oil15|4|고기를 먼저 익히고 잎자루를 넣습니다.
+돼지고기 숙주볶음|stirfry|pork200 beansprout180 garlic10 soy20 oil15|5|콩싹은 숨이 살짝 죽을 만큼만 볶습니다.
+탕수육|sweetsour|pork220 starch80 pineapple80 onion60 vinegar30 sugar25 soy10|3|튀긴 고기에 별도로 만든 새콤한 소스를 곁들입니다.
+꿔바로우|sweetsour|pork220 starch90 ginger12 vinegar35 sugar30 oil20|3|얇게 편 고기를 바삭하게 튀긴 뒤 소스를 입힙니다.
+동파육|braise|pork260 soy35 wine70 sugar25 ginger15 scallion50|2|두툼한 고기에 진한 양념을 천천히 스미게 합니다.
+홍소육|braise|pork240 soy30 sugar25 staranise3 ginger12 onion50|3|설탕을 졸인 빛이 고기에 배게 합니다.
+차슈|braise|pork240 soy30 sugar25 garlic10 ginger12 wine60|3|고기를 뭉쳐 모양을 잡고 달고 짠 국물에 익힙니다.
+차시우|roastmeat|pork240 honey25 soy25 garlic10 fivespice4 oil10|3|단 양념을 여러 번 덧발라 굽습니다.
+돈가스|cutlet|pork220 flour50 egg60 crumbs80 salt3 oil25|4|고기를 얇게 펴고 가루와 알물과 빵가루를 입힙니다.
+슈니첼|cutlet|pork220 flour45 egg60 crumbs70 lemon20 salt3 oil25|4|얇게 편 고기를 튀기고 신맛을 곁들입니다.
+코르동블뢰|stuffedcutlet|pork200 cheese70 flour45 egg60 crumbs70 salt3|2|고기 안에 치즈를 넣고 이음매를 단단히 막습니다.
+포크찹|panmeat|pork250 butter20 thyme5 garlic10 apple100 salt4|3|두툼한 고기를 굽고 열매 소스를 곁들입니다.
+소고기 스테이크|panmeat|beef260 butter25 rosemary5 garlic10 salt4 pepper2|3|겉을 구운 뒤 휴지시켜 육즙을 고르게 합니다.
+스테이크 오 푸아브르|peppersteak|beef240 pepper10 cream100 butter20 wine50 salt3|2|검은돌알을 굵게 빻아 고기 표면에 붙입니다.
+비프 스트로가노프|creamstew|beef220 mushroom130 onion90 cream140 mustard10 butter15|3|고기를 먼저 구워 덜어 두고 소스를 만듭니다.
+불고기|panmeat|beef220 pear80 onion100 soy25 sugar15 sesameoil10 garlic10|4|갈아 낸 맑은배판 양념에 고기를 재웁니다.
+갈비찜|braise|beef240 radish140 carrot90 soy30 pear60 garlic10 sugar15|3|단단한 고기에 뿌리 채소와 단 양념을 배게 합니다.
+소고기 장조림|braise|beef220 soy40 garlic20 chili8 sugar15|4|결이 잡힌 고기를 익혀 잘게 찢습니다.
+비프 웰링턴|wellington|beef230 mushroom150 wheatflour170 butter70 egg60 mustard12|1|구운 고기와 버섯을 반죽으로 감싸 굽습니다.
+셰퍼드 파이 소고기식|meatpie|beef180 potato220 carrot80 onion80 milk90 butter25|3|고기 소스 위에 으깬 구근을 덮어 굽습니다.
+햄버거스테이크|hamburg|beef180 pork80 onion90 egg60 crumbs45 salt4 pepper2|4|고기와 양념을 치대 두툼하게 빚어 굽습니다.
+미트볼 토마토조림|meatballs|beef150 pork100 egg60 crumbs40 tomato180 onion70|3|작게 빚은 고기를 먼저 구워 소스에 넣습니다.
+로스트비프|roastmeat|beef300 rosemary6 garlic12 oil15 salt5 pepper2|2|한 덩어리로 구운 뒤 결을 가로질러 썹니다.
+소고기 양배추말이|cabbageroll|beef180 cabbage200 rice70 onion70 tomato160 salt4|3|부드럽게 익힌 잎으로 속을 감싸 조립니다.
+# 양·사슴·토끼
+양갈비 허브구이|grillmeat|lamb260 rosemary7 garlic12 oil18 salt4|3|향잎을 다져 고기에 문지르고 굽습니다.
+시시케밥|kebab|lamb220 onion100 cumin4 coriander8 oil15 salt4|3|고기와 흰마디를 번갈아 꿰어 굽습니다.
+아다나 케밥|kebabmince|lamb230 chili18 onion70 cumin3 salt4|3|다진 고기를 치대 꼬치에 넓게 붙입니다.
+쾨프테|meatballs|lamb200 onion80 crumbs45 egg50 cumin4 parsley8|4|잘게 다진 향채와 고기를 치대 빚습니다.
+무사카|moussaka|lamb180 eggplant220 tomato160 milk120 flour25 cheese45|2|구운 채소와 고기 소스를 층으로 쌓습니다.
+양고기 로간조시|curry|lamb230 yogurt120 onion90 ginger10 chili12 cumin4|3|붉은 매운 양념과 유제품으로 고기를 조립니다.
+양고기 빈달루|curry|lamb230 vinegar30 garlic18 chili18 cumin4 onion90|3|신맛이 밴 고기를 매운 양념에 익힙니다.
+양고기 민트파이|meatpie|lamb180 wheatflour150 onion80 potato120 mint8 butter45|3|고기 속과 혀박하를 반죽으로 봉합니다.
+양고기 아로스|pilaf|lamb180 rice180 tomato140 onion80 cumin3 oil15|3|구운 고기 국물을 곡물에 흡수시킵니다.
+양고기 돌마|leafroll|lamb170 rice100 grapeleaf170 onion70 mint5 lemon18|2|부드러운 잎으로 작은 속을 돌돌 맙니다.
+사슴 스테이크|panmeat|venison240 butter20 pepper3 rosemary5 salt4|3|기름기 적은 고기를 과하게 굽지 않습니다.
+사슴고기 적포도주찜|winebraise|venison230 wine130 carrot90 onion90 thyme5 butter18|2|진한 고기 향을 포도주와 뿌리 채소로 감쌉니다.
+사슴고기 미트파이|meatpie|venison180 wheatflour170 mushroom100 onion80 butter45|2|부드럽게 조린 속을 반죽에 넣습니다.
+순록고기 크림조림|creamstew|reindeer220 mushroom100 cream130 onion70 butter15 pepper2|3|얇게 썬 고기를 양젖 소스에 익힙니다.
+순록고기 보리수프|soup|reindeer170 barley100 carrot90 onion70 stock220 salt4|4|곡물이 부드러워지도록 국물을 충분히 넣습니다.
+토끼 프리카세|creamstew|rabbit230 mushroom130 cream140 onion80 butter18|3|토끼 고기를 부드럽고 밝은 소스에 익힙니다.
+토끼 머스터드찜|braise|rabbit230 mustard25 wine80 cream70 onion90 thyme5|3|찡매듭 양념을 고기에 발라 조립니다.
+토끼 마늘구이|roastmeat|rabbit250 garlic25 rosemary6 oliveoil20 lemon20 salt4|3|누름풍진을 넉넉히 넣고 통째로 굽습니다.
+토끼 파에야|paella|rabbit170 rice180 tomato130 pea70 saffron1 stock220|2|고기와 쌀을 넓게 펴서 익힙니다.
+키마알루|curry|lamb180 potato160 onion100 tomato140 cumin4 oil15|3|다진 고기와 단단한 구근을 향신 소스에 익힙니다.
+염소고기 스튜|stew|goat230 potato170 carrot90 onion80 thyme5 salt4|4|질긴 부위를 구근과 함께 조립니다.
+야크 모모|dumpling|yak180 wheatflour180 onion80 ginger10 salt4|3|다진 붉은 고기를 작은 반죽에 봉해 찝니다.
+물소고기 꼬치|kebab|buffalo230 onion100 cumin4 chili10 oil15 salt4|3|단단한 살을 작게 썰어 꼬치에 꿰어 굽습니다.
+들소고기 버거|burger|bison220 bread120 lettuce50 tomato70 onion40 mustard10|3|기름기 적은 고기를 두툼하게 빚어 빵에 넣습니다.
+양고기 바스마|stew|lamb220 cabbage150 potato150 carrot80 onion100 cumin3|3|냄비에 재료를 층층이 놓고 뚜껑을 덮어 익힙니다.
+# 가금 요리
+닭고기 허브구이|roastmeat|chicken260 rosemary6 garlic12 butter20 lemon20 salt4|4|껍질 쪽을 말려 향을 입히고 굽습니다.
+로스트치킨|roastmeat|chicken300 potato140 onion80 butter25 thyme5 salt4|3|구근과 함께 구워 흘러나온 육즙을 받습니다.
+코크오뱅|winebraise|chicken250 wine140 mushroom120 onion100 butter20 thyme5|2|포도주에 가금 고기와 버섯을 조립니다.
+치킨 프리카세|creamstew|chicken240 mushroom120 cream150 onion80 butter18|3|고기를 노릇하게 익히고 밝은 소스를 만듭니다.
+치킨 키이우|stuffedcutlet|chicken220 butter60 garlic10 parsley8 flour45 egg60 crumbs70|2|향초 버터를 고기 안에 넣고 빈틈없이 봉합니다.
+치킨 파르미자나|cutletbake|chicken220 flour40 egg60 crumbs60 tomato160 cheese70|3|튀긴 가금 고기 위에 소스와 치즈를 얹어 굽습니다.
+치킨 피카타|panmeat|chicken220 flour35 lemon30 butter25 wine50 salt3|3|얇은 고기에 신맛 나는 소스를 끼얹습니다.
+가라아게|marinatedfry|chicken240 starch75 soy20 ginger15 garlic8 oil25|4|재운 고기에 얇게 전분을 입혀 튀깁니다.
+닭강정|sweetsour|chicken230 starch80 chili12 honey30 soy20 garlic10|3|바삭한 고기에 매콤하고 달콤한 양념을 입힙니다.
+프라이드치킨|marinatedfry|chicken250 flour85 milk80 pepper3 salt4 oil30|4|양젖에 재운 고기에 가루옷을 입힙니다.
+치킨너겟|nugget|chicken220 flour50 egg60 crumbs70 salt3 oil25|4|다진 살을 한입 크기로 성형해 튀깁니다.
+닭꼬치|kebab|chicken230 scallion100 soy20 sugar15 ginger8|4|고기와 배받이잎자루를 번갈아 꿰어 굽습니다.
+데리야키치킨|panmeat|chicken240 soy30 sugar25 wine50 ginger8 oil12|4|졸아든 양념을 고기 표면에 고르게 바릅니다.
+궁보계정|stirfry|chicken220 peanut55 chili15 scallion60 soy20 vinegar18 sugar12|3|견과는 바삭함이 남도록 마지막에 넣습니다.
+유린기|crispySalad|chicken220 starch70 lettuce90 soy20 vinegar25 sugar18 chili8|3|튀긴 고기를 차가운 잎과 새콤한 양념에 얹습니다.
+안동찜닭|stew|chicken260 potato170 starch80 onion90 soy35 sugar20 chili8|3|고기와 구근을 조리고 전분 면을 넣습니다.
+닭갈비|stirfry|chicken230 cabbage170 sweetpotato140 chili18 soy20 sugar15 oil15|4|단 구근과 잎을 매운 고기 양념에 볶습니다.
+삼계탕|soup|chicken300 rice70 chestnut60 garlic15 jujube35 salt4|2|가금 고기 속에 곡물과 열매를 채워 끓입니다.
+북경오리식 구이|roastmeat|duck280 honey25 vinegar20 soy25 scallion50 cucumber80|2|껍질의 수분을 줄이고 단 양념을 얇게 입힙니다.
+오리 콩피|confit|duck260 oil150 garlic15 thyme6 salt5|2|지방 속에서 부드럽게 익힌 뒤 겉을 굽습니다.
+오리 오렌지소스|fruitmeat|duck250 orange140 sugar20 vinegar20 butter20|2|구운 오리에 단맛과 신맛이 도는 소스를 곁들입니다.
+칠면조 로스트|roastmeat|turkey300 chestnut90 butter30 sage6 onion80 salt4|2|가슴살이 마르지 않도록 지방을 덧바릅니다.
+메추라기 포도구이|fruitmeat|quail240 grape150 butter25 thyme5 salt4|3|작은 새고기에 열매의 단맛을 입힙니다.
+꿩 버섯찜|stew|pheasant240 mushroom160 onion90 wine70 thyme5 salt4|3|사냥새의 단단한 결을 충분히 익힙니다.
+뿔닭 사프란찜|tagine|guineafowl240 onion110 lemon25 saffron1 olive60 oil18|2|향신 국물을 가금 고기에 천천히 배게 합니다.
+# 생선 요리
+연어 허브구이|panfish|salmon230 dill8 lemon25 butter20 salt3|4|껍질 쪽부터 굽고 향잎은 마지막에 더합니다.
+연어 데리야키|glazedfish|salmon230 soy25 sugar20 ginger10 oil10|4|생선을 부수지 않도록 뒤집어 양념을 바릅니다.
+연어 파피요트|fishparcel|salmon220 leek100 carrot60 lemon25 oil15 thyme5|3|연한 잎으로 감싸 수분을 가둔 채 익힙니다.
+연어 크로켓|croquette|salmon150 potato180 egg60 crumbs60 salt3|3|익힌 생선살과 구근을 빚어 튀깁니다.
+훈제연어 감자샐러드|smokedSalad|salmon160 potato180 yogurt60 dill8 mustard10|3|생선을 훈연하고 익힌 구근과 가볍게 섞습니다.
+고등어 소금구이|grillfish|mackerel250 salt8 radish100 lemon20|5|생선에 소금을 고르게 치고 껍질을 구워 냅니다.
+고등어 무조림|fishbraise|mackerel230 radish200 soy25 chili10 garlic8 ginger8|4|구근을 먼저 익혀 생선 국물을 먹입니다.
+고등어 미소조림|fishbraise|mackerel230 miso35 sugar18 ginger15 wine40|4|발효 콩장과 향근으로 기름진 살의 향을 정리합니다.
+청어 머스터드구이|grillfish|herring240 mustard20 vinegar15 onion70 oil15|4|찡매듭 양념을 발라 구운 생선을 곁들입니다.
+정어리 토마토조림|fishbraise|sardine240 tomato200 onion70 garlic10 oliveoil15|4|작은 생선을 붉은등과 국물에 익힙니다.
+전갱이 남반절임|nanban|horsemackerel220 starch50 onion100 vinegar35 sugar20 carrot50|3|튀긴 생선을 새콤한 채소 양념에 담급니다.
+갈치조림|fishbraise|hairtail240 radish180 potato120 chili12 soy25 garlic10|4|단단한 구근 위에 생선 토막을 놓습니다.
+대구 버터구이|panfish|cod230 butter25 garlic10 lemon25 parsley7 salt3|4|부드러운 흰살을 뒤집는 횟수를 줄입니다.
+피시앤칩스|fishchips|cod220 potato230 wheatflour90 beer80 salt4 oil30|3|생선과 구근을 따로 튀겨 겉을 바삭하게 만듭니다.
+브랑다드|fishmash|cod180 potato180 milk100 garlic12 oliveoil25|3|익힌 흰살과 구근을 지방과 함께 으깹니다.
+농어 소금구이|grillfish|seabass280 salt5 lemon25 thyme5 oliveoil15|3|생선에 소금과 향잎을 얇게 바르고 구워 냅니다.
+도미 찜|steamfish|bream260 leek70 ginger15 soy20 sesameoil8|3|얇은 향채를 생선에 얹고 찐 뒤 양념을 붓습니다.
+송어 아몬드구이|panfish|trout240 almond50 butter25 lemon20 flour20 salt3|3|볶은 초롱씨 속알을 생선 위에 올립니다.
+메기 매운조림|fishbraise|catfish240 tomato150 onion80 chili12 garlic10 cumin3|4|흰마디와 매운 국물에 민물 생선을 익힙니다.
+잉어 탕수|sweetsour|carp240 starch70 vinegar30 sugar25 tomato100 onion50|3|생선살을 튀긴 뒤 따로 졸인 소스를 끼얹습니다.
+장어 카바야키|grillfish|eel250 soy30 sugar25 wine50 ginger10|3|반복해서 얇게 양념을 발라 굽습니다.
+방어 무조림|fishbraise|yellowtail240 radish210 soy30 ginger15 sugar18|3|기름진 생선과 단단한 구근을 함께 조립니다.
+참치 스테이크|panfish|tuna240 pepper4 oliveoil20 lemon25 garlic8 salt3|3|두툼한 살을 구워 신맛 나는 즙을 곁들입니다.
+꽁치 생강조림|fishbraise|saury240 ginger20 soy25 sugar18 vinegar12|4|향근을 넉넉히 넣어 진한 생선 향을 다룹니다.
+조기 찜|steamfish|croaker250 leek60 ginger12 garlic8 soy18 salt2|4|흰살을 부수지 않도록 잎 위에서 찝니다.
+# 해산물 요리
+새우 감바스|seafoodpan|shrimp230 garlic25 oliveoil60 chili8 parsley8|3|향을 낸 기름 속에서 새우를 부드럽게 익힙니다.
+칠리새우|sweetsour|shrimp220 starch60 tomato150 chili12 sugar20 vinegar20|3|튀긴 새우에 붉고 매운 소스를 입힙니다.
+크림새우|creamyfried|shrimp220 starch60 yogurt70 cream60 lemon20 sugar20|3|튀긴 새우에 산뜻한 양젖 소스를 가볍게 버무립니다.
+새우튀김|tempura|shrimp220 flour80 egg60 salt3 oil30|4|묽은 반죽을 얇게 입혀 튀깁니다.
+새우전|pancake|shrimp200 flour70 egg90 scallion25 salt3 oil20|4|다진 새우를 알과 가루에 섞어 부칩니다.
+코코넛새우|coconutFry|shrimp210 coconut60 flour55 egg60 crumbs40 oil25|3|거친 물북씨 속살을 튀김옷에 붙입니다.
+가리비 버터구이|seafoodpan|scallop240 butter25 garlic10 parsley8 lemon20 salt2|3|단단한 관자살의 양면을 짧게 굽습니다.
+가리비 그라탱|gratin|scallop180 milk150 cheese65 flour20 butter18 onion50|2|부드러운 소스와 바다 고기를 함께 굽습니다.
+홍합 와인찜|seafoodsteam|mussel300 wine100 garlic15 onion70 parsley8 butter18|4|향채를 볶은 냄비에서 조개의 수분으로 찝니다.
+홍합 프리트|musselsfries|mussel260 potato200 wine80 garlic12 butter20 oil25|3|조개와 튀긴 구근을 따로 완성합니다.
+바지락 술찜|seafoodsteam|clam280 wine90 garlic15 scallion40 butter15|4|조개가 벌어지면 과하게 익히지 않고 불을 끕니다.
+오징어 링튀김|tempura|squid230 flour80 egg60 lemon20 salt3 oil30|4|고리 모양으로 썬 살에 얇게 튀김옷을 입힙니다.
+오징어 매운볶음|stirfry|squid240 cabbage120 onion90 chili18 soy20 sugar12 oil15|4|바다 고기는 질겨지기 전에 볶아 냅니다.
+오징어 순대|stuffedsquid|squid250 rice100 pork100 tofu70 scallion25 soy15|2|익힌 곡물과 속재료를 몸통에 채워 찝니다.
+문어 갈리시아식|boiledSalad|octopus260 potato170 paprika8 oliveoil25 salt4|3|삶은 팔과 구근 위에 향신 기름을 뿌립니다.
+문어 레몬샐러드|boiledSalad|octopus230 onion70 lemon30 parsley10 oliveoil25|3|부드럽게 삶은 팔을 식혀 향채와 버무립니다.
+주꾸미 매운볶음|stirfry|babyOctopus250 onion100 leek70 chili18 soy20 sugar15|4|작은 팔이 과하게 오그라들지 않게 볶습니다.
+갑오징어 구이|grillfish|cuttlefish250 garlic15 lemon25 oliveoil20 parsley8|3|두꺼운 몸통에 칼집을 넣어 고르게 굽습니다.
+게살 수프|chowder|crab180 corn100 milk180 onion60 cream70 flour20|3|발라낸 게살과 곡물을 걸쭉한 국물에 넣습니다.
+게살 크로켓|croquette|crab170 potato160 milk80 flour25 crumbs65 egg60|2|흐르지 않을 만큼 식힌 속을 빚어 튀깁니다.
+칠리크랩|seafoodstew|crab280 tomato180 chili15 egg60 garlic15 ginger10 sugar15|2|매운 게 국물에 알물을 풀어 소스를 만듭니다.
+랍스터 테르미도르|gratin|lobster240 cream130 cheese70 mustard15 butter20 wine50|1|단단한 살을 꺼내 소스와 합쳐 다시 굽습니다.
+굴튀김|tempura|oyster220 flour60 egg60 crumbs80 lemon20 oil30|3|수분을 닦은 굴에 겹겹이 옷을 입힙니다.
+에스카르고 허브버터|seafoodbake|snail200 butter65 garlic20 parsley15 salt3|2|익힌 달팽이에 향초 지방을 넉넉히 채워 굽습니다.
+전복 버터구이|seafoodpan|abalone240 butter30 garlic12 soy12 lemon20|2|칼집 낸 살을 천천히 뒤집어 굽습니다.
+# 채소 볶음·구이
+마늘 시금치볶음|vegstir|spinach240 garlic15 oil18 salt3|5|잘 씻은 한철깃을 센 불에 짧게 볶습니다.
+양배추볶음|vegstir|cabbage260 garlic10 soy15 oil18 pepper2|5|겹부채가 물러지기 전에 볶아 냅니다.
+가지 마늘볶음|vegstir|eggplant250 garlic15 soy20 sugar10 oil20|5|열매 채소에 기름을 고르게 먹입니다.
+어향가지|vegstir|eggplant250 pork80 chili15 garlic12 vinegar20 sugar15 soy18|4|고기 양념과 신맛을 부드러운 채소에 배게 합니다.
+브로콜리 아몬드볶음|vegstir|broccoli250 almond50 garlic10 oliveoil20 salt3|4|꽃채소를 살짝 익혀 볶은 속알과 합칩니다.
+연근조림|vegetablebraise|lotus250 soy30 sugar25 sesame10 vinegar10|5|얇게 썬 뿌리에 윤기 나는 양념을 입힙니다.
+우엉조림|vegetablebraise|burdock250 soy30 sugar25 sesameoil10 sesame10|5|가늘게 썬 속껍질을 부드럽게 익힙니다.
+감자조림|vegetablebraise|potato260 soy25 sugar20 onion70 oil12|5|구근의 모서리를 다듬어 조립니다.
+고구마 맛탕|candiedroot|sweetpotato270 sugar60 sesame10 oil30|4|튀긴 단 구근에 얇은 설탕막을 입힙니다.
+감자 로스티|rosti|potato280 butter25 salt4 pepper2|4|채 썬 구근의 물기를 짜 납작하게 굽습니다.
+감자 도피누아|gratin|potato280 cream160 milk100 garlic8 cheese45|3|얇게 겹친 구근 사이에 양젖이 스미게 굽습니다.
+스페인식 파타타스브라바스|potatosauce|potato280 tomato150 chili15 garlic10 oliveoil25|4|구운 구근 위에 매운 붉은등과 소스를 올립니다.
+알루고비|vegstir|potato180 cauliflower180 onion70 turmeric3 cumin3 oil18|4|구근과 꽃채소에 노란 향신료를 입힙니다.
+알루팔락|vegetablestew|potato200 spinach180 onion60 garlic10 cumin3 oil18|4|익힌 한철깃 소스로 구근을 감쌉니다.
+채소 텐동|tempurarice|rice160 eggplant80 pumpkin80 onion60 flour70 soy20 sugar15|3|얇게 튀긴 채소를 밥 위에 얹습니다.
+아스파라거스 버터구이|vegroast|asparagus260 butter25 lemon20 salt3|4|물북채의 단단한 밑동을 다듬어 굽습니다.
+아티초크 레몬찜|vegsteam|artichoke260 lemon30 oliveoil25 garlic12 parsley8|3|솔깃심의 질긴 겉을 벗겨 부드럽게 찝니다.
+구운 비트|vegroast|beet260 oliveoil20 thyme6 salt4 vinegar15|5|구근의 단맛이 짙어지도록 천천히 굽습니다.
+콜리플라워 스테이크|vegroast|cauliflower280 cumin4 oil25 lemon20 salt4|4|꽃채소를 두툼하게 썰어 양면을 굽습니다.
+토마토 치즈구이|gratin|tomato260 cheese110 basil10 oliveoil15|5|잘 익은 열매에 치즈와 향잎을 얹습니다.
+가지 된장구이|vegroast|eggplant260 miso35 sugar20 sesameoil10 sesame10|4|칼집 낸 열매에 콩장 양념을 바릅니다.
+호박전|pancake|pumpkin250 flour80 egg80 salt3 oil20|5|얇게 썬 박을 가루와 알물로 감싸 부칩니다.
+버섯 허브구이|vegroast|mushroom280 rosemary7 butter25 garlic12 salt3|5|버섯의 물기를 줄이고 향초 지방을 입힙니다.
+소금구이 옥수수|vegroast|corn280 butter25 salt5 paprika5|5|겹빗곡을 돌려 가며 고르게 굽습니다.
+오크라 토마토조림|vegetablestew|okra250 tomato180 onion80 garlic10 oil20|4|물빗깍지가 부서지지 않을 만큼만 젓습니다.
+# 샐러드·냉채
+카프레제|salad|tomato220 cheese140 basil15 oliveoil20 salt2|5|두툼하게 썬 열매와 치즈를 번갈아 놓습니다.
+그릭샐러드|salad|tomato180 cucumber140 olive60 cheese90 onion50 oliveoil20|5|잘게 부수지 않고 큼직한 재료로 섞습니다.
+시저샐러드|saladCook|lettuce200 bread80 cheese55 egg60 anchovy20 garlic6 oliveoil20|3|알과 빵을 익혀 잎채소와 드레싱에 합칩니다.
+니수아즈|saladCook|tuna140 potato130 egg60 tomato130 lettuce80 olive40|3|생선과 구근과 알을 익혀 따로 식힙니다.
+월도프샐러드|salad|apple180 celery90 walnut55 yogurt70 lemon20|4|아삭한 열매와 줄기에 견과와 양젖 소스를 섞습니다.
+코울슬로|salad|cabbage220 carrot90 yogurt80 vinegar20 sugar15|5|곱게 채 썬 채소에 새콤한 소스를 버무립니다.
+타불레|grainSalad|wheatflour100 parsley45 tomato180 cucumber100 lemon25 oliveoil20|4|잘게 익힌 곡물에 신선한 향채를 넉넉히 섞습니다.
+파투시|salad|bread100 lettuce140 tomato150 cucumber120 sumac8 oliveoil20|4|바삭하게 만든 빵을 먹기 직전에 넣습니다.
+렌틸샐러드|beanSalad|lentil160 tomato130 cucumber110 onion50 parsley12 oliveoil20|4|익힌 콩을 식혀 신선한 채소와 섞습니다.
+병아리콩샐러드|beanSalad|chickpea180 tomato140 cucumber120 onion50 lemon25 oil18|5|부드럽게 익힌 콩에 산뜻한 양념을 입힙니다.
+비트 요구르트샐러드|boiledSalad|beet240 yogurt110 garlic8 walnut35 salt2|4|익힌 붉은 구근을 식혀 양젖 소스와 섞습니다.
+당근 라페|salad|carrot260 mustard15 vinegar25 sugar15 oliveoil20|5|가는 채에 신맛과 단맛을 고르게 배게 합니다.
+오이 요구르트샐러드|salad|cucumber260 yogurt130 garlic8 dill10 salt3|5|수분을 줄인 열매 채소와 양젖을 섞습니다.
+참깨 시금치무침|boiledSalad|spinach260 sesame30 soy12 sugar8 sesameoil8|5|살짝 익힌 잎의 물기를 꼭 짜서 버무립니다.
+오이 산초무침|salad|cucumber260 sansho6 chili8 vinegar25 sugar15 salt4|4|향신료를 가볍게 빻아 수분 적은 채소에 섞습니다.
+땅콩 당면냉채|noodlesalad|starch140 cucumber130 carrot70 peanut45 soy15 vinegar20|4|익힌 전분 면을 식혀 고소한 소스에 버무립니다.
+고이꾸온|summerroll|riceflour130 shrimp120 lettuce110 cucumber90 coriander12 peanut30|3|익힌 새우와 신선한 잎을 얇은 반죽에 쌉니다.
+닭고기 냉채|saladCook|chicken170 cucumber160 mustard20 vinegar25 sugar20|4|익힌 살을 결대로 찢어 차가운 채소와 섞습니다.
+망고 새우샐러드|saladCook|mango180 shrimp150 lettuce90 lime25 chili8 coriander10|3|달고 신 열매와 익힌 바다 고기를 합칩니다.
+파파야샐러드|salad|papaya240 tomato100 peanut40 lime25 chili10 garlic8|4|단단한 열매를 채 썰어 찧은 양념에 버무립니다.
+감자샐러드|boiledSalad|potato260 cucumber80 egg60 yogurt80 mustard10 salt3|5|구근은 따뜻할 때 간하고 알은 따로 익힙니다.
+보리 허브샐러드|grainSalad|barley150 tomato140 cucumber100 parsley20 lemon25 oil18|4|익힌 곡물을 충분히 식혀 잎과 합칩니다.
+퀴노아 샐러드|grainSalad|quinoa150 tomato120 avocado100 lemon25 oliveoil20 parsley12|4|고슬하게 익힌 곡물에 부드러운 열매를 넣습니다.
+수박 치즈샐러드|salad|melon240 cheese100 mint10 oliveoil15 salt2|5|열매의 씨를 골라 내고 짭짤한 치즈를 곁들입니다.
+구운 복숭아 샐러드|roastSalad|peach220 lettuce120 cheese80 walnut40 oliveoil18|3|초롱씨 과육을 먼저 구워 단맛을 모읍니다.
+# 콩·두부
+후무스|hummus|chickpea220 sesame45 lemon30 garlic10 oliveoil25 salt3|4|삶은 콩을 씨앗과 함께 곱게 갈아 냅니다.
+팔라펠|falafel|chickpea200 onion70 parsley25 coriander15 cumin4 oil25|3|불린 콩을 거칠게 갈아 빚고 튀깁니다.
+풀메담메스|beanspread|bean220 tomato100 garlic10 cumin3 lemon25 oliveoil25|4|거인콩을 푹 익혀 일부만 으깹니다.
+렌틸 달|dhal|lentil200 onion80 tomato140 turmeric3 cumin4 oil18|5|콩을 부드럽게 끓이고 향신 기름을 넣습니다.
+달마크니|dhal|kidney150 lentil100 tomato150 cream100 butter25 cumin4|3|잘 익힌 콩에 양젖과 지방을 더합니다.
+달타드카|dhal|pigeonbean200 onion80 tomato140 garlic12 cumin4 oil20|4|향신료를 따로 볶아 익힌 콩 위에 붓습니다.
+차나마살라|curry|chickpea220 tomato200 onion100 cumin5 corianderseed3 chili10|4|콩이 양념을 머금도록 충분히 조립니다.
+라즈마|curry|kidney220 tomato200 onion90 ginger10 cumin4 oil18|4|큰귀콩을 푹 익힌 뒤 진한 소스와 합칩니다.
+검은눈콩 스튜|stew|blackeye220 tomato180 onion90 carrot80 garlic10 thyme5|4|먹점콩의 고소함을 채소 국물에 풉니다.
+보스턴 베이크드빈|beanbake|kidney220 pork90 syrup35 onion90 mustard15 tomato100|3|단맛과 짠맛이 콩에 스미도록 구워 냅니다.
+리프라이드빈|beanspread|kidney230 onion80 garlic12 cumin3 oil25 salt3|4|익힌 콩을 볶으며 거칠게 으깹니다.
+마파두부|mapotofu|tofu270 pork90 chili15 sansho5 beanpaste25 garlic10|4|연한 콩굳힘을 부수지 않고 매운 소스에 익힙니다.
+두부조림|tofuBraise|tofu280 soy30 scallion35 garlic8 chili10 sugar12|5|콩굳힘을 먼저 구워 양념을 입힙니다.
+아게다시도후|tofuFry|tofu260 starch70 stock150 soy20 ginger8|3|수분을 닦아 튀긴 두부에 따뜻한 국물을 붓습니다.
+두부스테이크|tofuPan|tofu280 mushroom120 onion70 soy20 butter15|4|두툼한 콩굳힘을 굽고 버섯 소스를 얹습니다.
+두부스크램블|tofuPan|tofu280 tomato150 onion70 turmeric3 oil15 salt3|5|콩굳힘을 부수어 채소와 볶습니다.
+두유 전골|stew|soymilk260 tofu160 mushroom120 napa100 miso20|4|콩물은 넘치지 않도록 약하게 끓입니다.
+콩비지찌개|stew|bean180 kimchi170 pork100 scallion30 garlic8|4|곱게 간 콩을 고기와 절임잎 국물에 풉니다.
+녹두죽|porridge|mung180 rice80 salt3|5|초록실콩을 푹 삶아 곡물과 익힙니다.
+녹두빈대떡|pancake|mung190 pork90 beansprout110 scallion30 salt4 oil25|4|간 콩 반죽에 고기와 싹채소를 섞어 부칩니다.
+팥양갱|beanjelly|adzuki220 glasspod70 sugar70 salt2|3|곱게 거른 콩에 꼬투리의 굳는 성질을 더합니다.
+찐 완두콩 퓌레|beanpuree|pea260 butter25 mint8 salt3|5|익힌 콩을 곱게 으깨 향잎을 넣습니다.
+두부 참깨무침|tofuSalad|tofu230 sesame40 spinach130 soy15 sugar10|4|익혀 물기를 짠 잎에 으깬 두부를 버무립니다.
+두부완자탕|meatballsoup|tofu160 pork130 egg60 scallion35 stock240 salt3|3|부드럽게 빚은 완자를 국물에서 익힙니다.
+칠리 두부튀김|tofuFry|tofu260 starch75 chili12 tomato160 vinegar20 sugar20|4|튀긴 두부에 새콤하고 매운 소스를 입힙니다.
+# 만두·속채움
+돼지고기 찐만두|dumpling|wheatflour180 pork160 cabbage100 scallion25 ginger8 soy15|4|익힌 잎의 물기를 줄여 고기 속에 섞습니다.
+새우 하가우|dumpling|starch150 shrimp180 pork50 ginger8 salt3|2|탄력 있는 얇은 반죽으로 속을 비치게 쌉니다.
+시우마이|dumpling|wheatflour140 pork140 shrimp100 mushroom60 soy15|3|윗부분이 열린 작은 주름 만두를 찝니다.
+샤오롱바오|soupdumpling|wheatflour180 pork170 stock120 glasspod35 ginger10 soy15|1|굳힌 국물을 속에 넣어 찔 때 다시 흐르게 합니다.
+부추 군만두|friedDumpling|wheatflour180 pork150 chive130 soy15 oil20|4|바닥을 굽고 물을 조금 넣어 속을 찝니다.
+김치만두|dumpling|wheatflour180 kimchi150 pork120 tofu80 scallion25|4|절임잎과 콩굳힘의 물기를 줄여 속을 만듭니다.
+왕만두|yeastDumpling|wheatflour220 pork160 cabbage120 starter35 sugar15|3|발효 반죽이 부푸는 것을 확인한 뒤 찝니다.
+차슈바오|yeastDumpling|wheatflour220 pork170 soy25 sugar30 starter35|3|달고 짠 고기 속을 부푼 반죽에 넣습니다.
+소고기 모모|dumpling|wheatflour180 beef160 onion90 ginger12 coriander10|3|잘게 다진 속을 작은 반죽에 주름 잡아 봉합니다.
+채소 모모|dumpling|wheatflour180 cabbage160 carrot70 mushroom90 ginger10|4|채소의 수분을 조절해 만두가 터지지 않게 합니다.
+힌칼리|boiledDumpling|wheatflour190 beef140 pork90 onion90 stock80 pepper3|2|국물이 빠져나오지 않도록 큰 주름을 단단히 봉합니다.
+만티|dumpling|wheatflour180 lamb170 onion100 yogurt90 garlic8|3|작은 양고기 만두를 쪄 양젖 소스를 곁들입니다.
+펠메니|boiledDumpling|wheatflour180 beef120 pork100 onion80 egg60 salt3|3|작게 빚어 끓는 국물에서 익힙니다.
+피에로기|boiledDumpling|wheatflour180 potato180 cheese80 onion70 butter20|4|익힌 구근과 치즈 속을 반죽에 넣습니다.
+베레니키 체리식|sweetDumpling|wheatflour180 cherry180 sugar40 yogurt80|3|열매 즙이 새지 않도록 반죽 가장자리를 봉합니다.
+삼사|bakedPocket|wheatflour200 lamb180 onion130 cumin4 butter45|3|단단한 반죽 안에 고기 속을 넣어 굽습니다.
+엠파나다|bakedPocket|wheatflour200 beef160 olive50 onion100 egg60 butter40|3|고기 속을 식힌 뒤 반달 모양으로 봉합니다.
+파스티|bakedPocket|wheatflour210 beef160 potato140 turnip90 butter50|3|한쪽 가장자리를 두껍게 접어 속을 가둡니다.
+칼조네|bakedPocket|wheatflour220 tomato140 cheese130 mushroom90 starter30|3|발효 반죽을 접어 치즈 소스가 새지 않게 합니다.
+피데|openPie|wheatflour220 lamb160 tomato120 onion80 cheese60 starter30|3|길쭉한 반죽의 가장자리를 세워 속을 담습니다.
+하차푸리|openPie|wheatflour220 cheese180 egg120 butter25 yogurt70|2|치즈를 채운 반죽에 마지막으로 알을 익힙니다.
+꿔티에|friedDumpling|wheatflour180 pork170 napa110 leek35 oil20|4|평평한 바닥을 만들어 구운 뒤 수증기로 마무리합니다.
+채소 사모사|samosa|wheatflour180 potato170 pea90 cumin4 chili8 oil30|3|매운 구근 속을 삼각 반죽에 봉해 튀깁니다.
+고기 사모사|samosa|wheatflour180 lamb160 onion90 cumin4 coriander12 oil30|3|기름기 적게 볶은 고기 속을 반죽에 넣습니다.
+라이스페이퍼 춘권|springroll|riceflour160 pork120 carrot80 cabbage110 shrimp70 oil30|3|젖은 얇은 반죽에 속을 넣고 단단하게 말아 튀깁니다.
+# 빵
+바게트|leanbread|wheatflour300 starter45 salt6|4|길쭉하게 성형한 반죽의 표면에 칼집을 넣습니다.
+사워도우|sourdough|wheatflour270 ryeflour60 starter65 salt6|3|발효종의 산미와 반죽의 힘을 살립니다.
+호밀빵|leanbread|ryeflour260 wheatflour70 starter60 salt6|4|무거운 곡물 반죽을 천천히 부풀립니다.
+귀리빵|leanbread|oatflour170 wheatflour170 oat40 starter45 salt5|4|반죽 속과 겉에 바람귀리를 나누어 넣습니다.
+보리빵|leanbread|barley140 wheatflour210 starter45 honey20 salt5|4|보리가루의 구수한 향을 꿀로 살립니다.
+우유식빵|milkbread|wheatflour300 milk180 butter35 sugar35 starter45 salt5|3|매끈한 반죽을 여러 덩어리로 나누어 틀에 담습니다.
+브리오슈|richbread|wheatflour270 egg150 butter100 sugar45 starter40 salt4|2|지방을 조금씩 넣어 부드러운 반죽을 만듭니다.
+찰라|richbread|wheatflour300 egg140 oil40 honey30 starter40 salt5|3|길게 만든 반죽을 꼬아 엮습니다.
+포카치아|flatbread|wheatflour300 oliveoil50 rosemary8 olive50 starter45 salt6|4|납작한 반죽에 손가락 자국을 내 기름을 담습니다.
+치아바타|leanbread|wheatflour300 starter55 oliveoil20 salt6|3|수분 많은 반죽을 거칠게 나누어 기포를 살립니다.
+피타|flatbread|wheatflour300 starter40 oliveoil20 salt5|4|얇게 민 반죽을 고온에서 부풀려 속을 비웁니다.
+난|flatbread|wheatflour300 yogurt120 butter30 starter35 salt5|4|양젖 반죽을 얇게 늘여 굽습니다.
+차파티|flatbread|wheatflour300 oil15 salt5|5|발효하지 않은 얇은 반죽을 마른 팬에 굽습니다.
+라바시|flatbread|wheatflour300 yogurt60 salt5 sesame15|4|종잇장처럼 얇게 민 반죽을 굽습니다.
+토르티야|cornflat|cornmeal260 wheatflour80 oil20 salt5|4|작은 반죽을 원형으로 눌러 팬에 굽습니다.
+잉글리시머핀|panbread|wheatflour290 milk150 starter45 butter20 salt5|3|두툼한 반죽을 팬에서 천천히 익힙니다.
+베이글|bagel|wheatflour300 starter40 sugar25 salt6 sesame20|3|구멍 낸 반죽을 먼저 삶고 구워 껍질을 만듭니다.
+프레첼|bagel|wheatflour300 starter40 butter25 salt9 sugar15|3|길게 꼰 반죽을 삶은 뒤 단단한 겉껍질을 굽습니다.
+마늘빵|garlicbread|bread250 butter65 garlic25 parsley12 cheese30|5|빵 틈마다 향초 지방을 넣고 굽습니다.
+양파빵|leanbread|wheatflour280 onion150 starter45 butter25 salt5|4|볶아 식힌 흰마디를 반죽에 섞습니다.
+호두빵|leanbread|wheatflour280 walnut95 starter45 sugar25 butter25|4|견과를 거칠게 부수어 반죽에 넣습니다.
+건포도빵|richbread|wheatflour280 grape120 milk120 butter35 sugar35 starter40|4|수분을 줄인 열매를 반죽에 섞습니다.
+시나몬롤|swirlbread|wheatflour280 milk150 butter65 sugar65 cinnamon25 starter40|3|향긋한 꿀과 설탕을 펴 바른 반죽을 말아 자릅니다.
+크루아상|laminated|wheatflour280 butter170 milk100 sugar30 starter40|1|차게 둔 지방층과 반죽을 접어 여러 겹으로 만듭니다.
+팡오쇼콜라|laminated|wheatflour280 butter150 cocoa55 sugar55 milk110 starter40|1|층진 반죽 안에 흑향 속을 넣어 굽습니다.
+# 전·튀김·팬 요리
+감자전|pancake|potato300 starch35 salt4 oil25|5|간 구근의 수분을 조절해 얇게 부칩니다.
+김치전|pancake|kimchi230 flour120 scallion40 oil25|5|절임잎의 국물로 반죽의 농도를 맞춥니다.
+부추전|pancake|chive240 flour120 egg60 salt3 oil25|5|긴 어린잎이 서로 엉기도록 부칩니다.
+해물파전|pancake|scallion150 squid100 shrimp80 flour130 egg80 oil25|3|잎자루와 바다 고기를 반죽에 고르게 놓습니다.
+장떡|pancake|flour150 miso30 chili15 chive100 onion60 oil25|5|콩장 양념을 반죽에 풀어 부칩니다.
+녹두고기전|pancake|mung180 pork130 kimchi100 scallion30 oil25|4|고기와 절임잎을 갈아 놓은 콩에 섞습니다.
+빈대떡 해물식|pancake|mung180 squid100 shrimp80 beansprout100 oil25|3|바다 고기가 덩어리로 뭉치지 않게 나눕니다.
+오코노미야키|pancake|cabbage240 flour120 egg100 pork80 soy20 sugar15 oil25|4|잎채소가 충분히 익도록 두툼하게 부칩니다.
+다코야키|takoyaki|flour150 egg90 octopus150 scallion35 soy15 oil25|3|작은 홈마다 반죽과 익힌 문어를 넣어 돌려 굽습니다.
+크레프|crepe|flour160 egg120 milk230 butter25 sugar20|4|묽은 반죽을 팬 전체에 얇게 펼칩니다.
+갈레트 브르통|galette|buckwheatflour170 egg150 cheese80 pork80 butter20 salt3|3|세모등 반죽에 속을 놓고 모서리를 접습니다.
+도사|dosa|rice150 mung90 salt4 oil20|3|발효시킨 곡물과 콩 반죽을 아주 얇게 굽습니다.
+우타팜|pancake|rice140 mung90 tomato130 onion100 chili10 oil20|4|발효 반죽 위에 잘게 썬 채소를 올립니다.
+아팜|pancake|riceflour180 coconutmilk200 starter35 sugar20 salt3|3|가장자리는 얇고 가운데는 도톰하게 익힙니다.
+블리니|pancake|buckwheatflour120 wheatflour80 milk180 egg90 starter25 butter25|3|발효한 반죽을 작고 도톰하게 부칩니다.
+감자 크로켓|croquette|potato270 cheese70 flour50 egg60 crumbs80|4|수분이 적은 구근 속을 성형해 튀깁니다.
+고로케 카레식|croquette|potato240 beef100 onion80 curry5 egg60 crumbs80|3|잘 볶아 식힌 고기 속과 구근을 합칩니다.
+채소 가키아게|tempura|onion150 carrot100 scallion70 flour100 egg60 oil30|4|가늘게 썬 재료를 작게 뭉쳐 튀깁니다.
+가지튀김|tempura|eggplant260 flour100 egg60 salt3 oil30|5|넓게 썬 채소에 묽은 반죽을 입힙니다.
+연근튀김|tempura|lotus250 flour100 egg60 salt3 oil30|4|구멍 속에 반죽이 너무 많이 고이지 않게 합니다.
+어니언링|tempura|onion280 flour110 milk100 egg60 salt4 oil30|4|고리 모양 채소를 겹치지 않게 튀깁니다.
+치즈볼|cheeseball|cheese180 wheatflour120 egg60 milk60 crumbs50 oil25|3|치즈가 새지 않도록 반죽의 이음매를 막습니다.
+아란치니|arancini|rice170 cheese90 beef80 tomato120 flour40 egg60 crumbs70|2|익힌 밥 속에 소스를 넣고 둥글게 빚어 튀깁니다.
+코르나도그|corndog|pork150 cornmeal130 flour70 egg60 milk100 starter25 oil30|3|길게 성형한 고기를 익혀 반죽옷을 두껍게 입힙니다.
+튀긴 라비올리|friedravioli|wheatflour170 cheese130 egg90 crumbs70 basil8 oil30|2|속을 넣은 반죽을 삶은 뒤 바삭하게 튀깁니다.
+# 과자·케이크
+버터쿠키|cookie|flour220 butter120 sugar95 egg60 vanilla3|4|지방과 설탕을 부드럽게 섞고 가루를 넣습니다.
+오트밀쿠키|cookie|oat150 flour110 butter100 sugar90 egg60 walnut45|4|거친 곡물과 견과가 고르게 섞이게 합니다.
+초콜릿칩쿠키|cookie|flour220 butter110 sugar95 egg60 cocoa65 vanilla3|3|흑향 덩어리를 반죽에 불규칙하게 섞습니다.
+진저브레드|cookie|flour230 butter80 sugar70 ginger20 cinnamon20 honey40|3|향근과 향긋한 꿀을 넣어 단단하게 굽습니다.
+쇼트브레드|cookie|flour240 butter150 sugar90 salt2|4|반죽을 많이 치대지 않아 부서지는 식감을 냅니다.
+아마레티|macaron|almond180 sugar150 egg90 vanilla3|3|곱게 간 속알과 거품 낸 알물을 섞습니다.
+마카롱|macaron|almond180 sugar160 egg110 cream90 cocoa45|1|거품과 속알 가루의 농도를 맞춰 작게 짜 굽습니다.
+마들렌|smallcake|flour190 egg150 butter110 sugar100 lemon18|3|향긋한 반죽을 얕은 틀에 나누어 굽습니다.
+피낭시에|smallcake|almond100 flour100 egg150 butter130 sugar100|2|노릇한 지방 향을 내고 작게 나누어 굽습니다.
+스콘|scone|flour260 butter95 milk130 sugar45 cream45|4|차가운 지방이 작은 알갱이로 남게 섞습니다.
+치즈스콘|scone|flour250 butter85 milk130 cheese100 salt4|4|잘게 나눈 치즈를 거칠게 섞어 굽습니다.
+바나나브레드|cake|flour230 banana240 egg120 butter90 sugar80|4|으깬 솜깍지로 반죽에 수분과 단맛을 줍니다.
+당근케이크|layercake|flour220 carrot230 egg150 walnut80 sugar120 cream100|3|곱게 간 덩이와 견과를 반죽에 섞습니다.
+파운드케이크|cake|flour230 butter230 egg230 sugar230 vanilla4|3|네 주재료의 무게를 맞춰 고르게 굽습니다.
+레몬파운드|cake|flour220 butter180 egg180 sugar170 lemon50|3|산뜻한 열매 향을 반죽과 겉시럽에 나누어 넣습니다.
+초콜릿브라우니|brownie|flour130 cocoa140 butter150 egg180 sugar190 walnut70|3|가루를 적게 넣어 속을 촉촉하게 굽습니다.
+빅토리아스펀지|layercake|flour220 egg220 sugar200 butter200 strawberry160 cream130|2|구운 두 겹의 케이크 사이에 열매와 크림을 넣습니다.
+슈크림|choux|flour150 butter100 egg240 milk240 sugar90 vanilla4|2|먼저 익힌 반죽에 알을 섞고 속 빈 껍질을 굽습니다.
+에클레어|choux|flour150 butter100 egg240 milk220 sugar100 cocoa100|1|길게 짠 껍질을 굽고 속과 윗면을 따로 완성합니다.
+밀푀유|millefeuille|flour250 butter190 milk220 egg150 sugar150 vanilla4|1|바삭한 반죽과 익힌 크림을 여러 겹 쌓습니다.
+바클라바|baklava|flour240 butter140 pistachio150 walnut80 honey160 lemon30|1|얇은 반죽에 견과를 켜켜이 넣고 구운 뒤 꿀을 먹입니다.
+애플슈트루델|strudel|flour230 apple330 raisin70 sugar100 butter85 cinnamon25|2|매우 얇은 반죽으로 열매 속을 감싸 굽습니다.
+체리클라푸티|clafoutis|cherry280 flour100 egg180 milk200 sugar90 butter25|3|열매를 담은 틀에 묽은 알 반죽을 붓습니다.
+복숭아타르트|tart|peach280 flour200 butter120 egg120 sugar110 almond60|2|구운 반죽 위에 속알 크림과 열매를 올립니다.
+블루베리 치즈케이크|cheesecake|blueberry220 cheese240 cream160 egg180 flour60 sugar130|2|양젖 속을 부드럽게 굳히고 열매를 곁들입니다.
+# 후식·음료·저장식
+커스터드푸딩|custard|egg180 milk280 sugar90 vanilla4|4|알물을 거르고 약한 열로 천천히 굳힙니다.
+크렘브륄레|brulee|egg150 cream300 sugar110 vanilla4|2|부드러운 속을 익힌 뒤 표면의 설탕만 태웁니다.
+판나코타|milkJelly|cream260 milk160 glasspod70 sugar80 vanilla4|3|굳는 꼬투리 성분을 양젖에 우려 식힙니다.
+라이스푸딩|ricepudding|rice130 milk300 sugar70 vanilla3 cinnamon15|4|곡물이 부드러워질 때까지 양젖을 나누어 넣습니다.
+미숫가루|roastedDrink|barley80 oat60 rice60 sesame35 milk220 sugar25|4|곡물을 볶아 곱게 갈고 양젖에 풉니다.
+핫초콜릿|hotdrink|cocoa60 milk280 sugar50 cream70|5|흑향 가루가 뭉치지 않도록 조금씩 풉니다.
+카페라테|hotdrink|coffee25 milk280 sugar20|4|볶은 쌍굽콩을 갈아 우린 물과 양젖을 합칩니다.
+마살라차이|hotdrink|tea12 milk250 ginger12 cardamom3 clove2 cinnamon15 sugar35|4|향신료를 먼저 끓이고 찻잎을 넣습니다.
+민트차|herbtea|mint18 sugar20|5|혀박하 향이 배면 잎을 걸러 냅니다.
+캐모마일차|herbtea|chamomile16 honey30|5|말린 배꼽꽃을 짧게 우립니다.
+히비스커스차|herbtea|hibiscus20 sugar35 lemon15|5|붉은받침의 색과 신맛을 우립니다.
+루이보스 밀크티|hotdrink|rooibos18 milk240 sugar35 vanilla2|5|붉은솔실을 우린 뒤 양젖을 더합니다.
+쌀식혜|sweetriceDrink|rice140 barley80 sugar45|3|익힌 곡물에 맥아를 넣어 단맛을 낸 뒤 끓입니다.
+생강배숙|fruitpoach|pear280 ginger20 honey65 pepper2|4|열매 속에 향근과 단맛이 배도록 익힙니다.
+와인배조림|fruitpoach|pear280 wine220 sugar80 clove2 cinnamon20|3|열매가 무너지지 않을 만큼만 조립니다.
+사과 콤포트|compote|apple300 sugar80 lemon25 cinnamon15|5|열매 덩어리가 남도록 짧게 졸입니다.
+무화과 꿀조림|compote|fig280 honey90 orange60|4|잘 익은 꿀주머니에 열매 향을 배게 합니다.
+바나나 플랑베식|fruitpan|banana280 butter40 sugar55 orange70|3|열매를 굽고 졸인 시럽을 입힙니다.
+구운 사과|fruitbake|apple300 walnut70 honey70 butter30 cinnamon20|4|속을 비운 열매에 견과와 꿀을 채워 굽습니다.
+망고 코코넛 찹쌀식|sweetrice|rice170 mango240 coconutmilk220 sugar60 salt2|3|고소한 국물을 익힌 쌀에 먹이고 열매를 얹습니다.
+코코넛젤리|milkJelly|coconutmilk280 glasspod90 sugar70 coconut50|3|물북씨 국물에 꼬투리 성분을 녹여 굳힙니다.
+레몬 커드|curd|lemon110 egg150 butter90 sugar140|2|신맛 나는 즙과 알물을 저어 부드럽게 굳힙니다.
+딸기잼|jam|strawberry300 sugar180 lemon25|4|수분을 날려 열매의 향과 단맛을 모읍니다.
+오렌지 마멀레이드|jam|orange300 sugar180 lemon25|3|얇게 썬 껍질과 과육을 함께 졸입니다.
+오이피클|pickle|cucumber300 vinegar150 sugar65 salt12 dill10 mustard8|4|소금물에 절인 열매를 새콤한 향신 국물에 담급니다.

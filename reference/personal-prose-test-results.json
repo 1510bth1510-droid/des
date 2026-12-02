@@ -1,0 +1,423 @@
+{
+  "activeTests": 98,
+  "passed": 98,
+  "failed": 0,
+  "syntaxCheckedFiles": 136,
+  "eventEntries": 506,
+  "eventApproaches": 2090,
+  "retiredCookingTests": 6,
+  "results": {
+    "tests/world-moriel.test.cjs": {
+      "passed": true,
+      "output": "PASS: atlas, ship-only crossings, land wandering, reusable traits, Moriel trade and equipment, enemy item use, and recruitment\n"
+    },
+    "tests/chef.test.cjs": {
+      "passed": true,
+      "output": "PASS: chef books/tools/quality, menu sales, regulars and deadlines, salary, five-tool stalls, names, and validated saves\n"
+    },
+    "tests/creation-update.test.cjs": {
+      "passed": true,
+      "output": "PASS: creation UI allows three or more simultaneous parents, uses matching definitions and keeps hybrids inside combination mode\nPASS: subspecies show readable names while retaining stable IDs and predefined half-elf recipes\nPASS: background prerequisites reveal sequential ranks; only final cost applies and chosen origin controls money/social conditions\nPASS: congenital limbs block elixirs in and outside battle; special paid reconstruction respects parent order and preserves later normal regeneration\nPASS: unselecting prerequisite removes congenital extension; switching to a tailless race clears both tail traits\nPASS: companion templates, own items, snapshots and battle entry preserve congenital causes\nPASS: four continent cultures/residents, smallfolk dimensions, ancestry-based starting regions and 40–60 step crossings\nPASS: smallfolk start in central continent, other continents remain locked, map displays continent descriptions\nPASS: developer trait edits, targeted special restoration and backups preserve valid congenital state and arbitrary hybrids\nPASS: editor supports backgrounds and congenital conditions/effects with references, cycle validation and creation spacing CSS\n"
+    },
+    "tests/wet-food-startage.test.cjs": {
+      "passed": true,
+      "output": "PASS: age/bonus boundaries and racial lifespan clamp, chosen-age save/legacy, wet insulation and climate drying, cumulative food decay with storage transfers, super-regeneration prerequisite/recovery/limbs and congenital exclusion\n"
+    },
+    "tests/environment-tolerance.test.cjs": {
+      "passed": true,
+      "output": "PASS: all-region hourly weather, season/daylight/radiation, deterministic saves, race/creature profiles, mild/severe exposure, clothing/steel thermal effects, NPC damage, permanent daily overdose tolerance and corrupt-save rejection\n"
+    },
+    "tests/stitchworm.test.cjs": {
+      "passed": true,
+      "output": "PASS: formation, stitchworm treatment skill, AP threshold, bottle consumption and nonlethal capture\n"
+    },
+    "tests/combat-wardrobe-update.test.cjs": {
+      "passed": true,
+      "output": "PASS: manuals, improvised attacks, hand preference, dropped weapons, interruptible preparation, HP display, specialty shops and layering\n"
+    },
+    "tests/requested.test.cjs": {
+      "passed": true,
+      "output": "PASS: name, removed aptitudes and visible disabled money choice\nPASS: target body part required before attack; no cost on invalid attack\nPASS: armor only protects covered body parts; equipment specification tooltip\nPASS: concurrent vertical item changes persist through re-render and clear on next event\nPASS: loot always selected even with space; quantities grouped but physical slots remain separate\nPASS: ten weapon categories and weapon-specific improvised attacks; gauntlet keeps punch\nPASS: unlimited important guild card and two formation rows\nPASS: custom subregion and independently named guild facility\n"
+    },
+    "tests/runes-update.test.cjs": {
+      "passed": true,
+      "output": "PASS: companion cap, barehand gauntlet, wood requirements, obsidian, item sources, ranked rune discovery/engraving/permanence/restore, unique supply, telegraphed attacks\n"
+    },
+    "tests/journal-reputation.test.cjs": {
+      "passed": true,
+      "output": "PASS: quest letter and rewards, journal discovery and notes, two rotating saves, attack preview, shop reactions, scaling bounties and nonlethal sparring\n"
+    },
+    "tests/monster-techniques.test.cjs": {
+      "passed": true,
+      "output": "PASS: lantern leather outfit, stealth bonus, bloat worm recoil combo, and foot-only ankle cut\nPASS: mirror copies armor and active weapon arts; quality stays hidden; first lethal body hit leaves other HP intact\n"
+    },
+    "tests/new-life.test.cjs": {
+      "passed": true,
+      "output": "PASS: bard tips and support-only party, doctor care, plant journal and remedies, cannibal food restriction, fake cure exposure, guard favor, prison marks, drug exposure, and mounted travel\n"
+    },
+    "tests/nutrition-language.test.cjs": {
+      "passed": true,
+      "output": "PASS nutrition: hourly hunger, 2 prompts/day, calorie intake, 7-day body traits, save roundtrip, languages, choices, pain traits, longevity, intro identity\nPASS actual food/alcohol use, primer consumption, invalid save rejection and nightmare sleep\n"
+    },
+    "tests/equipment-map.test.cjs": {
+      "passed": true,
+      "output": "PASS: equipment layer selection, same-part layered gear, accessory slot, inventory discard and ammo stock\n"
+    },
+    "tests/phases-and-descriptions.test.cjs": {
+      "passed": true,
+      "output": "PASS: character name/josa/live input and subsequent lives; phase stats apply once, healing items/spells, nonstacking 3×/5× damage, prerequisites cascade, fixed stats, and responsive sidebar geometry\n"
+    },
+    "tests/setting-and-flotsam.test.cjs": {
+      "passed": true,
+      "output": "PASS: required handedness, readable status effects, event-panel travel, coastal event odds with full inventory, and shared material pricing\n"
+    },
+    "tests/trait-update.test.cjs": {
+      "passed": true,
+      "output": "PASS: limb prerequisites/refund cascade, authored effect values, new trait labels, daily regeneration, debuff duration/amount and immunity preserve buffs\n"
+    },
+    "tests/distortio-lore.test.cjs": {
+      "passed": true,
+      "output": "PASS: Distortio setting references, editor round trip, regional census and sea routes, dragon elements, tower encounters, lore and lodging\n"
+    },
+    "tests/inline-victory-theme.test.cjs": {
+      "passed": true,
+      "output": "PASS: inline victory retains encounter identity/text with loot and no duplicate rewards; mixed enemy counts/actual-point gating/editor preview; main/editor parchment themes and high-contrast black text\n"
+    },
+    "tests/smith-shifts.test.cjs": {
+      "passed": true,
+      "output": "PASS: forge application choices and cooldown, saved repair queue, 40% repair boundary, leisure exits, and smith shift wages\n"
+    },
+    "tests/field-exploration.test.cjs": {
+      "passed": true,
+      "output": "PASS: fame multiplier, actual sanity recovery streak, hidden HP, identified mushrooms, antique save and repair, mine collapse\nPASS: body picker prerequisites, village herb exchange, and flight requires acquired limb loss\n"
+    },
+    "tests/intro-white-shake.test.cjs": {
+      "passed": true,
+      "output": "PASS: only the specified sentence shakes on entering view, scrolls do not restart it, replay resets it, and the full intro column remains white\n"
+    },
+    "tests/galion.test.cjs": {
+      "passed": true,
+      "output": "PASS: one-turn spell casting and interruption, Galion entry and Sabra, storage, research, save and leaked magic\n"
+    },
+    "tests/magic-materials-folders.test.cjs": {
+      "passed": true,
+      "output": "PASS: 105 graded spells/books, tactical low-rank marks/refunds/ratio debuffs, calculated aliases, stat-based harvest/resistance, anatomy/size gates, crafting/restore and nested folder cycle validation\n"
+    },
+    "tests/assets.test.cjs": {
+      "passed": true,
+      "output": "PASS: packaged game/editor stylesheet paths, CSS contents and block structure\n"
+    },
+    "tests/readability.test.cjs": {
+      "passed": true,
+      "output": "PASS: current hair and pupil lists, removed options excluded, cosmetics persist and have stable stats/cost, old appearance defaults\n"
+    },
+    "tests/developer-console.test.cjs": {
+      "passed": true,
+      "output": "PASS: developer actions and cheat flags are gated, normal limits unchanged when disabled\nPASS: repeated ordinary companions, party cap, reordering and instance data preserved\nPASS: developer named recruit/dismiss/death/explicit resurrection retain uniqueness\nPASS: selected companion stat, body, resource and independent inventory controls\nPASS: equipment generation/conflict recovery, important grants and bag clearing\nPASS: learning/equipping/forgetting, all skills, loadout and talent bypass are developer-only\nPASS: force status explicitly bypasses immunity and restores the normal immunity mode\nPASS: god mode prevents party damage and free skills bypass cost without changing normal combat\nPASS: frozen time, fatigue prevention and explicit simulated/raw time changes\nPASS: free guild registration, merit/rank, discoveries and quest completion/proof/return tools\nPASS: live enemy spawn, manual rounds/steps, chosen ally turn and reward-bearing victory\nPASS: battle backup restores linked body/resources/AP and rejects bad input atomically without altering meta\nPASS: local debug slots and reversible panel operations\nPASS: player revival preserves run/death award guards and does not duplicate next-life points\nPASS: every developer tab renders in normal and battle states\nPASS: undo includes debug switches and backups can load from the title screen without making a character\nPASS: forced choices and probability branches bypass conditions once while consuming real costs and resetting force flags\nPASS: explicit stat-status parameters, no-AP actions and guaranteed hits work only under test options\nPASS: active-battle dead named states can be backed up and cancellation cleans the party without resurrecting them\nPASS: rebuilt bodies keep live HP bindings; malformed equipment is rejected and imported binding markers are safely rebuilt\n"
+    },
+    "tests/tower.test.cjs": {
+      "passed": true,
+      "output": "PASS: power cap, floor bands, nonlethal permit exam, tower entry, guarded opening, and combined apex finish\nPASS: tower exploration routes persist; map discovery, experiment outcomes, relative encounter scaling and ten-step floor transitions\n"
+    },
+    "tests/bestiary-astronomy.test.cjs": {
+      "passed": true,
+      "output": "PASS: retained setting entries preserve authored combat/lore separation, archive entries stay out of random encounters, and astronomy matches the journal\n"
+    },
+    "tests/zakd-rey.test.cjs": {
+      "passed": true,
+      "output": "PASS: Zakd and Rey rescue routes, debuff inversion, retaliation, regeneration, soul loan and save\n"
+    },
+    "tests/camp-simple-cooking.test.cjs": {
+      "passed": true,
+      "output": "PASS: kitchen without equipment; reusable ignition, time/failure/break rates, wood and forest/knife checks, no free-fire button, save/load, all 699 recipes at 1x/2x and independent zero-ratio-duplicate audit\n"
+    },
+    "tests/lukanta.test.cjs": {
+      "passed": true,
+      "output": "PASS: Bazaar donations, Lukanta recruitment and restoration, southern expedition and battle effects\n"
+    },
+    "tests/teaching-stories.test.cjs": {
+      "passed": true,
+      "output": "PASS: five-minute Maru refresh and save, child reunion/death/extortion, seven lessons and tutoring, student-only tournament and appointment, rescued guest battle and guild payout\n"
+    },
+    "tests/underworld-grafts.test.cjs": {
+      "passed": true,
+      "output": "PASS: hidden counterfeit swap and recognition, fence orders, severing loot, four independent revenge records, graft odds and stacking, saved graft traits and Stein recruitment\n"
+    },
+    "tests/apprentice-contracts.test.cjs": {
+      "passed": true,
+      "output": "PASS: apprentice wage and book discount, randomized delivery manifests, expedition fame threshold, and royal quality eligibility\n"
+    },
+    "tests/phoenix-coins.test.cjs": {
+      "passed": true,
+      "output": "PASS: coin art and purse, no repeated assault text, phoenix anatomy/flight/fall/mobility/tail/regeneration/save\n"
+    },
+    "tests/life-campaign.test.cjs": {
+      "passed": true,
+      "output": "PASS: calendar, critical scaling, one-time survival, Lily, warrants, prison recovery, six arena rounds, and new encounters\n"
+    },
+    "tests/editor-workflow-rich-text.test.cjs": {
+      "passed": true,
+      "output": "PASS: HTML/newlines and unsafe markup removal; one validation/serialization per revision; folder handle reuse; unchanged apply skips writes; external edits backed up; partial writes roll back; in-flight revisions remain distinguishable\n"
+    },
+    "tests/vital-theme.test.cjs": {
+      "passed": true,
+      "output": "PASS: five vital parts, lethal congenital/acquired loss, legacy snapshots, nonlethal limb damage and paired tooltip colors\n"
+    },
+    "tests/music.test.cjs": {
+      "passed": true,
+      "output": "PASS: gesture gating, repeat renders preserve position, crossfades/volume/tab suspension, playlist rotation, single-use event cues, intermittent outdoor silence, mute and media failures\nPASS: context priority, exact +200 enemy threshold and stable battle mood, settings persistence, seven unchanged audio assets and measured duplicate detection\nPASS: autoplay rejection stays recoverable and never blocks gameplay\n"
+    },
+    "tests/banking-inventory.test.cjs": {
+      "passed": true,
+      "output": "PASS: five slots, non-equipment stacks and individual gear, physical coins and limited change, branch banking, fees, foreign exchange, portable bills, save and prison choices\nPASS: food and plant editor views share item IDs, six biological equipment forms and restored crafting descriptors\nPASS: no remote overflow wallet, fractional storage fees, previous-run point floor and actual instant spell action\nPASS: payment frees its occupied slot, denomination fee and invalid financial saves leave live state intact\n"
+    },
+    "tests/intro-book-cover.test.cjs": {
+      "passed": true,
+      "output": "PASS: revised intro and hidden paragraph state, book directive replaced, strict +/- fame boundaries, previous-life history over current fame, browser/save persistence, old dead-save recovery, invalid save rejection and next-life replacement\n"
+    },
+    "tests/game-progress.test.cjs": {
+      "passed": true,
+      "output": "PASS: stat point awards, four destination shortcuts, route isolation, name coloring and file save restoration\n"
+    },
+    "tests/crafting-and-stacks.test.cjs": {
+      "passed": true,
+      "output": "PASS: shop separation, all 47×5 manuals and recipes, knowledge learning, priced/timed craft orders/no duplicate claim, thrown exhaustion/recovery/stacking, battle swap trait/AP and material attack/defense/AP effects\nPASS: firearm ammunition is consumed once and never recovered; retired thrown techniques migrate\nPASS: prolonged combat withdrawal also exposes spent throwing weapons for recovery\n"
+    },
+    "tests/race-appearance.test.cjs": {
+      "passed": true,
+      "output": "PASS: race-first creation, empty selection guards, anatomy/fur/pupils/skin, white/black/brown wings, conditional halo, muzzle order and reduced blush\n"
+    },
+    "tests/material-prefix.test.cjs": {
+      "passed": true,
+      "output": "PASS: single authored weapon, no material/size item entries, live prefix calculation without mutating authored content, structured shop material/scale, old IDs usable\n"
+    },
+    "tests/cooking.test.cjs": {
+      "passed": true,
+      "output": "PASS: shared equipment aliases, ingredient-only cooking at 2x yield, calories, no kitchen tools and saved portions\n"
+    },
+    "tests/crops-livestock.test.cjs": {
+      "passed": true,
+      "output": "PASS: crop harvest yields, food recipes, ingredient-only cooking, instant brewing, livestock and save persistence\n"
+    },
+    "tests/guild-escort-plants.test.cjs": {
+      "passed": true,
+      "output": "PASS: book-gated plants, walking escort steps/outcomes/save/sentence, ranked fame-scaled guild recruits and passive random encounter exclusion\n"
+    },
+    "tests/world-coherence.test.cjs": {
+      "passed": true,
+      "output": "PASS: literal coin units, contextual gatekeeper/shop roles, identity disclosure and saved knowledge, weighted non-apex NPC careers, anatomical enemy skill audit, innate body/kick attacks and exact attack/status death causes\n"
+    },
+    "tests/lore-locations.test.cjs": {
+      "passed": true,
+      "output": "PASS: 18 lore destinations, event entry, one-time records, cross-location clues, and save restoration\n"
+    },
+    "tests/library-intro.test.cjs": {
+      "passed": true,
+      "output": "PASS: library prologue branches, staged CYOA, and persistent monster and old-age reincarnation text\n"
+    },
+    "tests/expansion.test.cjs": {
+      "passed": true,
+      "output": "PASS: melee distance gating, ranged targeting and no resource loss for blocked attacks\nPASS: distinct editable beast stat profiles apply at creation and appear in character information\nPASS: custom battle statuses change stats, DOT, resources, AP, restrictions, duration and stacks\nPASS: custom world status stacks, temporary modifiers, timed permanent effects and removal\nPASS: developer-only stat/identity/status editing, all-region visibility, teleport and chosen encounter\nPASS: editor templates for both status types and beasts validate; known IDs and enum choices are selectable\nPASS: formula help contains actual current source for all 18 documented calculations\n"
+    },
+    "tests/prose-stability.test.cjs": {
+      "passed": true,
+      "output": "PASS: prose conjugation/speech/HTML/idempotence, every goods preset, real two-food save, safe recovery with resumed cold exposure, hybrid subtypes, old trade tags and no obsolete cooking requirements\n"
+    },
+    "tests/integrated.test.cjs": {
+      "passed": true,
+      "output": "PASS: player, trait and goal resistance multiply and zero resistance provides actual immunity\nPASS: neutral magic learned without elemental talent and descriptions exist\nPASS: arbitrary multi-race recipe and subspecies replacement of parent stats\nPASS: named uniqueness, permanent death, event conditions and explicit resurrection\nPASS: named enemy death shares registry with recruitment and drops actual possessions\nPASS: area attack hits multiple actors with one AP and mana payment\nPASS: exact item appearance probabilities/quantities and symmetric region route distances\nPASS: weighted outcome selection adds common and branch effects once\nPASS: state AP additions and multipliers combine with per-turn resource percentage\nPASS: quest-specific proof name and physical proof possession required before one-time payout\nPASS: independent companion inventory, neutral learning, loadout, growth, tabs and chosen player name\nPASS: new status and named references immediately populate editor choices and calculators return expected values\nPASS: exported custom named/status data boots in a fresh game and quest edits use the canonical source\n"
+    },
+    "tests/race-balance.test.cjs": {
+      "passed": true,
+      "output": "PASS: all 45 races/subspecies/hybrids can start, critical stats survive, shared equipment and old aliases work, hybrid height averages and save roundtrip\n"
+    },
+    "tests/narration-background.test.cjs": {
+      "passed": true,
+      "output": "PASS: authored past-tense prose, immutable gameplay mechanics, synchronized data, validated editor and 240x135 intro-only background\n"
+    },
+    "tests/weapons-overhaul.test.cjs": {
+      "passed": true,
+      "output": "PASS: 47 weapons/141 sizes, 713 arts and 5×3 grade coverage, editor references, minima, targe hands, exclusive arts, manual UI, musket 3 rounds/ammo/sure-hit, innate bleed/armor bypass and parry counter\nPASS: all 690 non-firearm weapon techniques execute with valid resources and finite HP; legacy loadout references migrate\n"
+    },
+    "tests/wardrobe-expansion.test.cjs": {
+      "passed": true,
+      "output": "PASS: copper prefixes, gem accessories, all potion/bag grades, color naming/stat parity/lazy restore, holster expansion/shrink/atomic full-bag refusal, underwear leg/foot layering, all-category folder data\n"
+    },
+    "tests/restaurant-privacy-update.test.cjs": {
+      "passed": true,
+      "output": "PASS: owner restaurant choices, private customer traits, smith recipe/material gates, ingredient-only food recovery, saved food migration, survival stat floor and editable intro\n"
+    },
+    "tests/battle-art-layout.test.cjs": {
+      "passed": true,
+      "output": "PASS: kitchen-only launcher, no identity question, continuing animation phase, selection sprite and portrait overlay\n"
+    },
+    "tests/final-request.test.cjs": {
+      "passed": true,
+      "output": "PASS: live trait totals, all added social ranks, fame ±1000, 100+last-run-only points, legacy ID migration, shared and companion-owned item turn costs, invalid/repeated item guards\n"
+    },
+    "tests/ucus.test.cjs": {
+      "passed": true,
+      "output": "PASS: Ucus sculptor region and exclusivity, purchase and curse locks, one-use recovery and companion wards\nPASS: companion wearer, enemy AP selection, and end-of-round blessing expiration\n"
+    },
+    "tests/thomas.test.cjs": {
+      "passed": true,
+      "output": "PASS: Thomas rescue, recruitment, damage and status redirection, 200 burdens, save, dismissal, and one-year aftermath\n"
+    },
+    "tests/regional-ecology.test.cjs": {
+      "passed": true,
+      "output": "PASS: 352 ingredients, 159 origins, 125 climates, regional collection, archive exclusions, local supply, stock caps and save persistence\n"
+    },
+    "tests/aquatic-economy.test.cjs": {
+      "passed": true,
+      "output": "PASS: copper/silver/gold denomination and save, aquatic plans and variable limbs, body targets, equipment exclusion and lethal organs\n"
+    },
+    "tests/player-portrait.test.cjs": {
+      "passed": true,
+      "output": "PASS: 24 distinct expression recipes, 64x64 assets, anatomical layers, mouth-matched fangs, four playable races, saved choices, expression expiry and non-resetting portraits\n"
+    },
+    "tests/event-expansion.test.cjs": {
+      "passed": true,
+      "output": "EVENT ENTRY 506 ACTIONS 2090 FOLLOWUP PATHS 24 COMBAT PREPARATIONS 12 FAILURES 0\n"
+    },
+    "tests/meals-and-woodcut.test.cjs": {
+      "passed": true,
+      "output": "PASS: inn and tavern stock, paid lodging, port meals, saved meals and woodcut scenes, persistent hunger, battle effects, and Lily gift\n"
+    },
+    "tests/roadside.test.cjs": {
+      "passed": true,
+      "output": "PASS: used book stock and prices, repair-only forge, house and breakfast, per-unit spoilage, 24-hour poisoning, corpse burial, and persistent equipment curse\n"
+    },
+    "tests/new-encounters.test.cjs": {
+      "passed": true,
+      "output": "PASS: new encounter branches, bet validation and settlement, sheltered sleep, next-battle status consumption and racial effects\n"
+    },
+    "tests/item-config.test.cjs": {
+      "passed": true,
+      "output": "PASS: shared material previews, legacy equipment, configured loot and invalid editor inputs\nPASS: enemy material drops and encounter victory loot are awarded once\n"
+    },
+    "tests/travel-merchants.test.cjs": {
+      "passed": true,
+      "output": "PASS: map list toggles, legacy routes scale once, passersby retain their grade, cart merchants carry goods, and Moriel carries sold stock across visits\n"
+    },
+    "tests/game.test.cjs": {
+      "passed": true,
+      "output": "PASS: full introduction, four choices and guard against repeated consequence\nPASS: work pays initial registration funds with time and fatigue cost\nPASS: registration fee, rank eligibility and stable board visits\nPASS: noncombat mission travel, proof-only completion, physical return, one-slot replacement, promotion, no double payout\nPASS: combat mission prepares encounter then creates proof on victory\nPASS: symmetric route distances and relative facility distances\nPASS: ambush waits for acknowledgement and shows encounter narration\nPASS: companion healing and actual equipment survived refactor\nPASS: accessory duplicates and karma above 100\nPASS: registration funds, immediate single-slot refill, stable return, original guild submission\nPASS: higher-ranked quests blocked and full rank range\nPASS: fatigue interruption preserves final travel step and facility destination\nPASS: co-located market and shop remain enterable\nPASS: baseline head balance preserved after data consolidation\n"
+    },
+    "tests/extreme-traits.test.cjs": {
+      "passed": true,
+      "output": "PASS: all seven AND prerequisites cascade; paper locks override gear/status; blood cost, empty inventory, threshold, solo recruitment/AP, redirected damage, aging and fractional growth/sleep work\n"
+    },
+    "tests/apothecary.test.cjs": {
+      "passed": true,
+      "output": "PASS: mandatory orientation, adult romance, cult escape and capture, inheritance reward, destination-only black market, drug recipes and save round-trip\nPASS: withdrawal stacking, drug stat and resource multipliers, and necrogen recovery protection\n"
+    },
+    "tests/content.test.cjs": {
+      "passed": true,
+      "output": "PASS: mob points and actual roster determine minimum power, no upper limit or legacy static gate\nPASS: exclusion OR groups, AND within groups, empty groups, direct events and choices\nPASS: sampled roster retained through candidate selection and battle entry\nPASS: configurable start event and ordinary event text substitution\nPASS: editor data JSON/JS roundtrip and edited content reaches game\nPASS: editor validation rejects missing references, bad ranges/points, unknown conditions and executable input\nPASS: all editor quick templates produce valid game data\n"
+    },
+    "tests/gate-reinforcements.test.cjs": {
+      "passed": true,
+      "output": "PASS: gate confrontation, victory waiting, 3–4 stronger guards, shared equipment, mixed enemies and one-time rewards\n"
+    },
+    "tests/narration.test.cjs": {
+      "passed": true,
+      "output": "PASS: choices wait for narration; completion/skip/re-render/result/precombat remain consistent\nPASS: both bandit events spawn 3–5 actual bandits, including both endpoints\nPASS: editable race/hybrid and goods descriptions reach creation, character information, cards and equipment\n"
+    },
+    "tests/monsters-and-careers.test.cjs": {
+      "passed": true,
+      "output": "PASS: clickable career with hidden requirements, shop-only crafting, fatigue boundaries, stock/buyback limits, gold/silver economics/crafting, all 22 monsters and encounter/editor references\n"
+    },
+    "tests/hunts.test.cjs": {
+      "passed": true,
+      "output": "PASS: hunt openings and reinforcements, petrification, lingering bleeding and treatment, shepherd and warehouse branches, honey quest and save\nPASS: mine beetle ambush is gated by torch ownership\n"
+    },
+    "tests/artisan-caravan.test.cjs": {
+      "passed": true,
+      "output": "PASS: church cooldown, workshop rent, ownership, display and customer deadlines, caravan rescue and free escort, all cave outcomes and achievement persistence\n"
+    },
+    "tests/editor.test.cjs": {
+      "passed": true,
+      "output": "PASS: editor boots offline, renders every category and nested conditions, previews point ranges and applies JSON edits\nPASS: editor selection and typed input both update values; field help and formula dialogs open\nPASS: nested goods folders navigate and preserve item assignments in exported content\nPASS: folders navigate, move entries and export independently across event/spell/art/enemy/trait/job/rune categories\nPASS: material dropdown saves source modifiers and loot controls reject unfinished rows\nPASS: mixed encounter editor selects multiple enemy species and preserves per-type counts\nPASS: editor preserves authored trait markup and previews effect blocks below lore\nPASS: editor shows the enemy combat power range and refreshes it after stat edits\nPASS: intro shortcut edits/export roundtrip; settings stay below 2000 nodes, closed 20000-entry sections build nothing, nested sections expand once\nPASS: real editor toolbar wraps selected text, preserves newlines, updates the field and renders preview\nPASS: apply keeps edits made during saving dirty and reuses the chosen directory\n"
+    },
+    "tests/drinks-and-targeting.test.cjs": {
+      "passed": true,
+      "output": "PASS: daily cumulative alcohol, growing saved tolerance/legacy validation, inn assault, stable toolbar/skill details, live party formation, mobility/volume targeting and bounded repeated hit checks\n"
+    },
+    "tests/jobs-and-tactics.test.cjs": {
+      "passed": true,
+      "output": "PASS: 46 job entries, permanent-stat acquisition, cumulative complete skill prerequisites, named leaders, class combinations/karma-exclusive branches, owned-job selection, equipment error diagnosis, 705 unique graded names, cheap/prepare/finisher/resource-control/parry tactics and editor cycle validation\n"
+    },
+    "tests/battle-card-scene.test.cjs": {
+      "passed": true,
+      "output": "PASS: combat metadata hidden, anatomy and cast notices assigned fixed rows, victory movement and deferred result start a fresh event/title/text/choices\n"
+    },
+    "tests/furry-common-equipment.test.cjs": {
+      "passed": true,
+      "output": "PASS: combined creation, independently saved hybrid subtypes/averaged height, exact furry noses/ears/deer antlers, first-parent gray wings, non-smiling shame, common equipment and quantity-preserving old-save migration\n"
+    },
+    "tests/trait-map-stock.test.cjs": {
+      "passed": true,
+      "output": "PASS: silent handedness gate, trait effect blocks, authored map, and late-game shop stock across bag sizes\n"
+    },
+    "tests/commerce.test.cjs": {
+      "passed": true,
+      "output": "PASS: bargaining, continent alcohol stocks, intoxication and expiry, foreign sales and recognition, lost food, traps, poster deadlines, and both rebellion battles with saved allied fighters\n"
+    },
+    "tests/meat-variants.test.cjs": {
+      "passed": true,
+      "output": "PASS: single meat template, species identities and prices, separate stacks, generic recipe substitution, actual save migration, removed prey and named meat drops\n"
+    },
+    "tests/nameless-mage.test.cjs": {
+      "passed": true,
+      "output": "PASS: three continuous southern years, reset at departure, save and restore, discovery and skip, nine answers, evidence, and three selectable books\n"
+    },
+    "tests/starting-possessions.test.cjs": {
+      "passed": true,
+      "output": "PASS: starting point/capacity/region selection, pouch/rations/save, notebook gate, watch/Thomas/goblin artifacts, fair/owned dice payout and hidden bias, all debt branches, one-use full-body rescue and reusable madness tome\n"
+    },
+    "tests/body-clothing.test.cjs": {
+      "passed": true,
+      "output": "PASS: expanded anatomy/HP, shoulder chains and healing order, fatal neck, frozen chains, underwear layering, calculated armor, selectable single-region cloth, restore/migration and all requested clothes\n"
+    },
+    "tests/knight-school.test.cjs": {
+      "passed": true,
+      "output": "PASS: combat formation, school exam, lessons, double dorm recovery, tuition, expulsion and save restoration\nPASS: annual tournament choice and six rounds, half-power foes, loaned weapon, equipment-first lesson reward, and Harion enrollment and incidents\n"
+    },
+    "tests/smith-anatomy.test.cjs": {
+      "passed": true,
+      "output": "PASS: fish and bird anatomy, phoenix rebirth and regeneration, quality and repairs, forge facilities, customers, apprentice work, contracts and save compatibility\n"
+    },
+    "tests/psyche.test.cjs": {
+      "passed": true,
+      "output": "PASS: tobacco habituation, combat AP buff, affinity departure and hostility, sanity collapse and recovery\nPASS: legacy circulation merges into magic power in real save loading and magic complexity\n"
+    },
+    "tests/shop-tags.test.cjs": {
+      "passed": true,
+      "output": "PASS: all item/shop tags, metal/wood variants, multi-tag dagger and miscellaneous wood, data-driven allow/deny changes, all-store final stock caps, currency/story exclusions, save/load and editor validation\n"
+    },
+    "tests/event-transcript.test.cjs": {
+      "passed": true,
+      "output": "PASS: choice results display in a separate scene, survive restore, and charge only once\n"
+    }
+  },
+  "retiredTestsArchive": "retired-cooking-engine-and-tests.zip",
+  "coverageNotes": [
+    "Game mechanics are checked against the pre-edit data, with the reviewed deity-name and passive-creature corrections recorded separately.",
+    "Test expectations were updated for ingredient-only cooking, shared equipment, mandatory race selection, tag-based trade, appearance costs and past-tense prose.",
+    "The six retired files exclusively cover the removed detailed cooking engine. Current cooking, restaurant operations, save/load and all 699 ingredient ratios remain tested."
+  ],
+  "aggregateCommand": {
+    "command": "npm test",
+    "exitCode": 0,
+    "registeredActiveTestFiles": 98
+  },
+  "extraVerification": {
+    "allGameScriptPathsExist": true,
+    "allEditorScriptPathsExist": true,
+    "all20AudioFilesByteIdentical": true,
+    "contentTableIdsPreserved": true,
+    "all699RecipeIngredientRatiosPreserved": true
+  },
+  "historical": true,
+  "supersededBy": "intro-world-starting-test-results.json"
+}

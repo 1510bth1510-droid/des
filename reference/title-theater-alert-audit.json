@@ -1,0 +1,17 @@
+{
+  "backgrounds": {
+    "-5000..-1": "theater_ruins.png",
+    "-9999..-5001": "theater.png"
+  },
+  "sourcePNGsUnmodified": true,
+  "embeddedCopiesMatch": true,
+  "alertReference": "스크린샷 2026-11-29 193204.png",
+  "alertHeader": "무코프 내용:",
+  "alertMessage": "씨발 너 뭐야?",
+  "alertAppearance": "white background, black text, blue confirmation button",
+  "backdropBlur": "none",
+  "backdropTint": "transparent",
+  "backgroundImageRendering": "pixelated, no filter, no overlay",
+  "priorShopTraitsPreserved": true,
+  "browserVisualReview": false
+}

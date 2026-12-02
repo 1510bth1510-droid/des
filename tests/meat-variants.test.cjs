@@ -1,0 +1,31 @@
+const {create,assert}=require('./harness.cjs'),data=require('../data/content.json'),Core=require('../editor/model.js');
+assert(!data.tables.enemies.wildHare&&!data.tables.enemies.wildBoar);
+assert.equal(Object.values(data.tables.goods).filter(v=>v.meatBase).length,1);
+assert(!Object.values(data.tables.goods).some(v=>v.sourceCreature));
+assert.deepEqual(Core.validate(data),[]);
+create().run(`
+draft=newTestDraft();commitCharacter();showGame();player.stats.inventorySlots=100;
+const sheep='meat|threeHornSheep',pig='meat|longNosedPig';
+assert.equal(GOODS[sheep].name,'삼각양 고기');assert.equal(GOODS[pig].name,'긴코돼지 고기');assert.notEqual(GOODS[sheep].price,GOODS[pig].price);
+assert.equal(GOODS[sheep].price,Math.round(CONTENT_DATA.tables.goods.food_meat.price*CONTENT_DATA.settings.meat.species.threeHornSheep.priceFactor));
+addGood(sheep,2);addGood(pig,3);assert.equal(inventoryCount(),2);assert.equal(chefCount('food_meat'),5);
+chefTake('food_meat',4);assert.equal(chefCount('food_meat'),1);
+addGood('food_meat',2);assert(!player.inventory.food_meat);assert(genuineCount(sheep)>0);
+assert.equal(resolveItemSpec({id:'food_meat',species:'longNosedPig'}),pig);
+assert.equal(ItemSpecRules.errors(CONTENT_DATA,{id:'food_meat',species:'missing'}).length,1);
+assert(!GOODS['meat|missing']);
+player.inventory={'meat|cockatrice|breast':1};assert.equal(chefCount('food_meat'),0);
+player.cookingGrades.push(1);assert.equal(chefCount('food_meat'),1);
+player.inventory={};addGood(pig,2);player.inventory.food_salt=1;player.inventory.food_kitchenSpice=1;
+currentEvent='camp';player.cookingGrades=[5,3];testLightCookingFire();const output=testCook('dish_central_skewer');assert(output);assert(genuineCount(pig)<2);
+// Migrate both historical authored meats and unlabelled meat through the actual load function.
+const oldId=Object.keys(CONTENT_DATA.settings.meat.legacyIds).find(id=>CONTENT_DATA.settings.meat.legacyIds[id]===pig);
+assert(oldId);const save=createGameSave();save.state.player.inventory={food_meat:2,[oldId]:3,[pig]:1};save.state.player.roadside.foodAges={food_meat:[0,0],[oldId]:[0,0,0],[pig]:[0]};
+loadGameSave(JSON.stringify(save));assert.equal(genuineCount(sheep),2);assert.equal(genuineCount(pig),4);assert(!player.inventory[oldId]);
+assert.equal(player.roadside.foodAges[pig].length,4);
+assert(!Object.keys(CONTENT_DATA.tables.goods).some(id=>id.startsWith('meat|')));
+const saved=JSON.stringify(createGameSave());loadGameSave(saved);assert.equal(genuineCount(pig),4);
+for(const id of regionalWildlifePool())assert(!['wildHare','wildBoar'].includes(id));
+const id='bestiary_26';startBattle(id,{wildlifeHunt:true});for(const foe of living('enemy'))damagePart(foe,'head',99999);battleResult();assert(pendingLoot.includes('meat|'+id)||genuineCount('meat|'+id)>0);
+`);
+console.log('PASS: single meat template, species identities and prices, separate stacks, generic recipe substitution, actual save migration, removed prey and named meat drops');

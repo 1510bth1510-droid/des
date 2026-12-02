@@ -1,0 +1,42 @@
+const {create,assert}=require('./harness.cjs');
+const game=create();
+game.run(`
+draft=newTestDraft();commitCharacter();
+player.stats.inventorySlots=25;
+player.inventory={...testCoinBag(),cuirass:1,bra:1,briefs:1,greaves:1,ring:1,gunpowder:3};
+const root=document.getElementById('equipment');
+const map=()=>root.children[1].children[0];
+const detail=()=>root.children[1].children[1];
+const part=label=>map().children[0].children.find(n=>n.attributes['aria-label'].startsWith(label+' ·'));
+renderEquipment();
+assert(part('가슴').className.includes('equipment-empty'));
+const chest=part('가슴'), tooltip=map().children[0].children.at(-1);
+chest.fire('pointerenter');
+assert.equal(tooltip.textContent,'가슴 · 비어 있음');
+assert.equal(tooltip.hidden,false);
+chest.fire('pointerleave');assert.equal(tooltip.hidden,true);
+assert.equal(root.children[1].children[2].style.gridTemplateColumns,'repeat(3, minmax(88px, 1fr))');
+part('가슴').fire('click');
+const cuirassButton=detail().children.find(n=>n.textContent===GOODS.cuirass.name+' 장착');
+assert(cuirassButton);cuirassButton.fire('click');
+assert(player.equipped.includes('cuirass'));
+assert(part('가슴').className.includes('equipment-filled'));
+root.children[0].children[0].fire('click');
+assert(part('가슴').className.includes('equipment-empty'));
+part('가슴').fire('click');
+detail().children.find(n=>n.textContent===GOODS.bra.name+' 장착').fire('click');
+assert(player.equipped.includes('bra') && player.equipped.includes('cuirass'));
+root.children[1].children[2].children[0].fire('click');
+detail().children.find(n=>n.textContent===GOODS.ring.name+' 장착').fire('click');
+assert.equal(player.accessorySlots.accessory1,'ring');
+const findDiscard=n=>n.textContent==='1개 버리기' && n.events.click ? n : n.children.map(findDiscard).find(Boolean);
+findDiscard(goodCard('gunpowder',false)).fire('click');
+assert.equal(player.inventory.gunpowder,2);
+for(const shop of ['general','peddler']){
+  assert(arrive('shop_'+shop));
+  for(const id of ['gunpowder','musketBall']) assert(encounterShop.stock.includes(id) && shopAccepts(id,shop));
+}
+assert(!shopAccepts('musketBall','weaponShop'));
+assert(!generateShopStock(shopTier('weaponShop'),'weaponShop').some(id=>['gunpowder','musketBall'].includes(id)));
+`);
+console.log('PASS: equipment layer selection, same-part layered gear, accessory slot, inventory discard and ammo stock');

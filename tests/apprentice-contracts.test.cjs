@@ -1,0 +1,80 @@
+const {create}=require('./harness.cjs');
+
+create().run(`
+draft=newTestDraft();commitCharacter();
+testSetMoney(10000);player.stats.inventorySlots=100;
+enterFacility('forge');
+buyApprenticeBook('recipe_armor_helmet');
+assert(!player.inventory.recipe_armor_helmet);
+Math.random=()=>0;
+startSmithApprenticeship();
+assert(isSmithApprenticeHere());
+const gold=player.gold;
+buyApprenticeBook('recipe_armor_helmet');
+assert.equal(player.gold,gold-300);
+assert.equal(player.inventory.recipe_armor_helmet,1);
+assert(!placeCraftOrder('armor_helmet','iron','commission'));
+Math.random=()=>0;
+const normal=Math.max(55,Math.round(GOODS.helmet.price*.45));
+const balance=player.gold;
+let draws=[.2,0,0];Math.random=()=>draws.shift() ?? 0;nextSmithShiftEvent();
+Math.random=()=>0;performSmithShiftRepair();
+assert.equal(player.gold-balance,Math.floor(normal*.8));
+const file=JSON.stringify(createGameSave());
+loadGameSave(file);
+assert(isSmithApprenticeHere());
+`);
+
+create().run(`
+draft=newTestDraft();commitCharacter();
+forceJob('blacksmith');testSetMoney(200000);player.stats.inventorySlots=100;
+player.knownRecipes=[...SMITH_RECIPES,'longsword'];
+enterFacility('workshop');
+const shop=ensureWorkshop();shop.owned=true;
+player.smithFame=199;
+offerSmithAdvancement(shop);assert.equal(shop.invitation,'knight');
+answerSmithContract(false);
+assert(!shop.invitation);
+player.smithFame=200;
+Math.random=()=>.99;
+offerSmithAdvancement(shop);assert.equal(shop.invitation,'expedition');
+answerSmithContract(true);
+const order=player.smithContracts.expedition;
+assert.equal(order.manifest.length,6);
+assert(order.manifest.every(line=>line.quantity===8));
+assert.equal(new Set(order.manifest.map(line=>line.type)).size,6);
+player.smithFame=550;
+offerSmithAdvancement(shop);assert.equal(shop.invitation,'royal');
+answerSmithContract(true);
+const royal=player.smithContracts.royal;
+const first=royal.manifest[0], base=allCraftRecipes()[first.type].baseId;
+const weak=smithVariantId(base,149), good=smithVariantId(base,150);
+addGood(weak);addGood(good);
+submitSmithContract('royal',weak);
+assert(!first.items.length && player.inventory[weak]);
+submitSmithContract('royal',good);
+assert.equal(first.items.length,1);
+assert.equal(SMITH_CONTRACTS.royal.rate,3);
+const file=JSON.stringify(createGameSave());
+loadGameSave(file);
+assert.equal(player.smithContracts.royal.manifest[0].items[0],good);
+const savedRoyal=player.smithContracts.royal;
+let sales=0;
+for (const line of savedRoyal.manifest) {
+  const id=smithVariantId(allCraftRecipes()[line.type].baseId,150);
+  const needed=line.quantity-line.items.length;
+  if (needed) addGood(id,needed);
+  for (let i=0;i<needed;i++) submitSmithContract('royal',id);
+  sales+=line.items.reduce((sum,item)=>sum+GOODS[item].price,0);
+}
+const before=player.gold;
+advanceSmithContracts(savedRoyal.due);
+assert.equal(player.gold-before,Math.round(sales*3));
+assert(savedRoyal.manifest.every(line=>!line.items.length));
+const old=createGameSave();
+old.state.player.smithContracts.knight={region:player.region,due:player.elapsedHours+240,stored:1};
+loadGameSave(JSON.stringify(old));
+assert.equal(player.smithContracts.knight.manifest[0].items.length,1);
+
+`);
+console.log('PASS: apprentice wage and book discount, randomized delivery manifests, expedition fame threshold, and royal quality eligibility');

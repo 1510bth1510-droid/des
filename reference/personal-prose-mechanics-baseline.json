@@ -1,0 +1,10 @@
+{
+  "mechanics": "a0b56dd1324d4b977f17936ee8081b070dcfea49cf1395f1cbb4965511391cd6",
+  "authorizedDataFixes": [
+    "Canonical light deity display names/tags: 우쿠스 → 소노, legacy tags remain accepted.",
+    "Fence lurker explicitly attacksHumans=false, matching its ecology and lack of random encounter."
+  ],
+  "verified": "All other IDs, numbers, effects, ingredient ratios and event gates match the prior version.",
+  "authorizedIntroUpdate": "Concise labels and instruction text, residual-causality display name, shortened starting-item hints. Recursive comparison confirms only intro prose/choice labels, six hints and abandoned-background currency wording changed in content data.",
+  "authorizedShopTraitsUpdate": "Exactly five new selectable traits and editor folder entries were added. A structural comparison against the uploaded game confirms all existing content data remains identical."
+}

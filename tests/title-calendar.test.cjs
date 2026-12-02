@@ -1,0 +1,12 @@
+const {create,assert,fs}=require('./harness.cjs');
+const g=create();
+g.run(`assert.equal(TitleCalendar.year,1487);assert.equal(TitleCalendar.titleName(-5001),'페르페투아');assert.equal(TitleCalendar.titleName(-5000),'?');assert.equal(TitleCalendar.titleName(-1),'?');assert.equal(TitleCalendar.titleName(0),'디스토르티오');assert.deepEqual([timeInfo().calendarYear,timeInfo().month,timeInfo().monthDay],[1487,1,1]);
+for(const [year,band]of [[9999,'library'],[0,'library'],[-1,'ruins'],[-5000,'ruins'],[-5001,'theater'],[-9999,'theater']])assert.equal(TitleCalendar.classify(year),band);
+assert.equal(TitleCalendar.clampYear(10000),9999);assert.equal(TitleCalendar.clampYear(-10000),-9999);
+assert.equal(TitleCalendar.dragYears(0),0);assert.equal(TitleCalendar.dragYears(100),-TitleCalendar.dragYears(-100));assert.ok(TitleCalendar.dragYears(1000)>1000);
+draft=newTestDraft();commitCharacter();assert.ok($('time-text').textContent.startsWith('1487년 1월 1일'));
+const before=JSON.stringify(player);TitleCalendar.setYear(1600);assert.equal(JSON.stringify(player),before);
+player.elapsedHours=24*120;assert.equal(timeInfo().calendarYear,1488);assert.equal(timeInfo().year,2);
+`);
+for(const n of ['library.png','theater.png','theater_ruins.png','library_calender.png','library_calender_minus.png'])assert.ok(fs.existsSync(__dirname+'/../assets/title-calendar/'+n));
+console.log('PASS: default civil date, calendar boundaries, clamping, drag acceleration, elapsed-year compatibility, title data isolation and image assets');

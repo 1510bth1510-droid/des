@@ -1,0 +1,15 @@
+{
+  "persistBeforeExit": true,
+  "restoreWithoutRepeatedAlert": true,
+  "dragCommitOnPointerUp": true,
+  "cancelRestoresCommittedYear": true,
+  "hideNumberLayersAfterBackgroundChange": true,
+  "discoveredOnlySwitcher": "bottom right",
+  "gallerySwitchSkipsExitAlert": true,
+  "gameplayAndContentUnchanged": true,
+  "animalCount": 57,
+  "monsterCount": 127,
+  "unclassifiedCreatureCount": 37,
+  "behaviorTestsPassed": true,
+  "browserVisualReview": false
+}

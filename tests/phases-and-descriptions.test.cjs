@@ -1,0 +1,22 @@
+const {create,assert,fs}=require('./harness.cjs');
+const h=create();h.run(`
+showCreator();draft.orientation='opposite';document.getElementById('name-input').value='은하';document.getElementById('name-input').fire('input');assert.equal(draft.name,'은하');
+assert.equal(formatCharacterText('당신은 (캐릭터 이름)의 친구입니다.'),'당신은 은하의 친구입니다.');
+assert.equal(formatCharacterText('당신이 당신을 도왔습니다.'),'당신이 당신을 도왔습니다.');
+draft.name='영건';assert.equal(formatCharacterText('당신은 당신이 당신을'),'당신은 당신이 당신을');
+const raw='당신은 {name}, 캐릭터이름입니다.';assert(traitDescription({description:raw,stats:{},requires:[]}).textContent.includes('당신은 영건, 영건입니다.'));
+assert.equal(raw,'당신은 {name}, 캐릭터이름입니다.');
+draft.traits=[...TRAITS.deathThreshold.requires,'deathThreshold'];renderCreator();assert(['body-traits','mind-traits'].some(id=>document.getElementById(id).textContent.includes('3페이즈')));toggleTrait('thirdPhase');assert(draft.traits.includes('thirdPhase'));toggleTrait('deathThreshold');assert(!draft.traits.includes('thirdPhase'));
+draft=newTestDraft();draft.name='하늘';draft.traits=['deathThreshold'];const rawStats=creationBaseStats();assert.equal(draftStats().hp,rawStats.hp*.9);commitCharacter();
+assert.equal(getStats().str,player.stats.str*.9);startBattle('goblin');const hero=battle.actors[0];assert.equal(effective(hero).str,getStats().str);
+hero.statuses=[{id:'stat',key:'str',amount:2,stacks:1,turns:3}];assert.equal(effective(hero).str,Math.round((player.stats.str+2)*.9*100)/100);hero.statuses=[];
+player.traits=['deathThreshold','thirdPhase'];assert.equal(getStats().str,player.stats.str*.8);assert.equal(effective(hero).str,player.stats.str*.8);
+for(const key of ['head','torso'])hero.body.parts[key].hp=hero.body.parts[key].max*.2;assert.equal(extremeAttackMultiplier(hero,'art',ARTS.basic),3);
+for(const key of ['head','torso'])hero.body.parts[key].hp=hero.body.parts[key].max*.05;assert.equal(extremeAttackMultiplier(hero,'art',ARTS.basic),5);
+player.traits=['deathThreshold','thirdPhase','paperCannon'];assert.equal(getStats().hp,1);assert.equal(effective(hero).def,1);
+player.traits=['deathThreshold','element_light'];clampActor(hero);hero.body.parts.leftArm.hp=Math.max(.01,hero.body.parts.leftArm.max-3);const hp=hero.body.parts.leftArm.hp;player.inventory={...testCoinBag(),smallHealingPotion:1};battle.started=true;battle.waiting=true;battle.activeId='hero';hero.ap=100;applyHealingItem('smallHealingPotion','leftArm');assert(hero.body.parts.leftArm.hp>hp);assert(!player.inventory.smallHealingPotion);
+player.knownMagic=['heal'];player.activeMagic=['heal'];reconcileSkills();assert(player.activeMagic.includes('heal'));hero.ap=100;hero.current.mp=40;hero.body.parts.head.hp=1;battle.bodyTargets={hero:'head'};const head=hero.body.parts.head.hp;assert(usable(hero,'magic','heal'));doAction(hero,hero,'magic','heal');assert(hero.body.parts.head.hp>head);
+player.dead=true;showCreator();draft.orientation='opposite';document.getElementById('name-input').value='새이름';document.getElementById('name-input').fire('input');assert.equal(formatCharacterText('당신은'),'당신은');
+`);
+const css=fs.readFileSync(require('path').resolve(__dirname,'../style.css'),'utf8');assert(css.includes('width:calc(100% + 340px)'));assert(css.includes('padding-right:368px'));assert(css.includes('@media(max-width:1100px)'));
+console.log('PASS: character name/josa/live input and subsequent lives; phase stats apply once, healing items/spells, nonstacking 3×/5× damage, prerequisites cascade, fixed stats, and responsive sidebar geometry');

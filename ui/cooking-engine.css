@@ -1,0 +1,22 @@
+/* Opaque surfaces deliberately override the global parchment transparency rule. */
+#cooking-dock{position:fixed;right:12px;bottom:12px;width:min(900px,calc(100vw - 24px));max-height:78vh;overflow:auto;z-index:1500;background:#fff8e8!important;color:#17130f;border:3px solid #59482e;box-shadow:5px 5px 0 #382d2099;padding:16px;font-family:inherit;image-rendering:pixelated;box-sizing:border-box}
+#cooking-dock[hidden]{display:none}
+#cooking-dock header{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #9b855b;background:#fff8e8!important}
+#cooking-dock p{margin:8px 0}
+#cooking-dock input,#cooking-dock select{background:#fffdf7!important;color:#17130f;max-width:100%;font:inherit;padding:6px;border:1px solid #8b754c;box-sizing:border-box}
+#cooking-dock label{display:block;margin:6px 0}
+#cooking-dock button{margin:4px 4px 4px 0;padding:8px;font:inherit;background:#ead8af!important;color:#17130f;border:1px solid #8b754c;min-height:38px}
+#cooking-dock button:disabled{opacity:.55}
+.cooking-tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:12px}
+#cooking-dock .cooking-tool-card{border:2px solid #ab9365;padding:12px;background:#fffdf4!important;min-width:0}
+#cooking-dock .cooking-tool-card p[title]:focus,#cooking-dock .cooking-tool-card p[title]:hover{background:#f1dfb7!important}
+#cooking-dock .cooking-timer{display:inline-block;padding:5px 10px;background:#dfc997!important;color:#15110c}
+#cooking-dock .cooking-message{padding:10px;border:2px solid #7e673e;background:#f0e2c2!important;overflow-wrap:anywhere}
+#cooking-dock .cooking-message.error{border-color:#9c3b2c;background:#ffede4!important}
+#cooking-dock summary{cursor:pointer;margin:10px 0;color:#30200d}
+#cooking-dock [title]{position:relative}
+#cooking-toggle{position:fixed;right:14px;bottom:14px;z-index:1499;background:#e5cc91!important;color:#18120a;border:2px solid #654d28;padding:10px 16px;font:inherit;box-shadow:3px 3px #654d2855}
+#cooking-toggle[hidden]{display:none}
+@media(max-width:600px){#cooking-dock{right:4px;bottom:4px;width:calc(100vw - 8px);max-height:85vh}.cooking-tools-grid{grid-template-columns:1fr}}
+
+#cooking-dock .cooking-recipe-preview{max-height:360px;overflow:auto;padding:12px;border:1px solid #ab9365;background:#fffdf4!important}#cooking-dock .cooking-recipe-preview p{white-space:pre-line}

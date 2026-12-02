@@ -1,0 +1,4600 @@
+[
+  {
+    "id": "smithMentorTalk",
+    "title": "대장간의 대화",
+    "families": [
+      "workshop"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "smithIdle",
+    "title": "조용한 대장간",
+    "families": [
+      "workshop"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "smithDiversion",
+    "title": "대장간의 심심풀이",
+    "families": [
+      "workshop"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "smithRepair",
+    "title": "수리 일감",
+    "families": [
+      "workshop"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "smithRepairRush",
+    "title": "밀려든 수리 의뢰",
+    "families": [
+      "workshop"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "phoenixEncounter",
+    "title": "불사조의 둥지",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "royalSmithy",
+    "title": "수도의 왕성 공방",
+    "families": [
+      "workshop"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "caravanAttack",
+    "title": "습격당하는 상단",
+    "families": [
+      "rescue"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "caravanSafe",
+    "title": "상단과 함께 이동",
+    "families": [
+      "journey"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "caravanRaid",
+    "title": "상단을 습격한 도적",
+    "families": [
+      "journey"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "suspiciousCave",
+    "title": "수상한 동굴",
+    "families": [
+      "nature"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "caveBatSwarm",
+    "title": "자이언트 배트 군집",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "caveBat",
+    "title": "자이언트 배트",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "caveSpring",
+    "title": "동굴의 흰 샘",
+    "families": [
+      "nature"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "churchJobs",
+    "title": "성당",
+    "families": [
+      "social"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "artisanHall",
+    "title": "장인 길드",
+    "families": [
+      "workshop"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "ownedHome",
+    "title": "내 집",
+    "families": [
+      "rest"
+    ],
+    "added": 9,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "workshopVisit",
+    "title": "단조 작업장",
+    "families": [
+      "workshop"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "fenceVisit",
+    "title": "밤길의 장물아비",
+    "families": [
+      "trade"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "prisonerRevenge",
+    "title": "돌아온 수감자",
+    "families": [
+      "law"
+    ],
+    "added": 7,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "doctorStein",
+    "title": "Dr. 슈타인",
+    "families": [
+      "care"
+    ],
+    "added": 7,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "sparringOffer",
+    "title": "길 위의 대련",
+    "families": [
+      "social"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "sparringVictory",
+    "title": "대련 승리",
+    "families": [
+      "social"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "sparringDefeat",
+    "title": "대련 종료",
+    "families": [
+      "social"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "camp",
+    "title": "이동",
+    "families": [],
+    "added": 0,
+    "combatPreparation": false,
+    "review": "이동 시스템의 허브로 새 보상을 만들지 않음"
+  },
+  {
+    "id": "road",
+    "title": "조용한 길",
+    "families": [
+      "journey"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "helper",
+    "title": "길 위의 부탁",
+    "families": [
+      "rescue"
+    ],
+    "added": 9,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "thanks",
+    "title": "작은 선행",
+    "families": [
+      "social"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "moon",
+    "title": "밤의 방문객",
+    "families": [
+      "social"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "mage",
+    "title": "동료 마법사",
+    "families": [
+      "records"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "poisonCare",
+    "title": "병자의 쉼터",
+    "families": [
+      "care",
+      "rest"
+    ],
+    "added": 18,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "rest",
+    "title": "짧은 휴식",
+    "families": [
+      "rest"
+    ],
+    "added": 9,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "sleep",
+    "title": "한 시간의 수면",
+    "families": [
+      "rest"
+    ],
+    "added": 9,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "forcedSleep",
+    "title": "피로와 강제 수면",
+    "families": [
+      "rest"
+    ],
+    "added": 9,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "veteran",
+    "title": "실력을 알아본 기사",
+    "families": [
+      "social"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "goblin",
+    "title": "수풀 속의 고블린",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "bandit",
+    "title": "산적의 매복",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "defeat",
+    "title": "패배와 구출",
+    "families": [],
+    "added": 0,
+    "combatPreparation": false,
+    "review": "패배 정산과 구출 흐름 유지"
+  },
+  {
+    "id": "ambush",
+    "title": "수풀에 숨은 그림자",
+    "families": [
+      "nature"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "goblinAmbush",
+    "title": "고블린의 기습",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "counterAmbush",
+    "title": "선제공격",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "goblinGroup",
+    "title": "고블린 무리",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "banditGroup",
+    "title": "산적의 무리",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "swamp",
+    "title": "오염된 늪",
+    "families": [
+      "journey"
+    ],
+    "added": 12,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "cursedRelic",
+    "title": "저주받은 유물",
+    "families": [
+      "sacred"
+    ],
+    "added": 7,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "inn",
+    "title": "여관",
+    "families": [
+      "social"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "sleepTheft",
+    "title": "밤의 도둑",
+    "families": [
+      "rest"
+    ],
+    "added": 9,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "sleepKidnap",
+    "title": "납치",
+    "families": [
+      "rest"
+    ],
+    "added": 9,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "regionDiscovery",
+    "title": "낯선 길",
+    "families": [
+      "journey"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "residentMeeting",
+    "title": "길 위의 만남",
+    "families": [
+      "social"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "swimCrossing",
+    "title": "깊은 강과 무너진 다리",
+    "families": [
+      "journey"
+    ],
+    "added": 11,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "regenerationGift",
+    "title": "회복의 기회",
+    "families": [
+      "sacred"
+    ],
+    "added": 6,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "routeDiscovery",
+    "title": "대륙으로 향하는 항로",
+    "families": [
+      "journey"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "loot",
+    "title": "전리품",
+    "families": [],
+    "added": 0,
+    "combatPreparation": false,
+    "review": "획득·포기 정산 중 추가 선택지로 보상 우회 방지"
+  },
+  {
+    "id": "shop_general",
+    "title": "잡화점 발견",
+    "families": [
+      "trade"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "shop_forge",
+    "title": "대장간 발견",
+    "families": [
+      "workshop"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "shop_peddler",
+    "title": "보부상 발견",
+    "families": [
+      "trade"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "shop_bookstore",
+    "title": "서점 발견",
+    "families": [
+      "trade"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "training",
+    "title": "길드 훈련장",
+    "families": [
+      "social"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "intro",
+    "title": "마을 입구의 질문",
+    "families": [],
+    "added": 0,
+    "combatPreparation": false,
+    "review": "캐릭터 정보 안내 및 기존 시작 흐름 유지"
+  },
+  {
+    "id": "work",
+    "title": "품삯이 있는 일",
+    "families": [
+      "social"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "market",
+    "title": "시장",
+    "families": [
+      "trade"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "guildHall",
+    "title": "모험가 길드",
+    "families": [
+      "social"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "questSite",
+    "title": "의뢰 장소",
+    "families": [
+      "nature"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "questProof",
+    "title": "수행 증표",
+    "families": [
+      "social"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "namedMeeting",
+    "title": "길을 기록하는 사람",
+    "families": [
+      "records"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "namedFight",
+    "title": "리라와의 대치",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "bodyReconstruction",
+    "title": "다시 그리는 몸의 설계도",
+    "families": [
+      "care"
+    ],
+    "added": 7,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "ruinedPassage",
+    "title": "무너진 관문의 반대편",
+    "families": [
+      "records"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "shop_weaponShop",
+    "title": "무기점",
+    "families": [
+      "trade"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "shop_armorShop",
+    "title": "방어구점",
+    "families": [
+      "trade"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "shop_runeForge",
+    "title": "숨겨진 룬 대장간",
+    "families": [
+      "workshop"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "encounter_orc",
+    "title": "오크의 습격",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_ogre",
+    "title": "오우거의 습격",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_dragon",
+    "title": "레드 드래곤의 영역",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_wyvern",
+    "title": "와이번 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_kobold",
+    "title": "코볼트의 습격",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_griffin",
+    "title": "그리핀의 습격",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_slime",
+    "title": "슬라임의 습격",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_mimic",
+    "title": "미믹의 습격",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_minotaur",
+    "title": "미노타우르스의 습격",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_basilisk",
+    "title": "바실리스크의 습격",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_cockatrice",
+    "title": "코카트리스의 습격",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_seaSerpent",
+    "title": "시 서펜트의 습격",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_doppelganger",
+    "title": "도플갱어의 습격",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_woodGolem",
+    "title": "우드 골렘의 습격",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_stoneGolem",
+    "title": "스톤 골렘의 습격",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_silverGolem",
+    "title": "실버 골렘의 습격",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_goldGolem",
+    "title": "골드 골렘의 습격",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_ironGolem",
+    "title": "아이언 골렘의 습격",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_mithrilGolem",
+    "title": "미스릴 골렘의 습격",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_adamantiteGolem",
+    "title": "아다만타이트 골렘의 습격",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_orichalcumGolem",
+    "title": "오리하르곤 골렘의 습격",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "mixedCaveBeasts",
+    "title": "어두운 굴의 무리",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "orcOgreRaid",
+    "title": "거친 발소리",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "gatekeeper",
+    "title": "문지기와의 전투",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "gateReinforcements",
+    "title": "성문의 증원",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "shop_jeweler",
+    "title": "보석상",
+    "families": [
+      "trade"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "shop_clothier1",
+    "title": "1급 의상점",
+    "families": [
+      "trade"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "shop_clothier2",
+    "title": "2급 의상점",
+    "families": [
+      "trade"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "shop_clothier3",
+    "title": "3급 의상점",
+    "families": [
+      "trade"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "shop_clothier4",
+    "title": "4급 의상점",
+    "families": [
+      "trade"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "shop_clothier5",
+    "title": "5급 의상점",
+    "families": [
+      "trade"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "twoMushrooms",
+    "title": "붉은 버섯과 푸른 버섯",
+    "families": [
+      "nature"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "bridgeBandits",
+    "title": "다리의 산적들",
+    "families": [
+      "journey"
+    ],
+    "added": 11,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "bridgeBanditFight",
+    "title": "다리 위의 전투",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "eerieCemetery",
+    "title": "스산한 공동묘지",
+    "families": [
+      "sacred"
+    ],
+    "added": 6,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "cemeteryKeeper",
+    "title": "묘지 관리소",
+    "families": [
+      "sacred"
+    ],
+    "added": 6,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "cemeteryVampireFight",
+    "title": "묘지 관리인과의 전투",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "shop_vampireShop",
+    "title": "묘지 관리인의 진열장",
+    "families": [
+      "trade"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "abandonedTent",
+    "title": "버려진 텐트",
+    "families": [
+      "nature"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "tentAmbush",
+    "title": "텐트의 불청객",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "shellGame",
+    "title": "길거리 야바위",
+    "families": [
+      "social"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "shellGamePick",
+    "title": "어느 컵에 구슬이 있을까",
+    "families": [
+      "social"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "tavernDrinking",
+    "title": "선술집 술 대회",
+    "families": [
+      "social"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "roadsideStatue",
+    "title": "길가의 신상",
+    "families": [
+      "sacred"
+    ],
+    "added": 6,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "visitLandmark",
+    "title": "도시의 명소",
+    "families": [
+      "records"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "portLanding",
+    "title": "선착장",
+    "families": [
+      "journey"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "seaVoyage",
+    "title": "항해 중",
+    "families": [
+      "journey"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "shop_moriel",
+    "title": "보부상 모리엘",
+    "families": [
+      "trade"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "coastalFlotsam",
+    "title": "해안의 표류물",
+    "families": [
+      "journey"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "lastBreath",
+    "title": "다시 뜨는 눈",
+    "families": [],
+    "added": 0,
+    "combatPreparation": false,
+    "review": "사망·부활 전용 정산 흐름 유지"
+  },
+  {
+    "id": "peddlerTrap",
+    "title": "길가의 습격",
+    "families": [
+      "nature"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "peddlerTrapFight",
+    "title": "한패였던 자들",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전용 전투에 전투 준비 선택지 적용"
+  },
+  {
+    "id": "forestFeast",
+    "title": "숲속의 포식자",
+    "families": [
+      "nature"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "forestFeastFight",
+    "title": "숲속의 기습",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전용 전투에 전투 준비 선택지 적용"
+  },
+  {
+    "id": "lilyBeg",
+    "title": "손을 내민 아이",
+    "families": [
+      "social"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "lilyBreadShop",
+    "title": "릴리의 빵",
+    "families": [
+      "social"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "lilyRecruit",
+    "title": "함께 갈 길",
+    "families": [
+      "social"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "lawGate",
+    "title": "검문 중인 성문",
+    "families": [
+      "law"
+    ],
+    "added": 7,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "lawFight",
+    "title": "성문의 경비병",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전용 전투에 전투 준비 선택지 적용"
+  },
+  {
+    "id": "bountyAmbush",
+    "title": "현상금 사냥꾼",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전용 전투에 전투 준비 선택지 적용"
+  },
+  {
+    "id": "cityHall",
+    "title": "시청",
+    "families": [
+      "law"
+    ],
+    "added": 7,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "prisonCell",
+    "title": "지하 감옥",
+    "families": [
+      "rest"
+    ],
+    "added": 9,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "prisonEscape",
+    "title": "감옥의 복도",
+    "families": [
+      "rest"
+    ],
+    "added": 9,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "prisonReleased",
+    "title": "출옥",
+    "families": [
+      "law"
+    ],
+    "added": 7,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "borderNegotiation",
+    "title": "국경 마을의 교섭",
+    "families": [
+      "social"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "arenaVisit",
+    "title": "무투장의 예선",
+    "families": [
+      "training"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "arenaLodging",
+    "title": "무투장 숙소",
+    "families": [
+      "training"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "arenaBout",
+    "title": "무투회 경기",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "경기 전투 준비 선택지를 공통 적용"
+  },
+  {
+    "id": "arenaFinished",
+    "title": "무투회 종료",
+    "families": [
+      "training"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "shortcutDen",
+    "title": "몬스터 소굴의 지름길",
+    "families": [
+      "journey"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "shortcutBridge",
+    "title": "부서져가는 다리",
+    "families": [
+      "journey"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "shortcutBandits",
+    "title": "지름길의 도적단",
+    "families": [
+      "journey"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "shortcutMaze",
+    "title": "갈림길이 많은 지름길",
+    "families": [
+      "journey"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "galionRecords",
+    "title": "갈리온 탑",
+    "families": [
+      "records"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "seowenCopies",
+    "title": "서점 거리",
+    "families": [
+      "records"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "idiaPilgrimage",
+    "title": "이디아 우쿠스상",
+    "families": [
+      "sacred"
+    ],
+    "added": 6,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "dryFord",
+    "title": "라오덴강의 마른 나루",
+    "families": [
+      "journey"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "dryCanal",
+    "title": "카시드의 마른 수로",
+    "families": [
+      "journey"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "genkinionArchives",
+    "title": "겐기니움 교구 기록실",
+    "families": [
+      "records"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "ebbSteps",
+    "title": "남대륙의 썰물 계단",
+    "families": [
+      "journey"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "fallenTower",
+    "title": "낙하한 마탑",
+    "families": [
+      "records"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "fallenTowerThreshold",
+    "title": "마탑 외곽의 봉쇄벽",
+    "families": [
+      "records"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "fallenTowerTwins",
+    "title": "마탑의 진흙쌍둥이",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_blueDragon",
+    "title": "블루 드래곤의 영역",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_brownDragon",
+    "title": "브라운 드래곤의 영역",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_greenDragon",
+    "title": "그린 드래곤의 영역",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_whiteDragon",
+    "title": "화이트 드래곤의 영역",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_blackDragon",
+    "title": "블랙 드래곤의 영역",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_gargoyle",
+    "title": "가고일의 영역",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bloatWorm",
+    "title": "블로트웜의 영역",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_rollingBear",
+    "title": "롤백 베어의 영역",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_lanternFoot",
+    "title": "랜턴풋의 영역",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_wallCrossingPaw",
+    "title": "벽넘이손의 영역",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_adamantiumKillerBeetle",
+    "title": "아다만티움 킬러 비틀의 영역",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_shadowRat",
+    "title": "섀도 랫의 영역",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_spikedTurtle",
+    "title": "가시등 거북의 영역",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_dragonKillingWyvern",
+    "title": "드래곤 킬링 와이번의 영역",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_southernUndead",
+    "title": "해안의 언데드의 영역",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "harionManaSchool",
+    "title": "하리온 마법 학교",
+    "families": [
+      "records"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "hanginRegister",
+    "title": "한긴의 공인 서기",
+    "families": [
+      "records"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "terimenGauge",
+    "title": "태리멘 표준 치수대",
+    "families": [
+      "workshop"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "vivrenWaterLedger",
+    "title": "비브렌 수문 장부",
+    "families": [
+      "records"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "encounter_bestiary_4",
+    "title": "골렘 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_15",
+    "title": "홉고블린 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_17",
+    "title": "놀 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_19",
+    "title": "하우스브레이커 랫 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_20",
+    "title": "자이언트 맘모스 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_21",
+    "title": "타이거 울프 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_22",
+    "title": "블러드 하운드 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_23",
+    "title": "블랙캣 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_24",
+    "title": "크리스탈 래빗 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_25",
+    "title": "크림슨 래빗 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_26",
+    "title": "블레이드백 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_27",
+    "title": "썬더 혼 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_28",
+    "title": "킬러비 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_29",
+    "title": "킬러 앤트 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_30",
+    "title": "빔 스파이더 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_31",
+    "title": "블라인드 스파이더 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_32",
+    "title": "보이드 스파이더 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_33",
+    "title": "왜건 스콜피온 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_34",
+    "title": "크림슨 스콜피온 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_36",
+    "title": "베놈 모스 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_37",
+    "title": "웨어울프 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_38",
+    "title": "웨어베어 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_39",
+    "title": "휴먼 웜 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_40",
+    "title": "페러사이드 웜 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_41",
+    "title": "글래스 웜 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_45",
+    "title": "켄타우르스 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_46",
+    "title": "메두사 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_47",
+    "title": "사이클롭스 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_48",
+    "title": "만티코어 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_49",
+    "title": "바이콘 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_51",
+    "title": "히포그리스 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_52",
+    "title": "헥스아이 레이븐 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_55",
+    "title": "드레이크 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_57",
+    "title": "히드라 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_58",
+    "title": "히드라 킹 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_59",
+    "title": "크라켄 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_60",
+    "title": "레비아탄 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_61",
+    "title": "베히모스 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_62",
+    "title": "세이렌 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_63",
+    "title": "세이렌 퀸 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_64",
+    "title": "샌드웜 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_66",
+    "title": "블러드 슬라임 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_68",
+    "title": "블루 슬라임 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_69",
+    "title": "레드 슬라임 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_70",
+    "title": "브라운 슬라임 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_71",
+    "title": "그린 슬라임 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_72",
+    "title": "화이트 슬라임 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_73",
+    "title": "다크 슬라임 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_75",
+    "title": "베놈 슬라임 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_76",
+    "title": "데몬 슬라임 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_77",
+    "title": "불렛 슬라임 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_78",
+    "title": "프라이멀 슬라임 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_79",
+    "title": "앱솔루트 슬라임 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_80",
+    "title": "아포칼립스 슬라임 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_82",
+    "title": "이터널 골렘 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_83",
+    "title": "본 크롤러 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_85",
+    "title": "루나 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_86",
+    "title": "바하무트 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_88",
+    "title": "펜리르 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_89",
+    "title": "요르문간드 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_91",
+    "title": "코너 플리 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_92",
+    "title": "애시 라우스 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_93",
+    "title": "도즈윙 구스 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_94",
+    "title": "하스백 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_95",
+    "title": "룬조 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_98",
+    "title": "힌지버드 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_99",
+    "title": "사이 앤트 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_100",
+    "title": "본벨 와스프 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_102",
+    "title": "힐클로 카이트 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_103",
+    "title": "케이브텅 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_104",
+    "title": "퀴버혼 디어 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_105",
+    "title": "스쿠프 맨티스 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_106",
+    "title": "행잉루트 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_107",
+    "title": "치크캡 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_108",
+    "title": "블러드허스크 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_109",
+    "title": "트위그테일 폭스 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_110",
+    "title": "포어스텝 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_111",
+    "title": "핸들백 클램 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_112",
+    "title": "락셸 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_113",
+    "title": "스킨클링 이일 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_114",
+    "title": "샌드모스 피시 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_116",
+    "title": "화이트백 스쿼트 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_117",
+    "title": "실드 오이스터 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_119",
+    "title": "솔트스로트 이일 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_120",
+    "title": "엡베놈 크랩 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_122",
+    "title": "베놈험프 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_123",
+    "title": "듄헌터 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_124",
+    "title": "샌드위버 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_125",
+    "title": "크랙후프 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_127",
+    "title": "셰일 임프 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_135",
+    "title": "프라스트 랫 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_136",
+    "title": "그리드백 보어 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_137",
+    "title": "림비크 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_138",
+    "title": "몰트하운드 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_139",
+    "title": "프리즈포 웨즐 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_140",
+    "title": "투스 레이븐 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_141",
+    "title": "솔트더브 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_142",
+    "title": "스톰캐리어 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_143",
+    "title": "비룡 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_144",
+    "title": "게일호크 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_145",
+    "title": "아이언벨 모스 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_146",
+    "title": "케언버드 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_148",
+    "title": "머드캐러페이스 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_149",
+    "title": "플레시파이퍼 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_151",
+    "title": "싱글아이 위블 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_154",
+    "title": "플레이트 라이언 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_155",
+    "title": "에코혼 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_156",
+    "title": "스티치웜 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_157",
+    "title": "와이어브리슬 보어 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_160",
+    "title": "포스파인 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_161",
+    "title": "콤핑거 자이언트 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_162",
+    "title": "퀘이크스태그 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_164",
+    "title": "러스트스케일 베어 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "encounter_bestiary_165",
+    "title": "포크플레임 불 조우",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "mageHouse",
+    "title": "버려진 듯한 주거지",
+    "families": [
+      "records"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "mageStudy",
+    "title": "옛 세계의 서가",
+    "families": [
+      "records"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "mageCellarDoor",
+    "title": "지하실 문",
+    "families": [
+      "records"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "namelessMage",
+    "title": "이름 없는 마법사",
+    "families": [
+      "records"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "knightBoard",
+    "title": "푸클로 도시 게시판",
+    "families": [
+      "training"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "knightExam",
+    "title": "푸클로 기사 학교 입학시험",
+    "families": [
+      "training"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "knightCampus",
+    "title": "푸클로 기사 학교",
+    "families": [
+      "training"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "knightDorm",
+    "title": "푸클로 기사 학교 기숙사",
+    "families": [
+      "training"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "knightTournamentFinished",
+    "title": "푸클로 교내 토너먼트 종료",
+    "families": [
+      "training"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "knightErrand",
+    "title": "새벽의 무기 점검",
+    "families": [
+      "records"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "knightErrandFollow",
+    "title": "지워진 한 줄",
+    "families": [
+      "records"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "knightDispute",
+    "title": "결투장 바깥의 줄",
+    "families": [
+      "records"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "knightDisputeFollow",
+    "title": "두 개의 서명",
+    "families": [
+      "records"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "knightCrisis",
+    "title": "대형 사건 · 마구간의 불",
+    "families": [
+      "rescue"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "knightRescue",
+    "title": "연기 속의 마구간",
+    "families": [
+      "rescue"
+    ],
+    "added": 9,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "knightRescueFinal",
+    "title": "마지막 칸",
+    "families": [
+      "rescue"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "knightInquiry",
+    "title": "대형 사건 · 사라진 호송대",
+    "families": [
+      "records"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "knightConvoyTrail",
+    "title": "수레바퀴 자국",
+    "families": [
+      "records"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "knightConvoyBattle",
+    "title": "동문 돌담의 전투",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "knightConvoyReport",
+    "title": "호송대 귀환",
+    "families": [
+      "records"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "magicSchoolBoard",
+    "title": "하리온 마법 학교 게시판",
+    "families": [
+      "training"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "magicSchoolExam",
+    "title": "하리온 마법 학교 입학시험",
+    "families": [
+      "training"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "magicSchoolCampus",
+    "title": "하리온 마법 학교",
+    "families": [
+      "training"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "magicSchoolDorm",
+    "title": "하리온의 기숙사",
+    "families": [
+      "training"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "magicSchoolErrand",
+    "title": "서고의 잘못 붙은 색인",
+    "families": [
+      "records"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "magicSchoolIndex",
+    "title": "남겨진 교정 흔적",
+    "families": [
+      "records"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "magicSchoolDispute",
+    "title": "빈 의자의 관측값",
+    "families": [
+      "records"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "magicSchoolMeasure",
+    "title": "두 개의 기준점",
+    "families": [
+      "records"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "magicSchoolCrisis",
+    "title": "대형 사건 · 닫히지 않는 결계",
+    "families": [
+      "arcane"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "magicSchoolSeal",
+    "title": "역류하는 회로",
+    "families": [
+      "arcane"
+    ],
+    "added": 6,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "magicSchoolSealFinal",
+    "title": "실험실 개방",
+    "families": [
+      "arcane"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "magicSchoolInquiry",
+    "title": "대형 사건 · 영창문 도난",
+    "families": [
+      "records"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "magicSchoolArchiveTrail",
+    "title": "젖은 필사본",
+    "families": [
+      "records"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "magicSchoolArchiveBattle",
+    "title": "서고 뒤편의 전투",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "magicSchoolArchiveReport",
+    "title": "서고에 돌아온 원본",
+    "families": [
+      "records"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "knightTournamentLodging",
+    "title": "푸클로 토너먼트 대기실",
+    "families": [
+      "training"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "knightTournamentBout",
+    "title": "푸클로 교내 토너먼트",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "경기 전투 준비 선택지를 공통 적용"
+  },
+  {
+    "id": "towerGate",
+    "title": "낙하한 마탑의 봉쇄선",
+    "families": [
+      "arcane"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "towerExam",
+    "title": "마탑 출입 자격 시험",
+    "families": [
+      "arcane"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "towerExamWon",
+    "title": "시험 통과",
+    "families": [
+      "arcane"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "towerExamLost",
+    "title": "시험 종료",
+    "families": [
+      "arcane"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "towerGuardFight",
+    "title": "봉쇄선 전투",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "던전 전투 준비 선택지를 공통 적용"
+  },
+  {
+    "id": "towerFloor",
+    "title": "낙하한 마탑 내부",
+    "families": [
+      "arcane"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "towerFight",
+    "title": "봉인되지 않은 방",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "던전 전투 준비 선택지를 공통 적용"
+  },
+  {
+    "id": "towerCeiling",
+    "title": "마탑 200층 · 첫 새벽의 기록",
+    "families": [
+      "arcane"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "towerScene",
+    "title": "마탑의 갈림길 너머",
+    "families": [
+      "arcane"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "shop_ucusSculptor",
+    "title": "햇빛을 새기는 조각가",
+    "families": [
+      "sacred"
+    ],
+    "added": 6,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "imaginaryTalk",
+    "title": "빈자리에 건네는 말",
+    "families": [
+      "rest"
+    ],
+    "added": 9,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "sanityReturn",
+    "title": "긴 공백 끝에",
+    "families": [],
+    "added": 0,
+    "combatPreparation": false,
+    "review": "정신력 붕괴의 강제 전환 유지"
+  },
+  {
+    "id": "apothecaryVisit",
+    "title": "길 위의 약재상",
+    "families": [
+      "trade"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "shop_blackMarket",
+    "title": "암시장",
+    "families": [
+      "trade"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "cultEncounter",
+    "title": "낯선 기도",
+    "families": [
+      "sacred"
+    ],
+    "added": 6,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "cultFight",
+    "title": "광신도의 습격",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "cultEscape",
+    "title": "골목 너머",
+    "families": [
+      "rest"
+    ],
+    "added": 9,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "inheritanceDispute",
+    "title": "돈주머니를 쥔 두 사람",
+    "families": [
+      "social"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "inheritanceTalk",
+    "title": "부모의 유산",
+    "families": [
+      "social"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "inheritanceFight",
+    "title": "유산을 빼앗다",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "pigeonRaid",
+    "title": "솔트더브 떼",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 전 준비 선택지 적용"
+  },
+  {
+    "id": "herbWoman",
+    "title": "노파의 부탁",
+    "families": [
+      "nature",
+      "social"
+    ],
+    "added": 15,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "herbSearch",
+    "title": "산비탈의 약초",
+    "families": [
+      "nature"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "herbReward",
+    "title": "약재의 값",
+    "families": [
+      "social"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "marketFavor",
+    "title": "가판대를 맡아 달라는 상인",
+    "families": [
+      "trade"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "marketStall",
+    "title": "상인이 비운 자리",
+    "families": [
+      "trade"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "ravagedTent",
+    "title": "찢어진 천막",
+    "families": [
+      "nature"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "antiqueVisit",
+    "title": "골동품상점",
+    "families": [
+      "trade"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "treeVisitor",
+    "title": "빵을 건네는 여행자",
+    "families": [
+      "social"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "abandonedMine",
+    "title": "폐광",
+    "families": [
+      "nature"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "mineBattle",
+    "title": "갱도의 그림자",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "갱도 전투의 준비 선택지 적용"
+  },
+  {
+    "id": "mineExit",
+    "title": "폐광 바깥",
+    "families": [],
+    "added": 0,
+    "combatPreparation": false,
+    "review": "탐사 종료 정산"
+  },
+  {
+    "id": "bazaarBeggars",
+    "title": "바자르의 빈 그릇",
+    "families": [
+      "social"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "lukantaBeggar",
+    "title": "돌계단에 앉은 거인",
+    "families": [
+      "social"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "lukantaExpedition",
+    "title": "돌무더기 너머에서 부르는 이름",
+    "families": [
+      "social"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "corpseHeap",
+    "title": "시체의 언덕",
+    "families": [
+      "sacred"
+    ],
+    "added": 6,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "corpseHeapFight",
+    "title": "뼈를 갉는 것들",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전용 전투에 전투 준비 선택지를 공통 적용"
+  },
+  {
+    "id": "reyPyre",
+    "title": "아직 불붙지 않은 장작",
+    "families": [
+      "sacred"
+    ],
+    "added": 6,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "reyPyreFight",
+    "title": "화형대 앞의 두 경비병",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전용 전투에 전투 준비 선택지를 공통 적용"
+  },
+  {
+    "id": "galionGate",
+    "title": "갈리온 탑 입구",
+    "families": [
+      "arcane"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "galionHall",
+    "title": "갈리온 탑 회랑",
+    "families": [
+      "arcane"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "galionBasementGate",
+    "title": "지하 감옥 입구",
+    "families": [
+      "arcane"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "galionPrison",
+    "title": "갈리온 탑 지하 감옥",
+    "families": [
+      "arcane"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "galionStore",
+    "title": "갈리온 탑 창고",
+    "families": [
+      "arcane"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "galionLibrary",
+    "title": "갈리온 탑 서재",
+    "families": [
+      "arcane"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "galionLab",
+    "title": "갈리온 탑 연구실",
+    "families": [
+      "arcane"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "galionGuardFight",
+    "title": "탑의 경비 마법사",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "던전 전투 준비 선택지를 공통 적용"
+  },
+  {
+    "id": "huntOgre",
+    "title": "머리 위에서 꺾인 가지",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "사냥 전투의 준비 선택지 적용"
+  },
+  {
+    "id": "huntBear",
+    "title": "비탈을 굴러오는 것",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "사냥 전투의 준비 선택지 적용"
+  },
+  {
+    "id": "huntHob",
+    "title": "숲을 울린 짧은 소리",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "사냥 전투의 준비 선택지 적용"
+  },
+  {
+    "id": "huntBasilisk",
+    "title": "바위틈을 바라보는 석상",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "사냥 전투의 준비 선택지 적용"
+  },
+  {
+    "id": "huntHound",
+    "title": "핏자국을 밟는 발소리",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "사냥 전투의 준비 선택지 적용"
+  },
+  {
+    "id": "huntShepherd",
+    "title": "울타리 너머로 사라진 양",
+    "families": [
+      "nature"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "huntShepherdHill",
+    "title": "양을 찾아 오른 산",
+    "families": [
+      "nature"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "huntGriffinNest",
+    "title": "벼랑 위의 둥지",
+    "families": [
+      "nature"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "huntGriffinFight",
+    "title": "절벽으로 돌아온 그리핀",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전용 전투의 전투 준비 선택지 적용"
+  },
+  {
+    "id": "huntShepherdReturn",
+    "title": "텅 빈 양 우리",
+    "families": [
+      "nature"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "huntGranary",
+    "title": "바닥이 사라진 창고",
+    "families": [
+      "nature"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "huntRatFight",
+    "title": "창고 아래의 굴",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전용 전투의 전투 준비 선택지 적용"
+  },
+  {
+    "id": "huntBeeFight",
+    "title": "고목 속의 킬러비",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전용 전투의 전투 준비 선택지 적용"
+  },
+  {
+    "id": "thomasRescue",
+    "title": "길가에서 멈춘 발걸음",
+    "families": [
+      "care"
+    ],
+    "added": 7,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "thomasTalk",
+    "title": "토머스가 입을 열기까지",
+    "families": [
+      "care"
+    ],
+    "added": 7,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "thomasAftermath",
+    "title": "너무 늦게 도착한 소식",
+    "families": [
+      "care"
+    ],
+    "added": 7,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "nerasEastRuins",
+    "title": "동쪽 네라스 발굴지",
+    "families": [
+      "records"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "nerasWestRuins",
+    "title": "서쪽 네라스 발굴지",
+    "families": [
+      "records"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "raodenCommonGranary",
+    "title": "라오덴 공동 곡물 창고",
+    "families": [
+      "records"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "accordFerry",
+    "title": "자크마 협정의 공동 나루",
+    "families": [
+      "records"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "terimenSmelter",
+    "title": "태리멘 제련소",
+    "families": [
+      "workshop"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "steamTestMine",
+    "title": "태리멘 증기 시험 갱도",
+    "families": [
+      "workshop"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "seowenPress",
+    "title": "서우엔 인쇄소",
+    "families": [
+      "records"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "idiaPilgrimLodge",
+    "title": "이디아 순례 숙소",
+    "families": [
+      "sacred"
+    ],
+    "added": 6,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "kashidOldCaravanRoad",
+    "title": "카시드 사막의 옛 대상로",
+    "families": [
+      "records"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "samryeongClosedPass",
+    "title": "삼령산맥의 폐쇄된 고개",
+    "families": [
+      "records"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "yamateunYard",
+    "title": "야마튼 조선소",
+    "families": [
+      "workshop"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "birtSearchOffice",
+    "title": "비르트 항해조합 수색 기록실",
+    "families": [
+      "records"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "southExpeditionCamp",
+    "title": "남대륙 옛 해안 기지",
+    "families": [
+      "records"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "baobabOasis",
+    "title": "바오밥 대상로의 오아시스",
+    "families": [
+      "journey"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "ashirmaHeadwaters",
+    "title": "아쉬르마 상류 수원",
+    "families": [
+      "records"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "akanidIrrigation",
+    "title": "아카니드 관개 분기점",
+    "families": [
+      "records"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "vivrenWatermill",
+    "title": "비브렌 수차 방앗간",
+    "families": [
+      "records"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "buklisaConvoyOffice",
+    "title": "부클리사 항해조합 호송 접수처",
+    "families": [
+      "records"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "shop_tavern",
+    "title": "주점",
+    "families": [
+      "social"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "meal",
+    "title": "끼니",
+    "families": [
+      "rest"
+    ],
+    "added": 11,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "seafoodMeal",
+    "title": "바닷가의 끼니",
+    "families": [
+      "rest"
+    ],
+    "added": 11,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "lilyMealGift",
+    "title": "길에서 만난 릴리",
+    "families": [
+      "rest"
+    ],
+    "added": 11,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "woodcutContest",
+    "title": "장작을 패는 노인",
+    "families": [
+      "craftfood"
+    ],
+    "added": 4,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "forestLostBag",
+    "title": "버려진 가방",
+    "families": [
+      "nature"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "mageForestStatue",
+    "title": "숲속의 오래된 조각상",
+    "families": [
+      "sacred"
+    ],
+    "added": 6,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "mealSkipped",
+    "title": "거른 끼니",
+    "families": [
+      "rest"
+    ],
+    "added": 9,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "abandonedForge",
+    "title": "버려진 대장간",
+    "families": [
+      "workshop"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "abandonedForgeInside",
+    "title": "버려진 대장간 안",
+    "families": [
+      "workshop"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "shop_usedBooks",
+    "title": "중고 책 노점",
+    "families": [
+      "trade"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "forestHouseBuilder",
+    "title": "숲에서 집을 짓는 청년",
+    "families": [
+      "rescue"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "forestHouseBuilt",
+    "title": "마지막 들보",
+    "families": [
+      "rescue"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "forestHouseMorning",
+    "title": "새집의 아침",
+    "families": [
+      "rest"
+    ],
+    "added": 11,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "forestHouseBreakfast",
+    "title": "아침 식사",
+    "families": [
+      "rest"
+    ],
+    "added": 11,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "spoiledFood",
+    "title": "상한 음식",
+    "families": [
+      "rest"
+    ],
+    "added": 11,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "forestBones",
+    "title": "숲에 남은 모험가",
+    "families": [
+      "nature"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "forestRelicLoot",
+    "title": "남겨진 장비",
+    "families": [
+      "nature"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "spoiledFoodResult",
+    "title": "상한 음식",
+    "families": [],
+    "added": 0,
+    "combatPreparation": false,
+    "review": "앞선 음식 처리 결과 화면"
+  },
+  {
+    "id": "maruTrading",
+    "title": "마루 상회",
+    "families": [
+      "trade"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "lostChild",
+    "title": "부모를 찾는 아이",
+    "families": [
+      "social"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "childParents",
+    "title": "아이를 찾던 부모",
+    "families": [
+      "social"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "childAftermath",
+    "title": "남겨진 머리끈",
+    "families": [
+      "care"
+    ],
+    "added": 7,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "childReunion",
+    "title": "다시 만난 가족",
+    "families": [
+      "social"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "rescueAdventurer",
+    "title": "도움을 청하는 모험가",
+    "families": [
+      "social"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "rescueAdventurerFight",
+    "title": "모험가와의 공동 전투",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "공동 전투의 전투 준비 선택지 적용"
+  },
+  {
+    "id": "rescueAdventurerAfter",
+    "title": "전투가 끝난 자리",
+    "families": [
+      "social",
+      "care"
+    ],
+    "added": 17,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "rescueAdventurerGuild",
+    "title": "길드에 전한 소식",
+    "families": [
+      "social"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "teacherKnightNotice",
+    "title": "기사 학교 임시 교사 모집",
+    "families": [
+      "social"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "teacherMagicNotice",
+    "title": "마법 학교 임시 교사 모집",
+    "families": [
+      "social"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "teacherClass",
+    "title": "담임 교실",
+    "families": [
+      "social"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "teacherTournament",
+    "title": "학급 대표들의 대회",
+    "families": [
+      "social"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "teacherOffer",
+    "title": "정교사 임용 제안",
+    "families": [
+      "social"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "foreignAlcoholBuyer",
+    "title": "먼 나라의 술을 찾는 상인",
+    "families": [
+      "trade"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "wanderingTrader",
+    "title": "대륙을 떠도는 상인",
+    "families": [
+      "trade"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "droppedRations",
+    "title": "길에 떨어진 음식",
+    "families": [
+      "nature"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "rationOwner",
+    "title": "음식을 찾는 행인",
+    "families": [
+      "social"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "forestCoinTrap",
+    "title": "숲에 떨어진 동전",
+    "families": [
+      "nature"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "wantedPoster",
+    "title": "당신의 현상수배지",
+    "families": [
+      "law"
+    ],
+    "added": 7,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "peasantRebellion",
+    "title": "영지의 반란",
+    "families": [
+      "law"
+    ],
+    "added": 7,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "rebellionFight",
+    "title": "갈라진 광장",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 준비 선택지 적용"
+  },
+  {
+    "id": "commerceResult",
+    "title": "길 위의 일",
+    "families": [],
+    "added": 0,
+    "combatPreparation": false,
+    "review": "상업 선택의 결과만 표시하는 화면"
+  },
+  {
+    "id": "bardPerformance",
+    "title": "길 위의 음유시인",
+    "families": [
+      "social"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "passingSadness",
+    "title": "이유 없는 우울",
+    "families": [
+      "rest"
+    ],
+    "added": 9,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "passingJoy",
+    "title": "이유 없는 좋은 기분",
+    "families": [
+      "rest"
+    ],
+    "added": 9,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "wildlife",
+    "title": "풀숲의 야생동물",
+    "families": [
+      "nature"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "wildlifeHunt",
+    "title": "야생동물 사냥",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "수락한 사냥의 전투 준비 선택지 적용"
+  },
+  {
+    "id": "emptyApothecary",
+    "title": "주인 없는 약재상",
+    "families": [
+      "care"
+    ],
+    "added": 7,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "apothecaryCellar",
+    "title": "약재상의 지하실",
+    "families": [
+      "care"
+    ],
+    "added": 7,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "addictDemand",
+    "title": "약을 찾는 사람",
+    "families": [
+      "care"
+    ],
+    "added": 7,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "addictFight",
+    "title": "약을 쫓는 습격자",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 준비 선택지 적용"
+  },
+  {
+    "id": "contrabandGate",
+    "title": "성문의 검문",
+    "families": [
+      "law"
+    ],
+    "added": 7,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "wanderingDoctor",
+    "title": "길에서 만난 방랑 의사",
+    "families": [
+      "care"
+    ],
+    "added": 7,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "plantEncounter",
+    "title": "길가의 식물",
+    "families": [
+      "nature"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "injuredGuard",
+    "title": "부상당한 경비병",
+    "families": [
+      "care",
+      "social"
+    ],
+    "added": 17,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "injuredGuardFight",
+    "title": "부상당한 경비병과의 대치",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 준비 선택지 적용"
+  },
+  {
+    "id": "injuredGuardAfter",
+    "title": "쓰러진 경비병",
+    "families": [
+      "care",
+      "social"
+    ],
+    "added": 17,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "overturnedCart",
+    "title": "뒤집어진 수레",
+    "families": [
+      "rescue"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "saddledHorse",
+    "title": "안장을 얹은 말",
+    "families": [
+      "journey"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "pilgrimRequest",
+    "title": "이디아로 향하는 순례자",
+    "families": [
+      "journey",
+      "social"
+    ],
+    "added": 20,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "beastsFighting",
+    "title": "서로 싸우는 짐승들",
+    "families": [
+      "nature"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "woundedBeastFight",
+    "title": "싸움에서 살아남은 짐승",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 준비 선택지 적용"
+  },
+  {
+    "id": "pickpocket",
+    "title": "스치는 손길",
+    "families": [
+      "law"
+    ],
+    "added": 7,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "pickpocketCaptured",
+    "title": "붙잡힌 소매치기",
+    "families": [
+      "law"
+    ],
+    "added": 7,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "pickpocketBoss",
+    "title": "소매치기의 상납처",
+    "families": [
+      "law"
+    ],
+    "added": 7,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "snakeOilShop",
+    "title": "만병통치약을 파는 약장수",
+    "families": [
+      "trade"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "snakeOilExposed",
+    "title": "들통난 만병통치약",
+    "families": [
+      "trade"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "snakeOilFight",
+    "title": "도망치려는 약장수",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "전투 준비 선택지 적용"
+  },
+  {
+    "id": "burningHouse",
+    "title": "불타는 집",
+    "families": [
+      "rescue"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "emptyNest",
+    "title": "비어 있는 둥지",
+    "families": [
+      "nature"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "nestParentFight",
+    "title": "둥지로 돌아온 부모",
+    "families": [],
+    "added": 0,
+    "combatPreparation": true,
+    "review": "둥지 전투의 준비 선택지 적용"
+  },
+  {
+    "id": "lifeResult",
+    "title": "길 위에 남은 일",
+    "families": [],
+    "added": 0,
+    "combatPreparation": false,
+    "review": "앞선 선택의 결과만 표시하는 화면"
+  },
+  {
+    "id": "shop_apothecary",
+    "title": "약재상",
+    "families": [
+      "trade"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "bankHall",
+    "title": "은행 창구",
+    "families": [
+      "trade"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "shop_restaurant",
+    "title": "식당",
+    "families": [],
+    "added": 0,
+    "combatPreparation": false,
+    "review": "식당 운영하기·떠나기 두 선택지만 유지하라는 기존 지정"
+  },
+  {
+    "id": "chefWork",
+    "title": "나의 주방",
+    "families": [
+      "craftfood"
+    ],
+    "added": 4,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "chefPrep",
+    "title": "쌓여 있는 식재료",
+    "families": [
+      "craftfood"
+    ],
+    "added": 4,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "chefTalk",
+    "title": "주방장의 한마디",
+    "families": [
+      "craftfood"
+    ],
+    "added": 4,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "chefIdle",
+    "title": "조용한 주방",
+    "families": [
+      "craftfood"
+    ],
+    "added": 4,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "chefRush",
+    "title": "밀려드는 손질거리",
+    "families": [
+      "craftfood"
+    ],
+    "added": 4,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "prisonEscort",
+    "title": "죄수 호송",
+    "families": [
+      "rest"
+    ],
+    "added": 9,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "diceGamble",
+    "title": "주사위 도박",
+    "families": [
+      "social"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "debtHouse",
+    "title": "계약서의 주소",
+    "families": [
+      "trade"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "debtCollectionWitness",
+    "title": "문 앞의 독촉",
+    "families": [
+      "trade"
+    ],
+    "added": 5,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "goblinToothOffering",
+    "title": "고블린의 공물",
+    "families": [
+      "social"
+    ],
+    "added": 10,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "wanderingNamelessMage",
+    "title": "길에서 만난 이름 없는 마법사",
+    "families": [
+      "records"
+    ],
+    "added": 8,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "wheelwrightReturn",
+    "title": "바퀴에 남긴 표식",
+    "families": [],
+    "added": 0,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "archiveWitness",
+    "title": "같은 날짜의 두 장부",
+    "families": [],
+    "added": 0,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "marketHearing",
+    "title": "좌판 뒤의 증언",
+    "families": [],
+    "added": 0,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "shelterInvitation",
+    "title": "비를 피할 처마",
+    "families": [],
+    "added": 0,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "surveyComparison",
+    "title": "서로 이어지는 길 표식",
+    "families": [],
+    "added": 0,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "physicianReturn",
+    "title": "관찰을 마친 의사의 쪽지",
+    "families": [],
+    "added": 0,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "portraitSitting",
+    "title": "거리 화가의 빈 의자",
+    "families": [],
+    "added": 0,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "runeCorrespondence",
+    "title": "같은 획의 다른 문양",
+    "families": [],
+    "added": 0,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "specimenReturn",
+    "title": "바람에 마른 표본",
+    "families": [],
+    "added": 0,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "trainingWitnessReturn",
+    "title": "훈련장 밖에서 만난 견습생",
+    "families": [],
+    "added": 0,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "witnessCorrection",
+    "title": "고쳐 적은 목격담",
+    "families": [],
+    "added": 0,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  },
+  {
+    "id": "merchantReturn",
+    "title": "상인이 남긴 짐표",
+    "families": [],
+    "added": 0,
+    "combatPreparation": false,
+    "review": "기존 진행을 유지하며 조건별 대처 추가"
+  }
+]

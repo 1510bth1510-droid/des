@@ -1,0 +1,62 @@
+[
+  {
+    "test": "life-campaign.test.cjs",
+    "passed": true,
+    "output": "PASS: calendar, critical scaling, one-time survival, Lily, warrants, prison recovery, six arena rounds, and new encounters\n",
+    "error": ""
+  },
+  {
+    "test": "psyche.test.cjs",
+    "passed": true,
+    "output": "PASS: tobacco habituation, combat AP buff, affinity departure and hostility, sanity collapse and recovery\nPASS: legacy circulation merges into magic power in real save loading and magic complexity\n",
+    "error": ""
+  },
+  {
+    "test": "expansion.test.cjs",
+    "passed": true,
+    "output": "PASS: melee distance gating, ranged targeting and no resource loss for blocked attacks\nPASS: distinct editable beast stat profiles apply at creation and appear in character information\nPASS: custom battle statuses change stats, DOT, resources, AP, restrictions, duration and stacks\nPASS: custom world status stacks, temporary modifiers, timed permanent effects and removal\nPASS: developer-only stat/identity/status editing, all-region visibility, teleport and chosen encounter\nPASS: editor templates for both status types and beasts validate; known IDs and enum choices are selectable\nPASS: formula help contains actual current source for all 18 documented calculations\n",
+    "error": ""
+  },
+  {
+    "test": "game.test.cjs",
+    "passed": true,
+    "output": "PASS: full introduction, four choices and guard against repeated consequence\nPASS: work pays initial registration funds with time and fatigue cost\nPASS: registration fee, rank eligibility and stable board visits\nPASS: noncombat mission travel, proof-only completion, physical return, one-slot replacement, promotion, no double payout\nPASS: combat mission prepares encounter then creates proof on victory\nPASS: symmetric route distances and relative facility distances\nPASS: ambush waits for acknowledgement and shows encounter narration\nPASS: companion healing and actual equipment survived refactor\nPASS: accessory duplicates and karma above 100\nPASS: registration funds, immediate single-slot refill, stable return, original guild submission\nPASS: higher-ranked quests blocked and full rank range\nPASS: fatigue interruption preserves final travel step and facility destination\nPASS: co-located market and shop remain enterable\nPASS: baseline head balance preserved after data consolidation\n",
+    "error": ""
+  },
+  {
+    "test": "intro-skip-presets.test.cjs",
+    "passed": true,
+    "output": "PASS: skip all intro/dialogue scenes, sex and race gate, persistent full creation choices, safe preset failures, budget/capacity revalidation, cosmetic preservation, identity question, concealed motive and action choices\n",
+    "error": ""
+  },
+  {
+    "test": "concise-ui-escort.test.cjs",
+    "passed": true,
+    "output": "PASS: concise skip/gender labels, currency rename, negative item budget with final/capacity gates, visible escort clicks through jail with greed/foreign language/save-load, scoped notices, 30-second nonrepeating tips and independent gameplay RNG\n",
+    "error": ""
+  },
+  {
+    "test": "event-prose-currency.test.cjs",
+    "passed": true,
+    "output": "PASS: 506 context-reviewed events/505 authored openings, 2090 approaches and 133 results, past tense/idempotence, player 당신, settlement-aware intro, four child outcomes, local purses and prices, zero/foreign holdings, images and literal lore denominations\nPASS: source-aware followups retain actual origins across saves, old flags fall back safely, and prose edits preserve every original NPC role\nPASS: native money entry converts eastern 문 to the unchanged base value exactly once, including actual dice payment and priced select options\nPASS: merchant balances and both sides of Moriel recruitment progress use the current continent denomination\nPASS: conditional cash rewards and dice bets use semantic effects, so greed does not hide profitable choices after wording changes\n",
+    "error": ""
+  },
+  {
+    "test": "developer-console.test.cjs",
+    "passed": true,
+    "output": "asses immunity and restores the normal immunity mode\nPASS: god mode prevents party damage and free skills bypass cost without changing normal combat\nPASS: frozen time, fatigue prevention and explicit simulated/raw time changes\nPASS: free guild registration, merit/rank, discoveries and quest completion/proof/return tools\nPASS: live enemy spawn, manual rounds/steps, chosen ally turn and reward-bearing victory\nPASS: battle backup restores linked body/resources/AP and rejects bad input atomically without altering meta\nPASS: local debug slots and reversible panel operations\nPASS: player revival preserves run/death award guards and does not duplicate next-life points\nPASS: every developer tab renders in normal and battle states\nPASS: undo includes debug switches and backups can load from the title screen without making a character\nPASS: forced choices and probability branches bypass conditions once while consuming real costs and resetting force flags\nPASS: explicit stat-status parameters, no-AP actions and guaranteed hits work only under test options\nPASS: active-battle dead named states can be backed up and cancellation cleans the party without resurrecting them\nPASS: rebuilt bodies keep live HP bindings; malformed equipment is rejected and imported binding markers are safely rebuilt\n",
+    "error": ""
+  },
+  {
+    "test": "nutrition-language.test.cjs",
+    "passed": true,
+    "output": "PASS nutrition: hourly hunger, 2 prompts/day, calorie intake, 7-day body traits, save roundtrip, languages, choices, pain traits, longevity, intro identity\nPASS actual food/alcohol use, primer consumption, invalid save rejection and nightmare sleep\n",
+    "error": ""
+  },
+  {
+    "test": "narration-background.test.cjs",
+    "passed": true,
+    "output": "PASS: authored past-tense prose, immutable gameplay mechanics, synchronized data, validated editor and 240x135 intro-only background\n",
+    "error": ""
+  }
+]

@@ -1,0 +1,58 @@
+const {create}=require('./harness.cjs');
+
+create().run(`
+draft=newTestDraft();commitCharacter();
+player.region='central_town';
+assert(!arrive('corpseHeap'));assert(arrive('reyPyre'));
+startRecruitmentFight('reyPyreFight','pyreGuard',2);
+assert.equal(living('enemy').length,2);assert(!battle.capture);
+for(const enemy of living('enemy')) damagePart(enemy,'head',99999);
+assert(battleResult());pendingLoot=[];
+let root=document.createElement('div');
+let chooseText=text=>{const node=root.children.find(c=>c.textContent===formatCharacterText(text));assert(node,text);node.fire('click');};
+renderZakdReyEvent(root);chooseText('레이와 함께 가기');
+assert(namedJoined('rey'));assert.equal(affinity('rey'),50);
+player.region='demon_depth';assert(!arrive('reyPyre'));assert(arrive('corpseHeap'));
+player.traits.push('keenEye');player.inventory.healthPotion_g5=1;
+startRecruitmentFight('corpseHeapFight','corpseHeapUndead',4);
+assert.equal(living('enemy').length,4);
+for(const enemy of living('enemy')) {assert.equal(combatPower(enemy.stats,enemy),1400);damagePart(enemy,'head',99999);}
+assert(battleResult());pendingLoot=[];
+root.replaceChildren();renderZakdReyEvent(root);chooseText(GOODS.healthPotion_g5.name+' 뿌리기');
+assert(namedJoined('zakd'));assert(!player.inventory.healthPotion_g5);
+startBattle('goblin');const hero=battle.actors[0],rey=companionActor(0),zakd=companionActor(1);
+const str=effective(zakd).str;
+Math.random=()=>.5;
+addStatus(zakd,{id:'stat',key:'str',amount:-5});assert.equal(effective(zakd).str,str+5);
+BATTLE_STATUSES.testDebuff={name:'시험 약화',maxStacks:1,duration:2,effects:{statMultipliers:{str:.4},skipAction:true}};
+addStatus(zakd,{id:'testDebuff'});assert.equal(effective(zakd).str,Math.floor((str+5)*1.6));assert(!blocked(zakd));
+const casterHP=hero.current.hp;
+addStatus(zakd,{id:'stat',key:'str',amount:5},hero);assert(hero.current.hp<casterHP);
+damagePart(zakd,'head',99999);assert(zakd.current.hp>0);assert(!zakd.body.fatal);assert(blocked(zakd));assert.equal(zakd.ap,0);
+assert(applyZakdPotion(zakd,'healthPotion_g5','head',hero));assert(!blocked(zakd));
+const hurt=zakd.current.hp;healBody(zakd,100);assert.equal(zakd.current.hp,hurt);
+const injured=zakd.body.parts.head.hp;zakdRoundRecovery(zakd);assert.equal(zakd.body.parts.head.hp,injured+1);
+damagePart(hero,'torso',20);
+const hpCap=effective(hero).hp,missing=soulLoanMissingHP(hero);
+rey.ap=100;assert(usable(rey,'magic','soulLoan'));assert.equal(weaponAllowed(hero,MAGIC.soulLoan),false);
+doAction(rey,hero,'magic','soulLoan');assert.equal(effective(hero).hp,hpCap-Math.ceil(missing*.25));assert.equal(soulLoanMissingHP(hero),0);
+const zakdHP=zakd.current.hp,reyHP=rey.current.hp;
+rey.ap=100;doAction(rey,zakd,'magic','soulLoan');assert(zakd.current.hp<zakdHP);assert(rey.current.hp<reyHP);
+const save=JSON.stringify(createGameSave());
+loadGameSave(save);assert.equal(player.soulDebt,Math.ceil(missing*.25));
+battle=null;
+const savedZakd=player.allyData[1];
+savedZakd.body.parts.torso.hp=1;savedZakd.body.parts.chest.hp=1;
+dailyRecovery();
+assert.equal(savedZakd.body.parts.torso.hp,11);assert.equal(savedZakd.body.parts.chest.hp,11);
+`);
+create().run(`
+draft=newTestDraft();commitCharacter();player.region='demon_depth';
+startRecruitmentFight('corpseHeapFight','corpseHeapUndead',4);
+player.current.sanity=50;
+for(const enemy of living('enemy')) damagePart(enemy,'head',99999);
+assert(battleResult());assert.equal(player.current.sanity,38);
+const root=document.createElement('div');renderZakdReyEvent(root);
+assert(!root.textContent.includes('뿌리기'));
+`);
+console.log('PASS: Zakd and Rey rescue routes, debuff inversion, retaliation, regeneration, soul loan and save');

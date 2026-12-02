@@ -1,0 +1,37 @@
+const {create,assert}=require('./harness.cjs');
+const fs=require('fs'),Core=require('../editor/model.js'),Rules=require('../shared/item-spec.js');
+const data=JSON.parse(fs.readFileSync(require('path').join(__dirname,'../data/content.json')));
+const base=Object.keys(data.tables.goods).find(id=>data.tables.goods[id].weaponType==='longsword'&&!data.tables.goods[id].uniqueKey);
+assert(base);
+for(const material of ['wood','mithril'])assert.deepEqual(Rules.errors(data,{id:base,material}),[]);
+assert(Rules.errors(data,{id:base,material:'missing'}).length);
+const actor=Object.values(data.tables.enemies)[0];
+actor.equipmentLoadout=[{id:base,material:'mithril'}];actor.loot=[{id:base,material:'wood',chance:1,min:2,max:2}];
+assert.deepEqual(Core.validate(data),[]);
+actor.loot[0].max=-1;assert(Core.validate(data).some(e=>e.includes('.loot[')));actor.loot[0].max=2;
+actor.equipmentLoadout[0].material='missing';assert(Core.validate(data).some(e=>e.includes('equipmentLoadout')));
+const h=create();h.context.testBase=base;h.context.previewWood=Rules.preview(data,{id:base,material:'wood'}).weaponPower;
+h.run(`
+ draft=newTestDraft();commitCharacter();
+ const wood=resolveItemSpec({id:testBase,material:'wood'}),mithril=resolveItemSpec({id:testBase,material:'mithril'});
+ assert(wood&&mithril);assert.equal(GOODS[wood].weaponPower,previewWood);assert(GOODS[mithril].weaponPower>GOODS[wood].weaponPower);
+ assert.equal(resolveItemSpec({id:testBase,material:'missing'}),null);
+ assert.equal(rollItemTable([{id:testBase,material:'wood',chance:0,min:9,max:9}]).length,0);
+ const rolled=rollItemTable([{id:testBase,material:'wood',chance:1,min:2,max:2}]);assert.equal(rolled.length,2);assert(rolled.every(id=>id===wood));
+ assert.equal(rollItemTable([{id:testBase,min:5,max:2}]).length,0);
+ assert.equal(resolveEquipmentLoadout({equipped:[testBase],equipmentLoadout:[{id:testBase,material:'mithril'}]}).length,2);
+ const original=CONTENT_DATA.tables.goods[testBase];original.defaultMaterial='wood';installMaterialAliases();
+ assert.equal(GOODS[testBase].material,'wood');assert.equal(GOODS[resolveItemSpec({id:testBase,material:'iron'})].material,'iron');assert(!GOODS['giant_'+testBase]);assert.equal(resolveItemSpec({id:testBase,equipmentScale:'giant'}),testBase);delete original.defaultMaterial;
+`);
+console.log('PASS: shared material previews, legacy equipment, configured loot and invalid editor inputs');
+const victory=create();victory.context.testBase=base;victory.run(`
+ draft=newTestDraft();commitCharacter();player.stats.inventorySlots=0;player.inventory={...testCoinBag(),};
+ ENEMIES.goblin.loot=[{id:testBase,material:'wood',chance:1,min:2,max:2}];
+ EVENTS.goblin.loot=[{id:testBase,material:'mithril',chance:1,min:3,max:3}];
+ Math.random=()=>0;arrive('goblin');const encounter=battle;assert.equal(encounter.eventLoot.length,1);
+ for(const enemy of battle.actors.filter(a=>a.side==='enemy'))damagePart(enemy,'head',9999);
+ battleResult();const woodDrop=resolveItemSpec({id:testBase,material:'wood'}),mithrilDrop=resolveItemSpec({id:testBase,material:'mithril'});
+ assert(pendingLoot.filter(id=>(GOODS[id]?.qualityBase || id)===woodDrop).length>=2);assert.equal(pendingLoot.filter(id=>(GOODS[id]?.qualityBase || id)===mithrilDrop).length,3);
+ const lootCount=pendingLoot.length;battleResult();render();assert.equal(pendingLoot.length,lootCount);assert(encounter.eventLootRolled);
+`);
+console.log('PASS: enemy material drops and encounter victory loot are awarded once');

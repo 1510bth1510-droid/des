@@ -1,0 +1,201 @@
+지역 콘텐츠 통합 검증
+
+194개 검사 그룹 통과
+식재료 352개 이름 대조, 생산지 159개·지역 125곳 참조 확인, 데이터 JSON/JS/백업 일치 검증 완료.
+지역별 채집, 기록종 일반 조우 제외, 현지·수입 상품 반복 추첨, 상점 상한·탄약 보존, 저장·불러오기 검사 완료.
+기존 전투·제작·거래·여행·도감·에디터 회귀 검사 완료.
+
+PASS: 105 graded spells/books, tactical low-rank marks/refunds/ratio debuffs, calculated aliases, stat-based harvest/resistance, anatomy/size gates, crafting/restore and nested folder cycle validation
+PASS: 18 lore destinations, event entry, one-time records, cross-location clues, and save restoration
+PASS: 352 ingredients, 159 origins, 125 climates, regional collection, archive exclusions, local supply, stock caps and save persistence
+PASS: 46 job entries, permanent-stat acquisition, cumulative complete skill prerequisites, named leaders, class combinations/karma-exclusive branches, owned-job selection, equipment error diagnosis, 705 unique graded names, cheap/prepare/finisher/resource-control/parry tactics and editor cycle validation
+PASS: 47 weapons/141 sizes, 713 arts and 5×3 grade coverage, editor references, minima, targe hands, exclusive arts, manual UI, musket 3 rounds/ammo/sure-hit, innate bleed/armor bypass and parry counter
+PASS: Bazaar donations, Lukanta recruitment and restoration, southern expedition and battle effects
+PASS: Distortio setting references, editor round trip, regional census and sea routes, dragon elements, tower encounters, lore and lodging
+PASS: Thomas rescue, recruitment, damage and status redirection, 200 burdens, save, dismissal, and one-year aftermath
+PASS: Ucus sculptor region and exclusivity, purchase and curse locks, one-use recovery and companion wards
+PASS: Zakd and Rey rescue routes, debuff inversion, retaliation, regeneration, soul loan and save
+PASS: accessory duplicates and karma above 100
+PASS: active-battle dead named states can be backed up and cancellation cleans the party without resurrecting them
+PASS: all 181 retained setting entries are combat actors, archive entries stay out of random encounters, and astronomy matches the journal
+PASS: all 19 hairstyle and 10 pupil options render, update and appear in character information independently of colors
+PASS: all 690 non-firearm weapon techniques execute with valid resources and finite HP; legacy loadout references migrate
+PASS: all editor quick templates produce valid game data
+PASS: all seven AND prerequisites cascade; paper locks override gear/status; blood cost, empty inventory, threshold, solo recruitment/AP, redirected damage, aging and fractional growth/sleep work
+PASS: ambush waits for acknowledgement and shows encounter narration
+PASS: annual tournament choice and six rounds, half-power foes, loaned weapon, equipment-first lesson reward, and Harion enrollment and incidents
+PASS: apprentice wage and book discount, randomized delivery manifests, expedition fame threshold, and royal quality eligibility
+PASS: arbitrary multi-race recipe and subspecies replacement of parent stats
+PASS: area attack hits multiple actors with one AP and mana payment
+PASS: armor only protects covered body parts; equipment specification tooltip
+PASS: atlas, ship-only crossings, land wandering, reusable traits, Moriel trade and equipment, enemy item use, and recruitment
+PASS: background prerequisites reveal sequential ranks; only final cost applies and chosen origin controls money/social conditions
+PASS: bard tips and support-only party, doctor care, plant journal and remedies, cannibal food restriction, fake cure exposure, guard favor, prison marks, drug exposure, and mounted travel
+PASS: bargaining, continent alcohol stocks, intoxication and expiry, foreign sales and recognition, lost food, traps, poster deadlines, and both rebellion battles with saved allied fighters
+PASS: baseline head balance preserved after data consolidation
+PASS: battle backup restores linked body/resources/AP and rejects bad input atomically without altering meta
+PASS: body picker prerequisites, village herb exchange, and flight requires acquired limb loss
+PASS: both bandit events spawn 3–5 actual bandits, including both endpoints
+PASS: both predefined and automatic multi-parent hybrids inherit restricted scales, including triple mixtures
+PASS: calendar, critical scaling, one-time survival, Lily, warrants, prison recovery, six arena rounds, and new encounters
+PASS: character name/josa/live input and subsequent lives; phase stats apply once, healing items/spells, nonstacking 3×/5× damage, prerequisites cascade, fixed stats, and responsive sidebar geometry
+PASS: chef books/tools/quality, menu sales, regulars and deadlines, salary, five-tool stalls, names, and validated saves
+PASS: choice results display in a separate scene, survive restore, and charge only once
+PASS: choices wait for narration; completion/skip/re-render/result/precombat remain consistent
+PASS: church cooldown, workshop rent, ownership, display and customer deadlines, caravan rescue and free escort, all cave outcomes and achievement persistence
+PASS: clickable career with hidden requirements, shop-only crafting, fatigue boundaries, stock/buyback limits, gold/silver economics/crafting, all 22 monsters and encounter/editor references
+PASS: co-located market and shop remain enterable
+PASS: combat formation, school exam, lessons, double dorm recovery, tuition, expulsion and save restoration
+PASS: combat metadata hidden, anatomy and cast notices assigned fixed rows, victory movement and deferred result start a fresh event/title/text/choices
+PASS: combat mission prepares encounter then creates proof on victory
+PASS: companion cap, barehand gauntlet, wood requirements, obsidian, item sources, ranked rune discovery/engraving/permanence/restore, unique supply, telegraphed attacks
+PASS: companion gear from either bag is scale checked and identity/equipment survive battle snapshots
+PASS: companion healing and actual equipment survived refactor
+PASS: companion templates, own items, snapshots and battle entry preserve congenital causes
+PASS: companion wearer, enemy AP selection, and end-of-round blessing expiration
+PASS: companion-owned consumable status application respects racial immunity outside battle
+PASS: concurrent vertical item changes persist through re-render and clear on next event
+PASS: configurable start event and ordinary event text substitution
+PASS: congenital limbs block elixirs in and outside battle; special paid reconstruction respects parent order and preserves later normal regeneration
+PASS: copper prefixes, gem accessories, all potion/bag grades, color naming/stat parity/lazy restore, holster expansion/shrink/atomic full-bag refusal, underwear leg/foot layering, all-category folder data
+PASS: copper/silver/gold denomination and save, aquatic plans and variable limbs, body targets, equipment exclusion and lethal organs
+PASS: cosmetic choices do not alter stats, costs or baldness traits and old appearances get safe defaults
+PASS: creation UI allows three or more simultaneous parents, uses matching definitions and keeps hybrids inside combination mode
+PASS: crop harvest yields, food recipes, grade gates, brewing, livestock and save persistence
+PASS: custom battle statuses change stats, DOT, resources, AP, restrictions, duration and stacks
+PASS: custom subregion and independently named guild facility
+PASS: custom world status stacks, temporary modifiers, timed permanent effects and removal
+PASS: dark elves have earth affinity/resistance, no dark/light modifier or undead ancestry, and west/central residence only
+PASS: debug backups retain appearance and migrate old noble/appearance fields; developer console exposes new cosmetic choices
+PASS: developer actions and cheat flags are gated, normal limits unchanged when disabled
+PASS: developer named recruit/dismiss/death/explicit resurrection retain uniqueness
+PASS: developer race changes preserve displaced gear and developer equip cannot bypass body-scale rules
+PASS: developer trait edits, targeted special restoration and backups preserve valid congenital state and arbitrary hybrids
+PASS: developer-only stat/identity/status editing, all-region visibility, teleport and chosen encounter
+PASS: distinct editable beast stat profiles apply at creation and appear in character information
+PASS: editable race/hybrid and goods descriptions reach creation, character information, cards and equipment
+PASS: editor boots offline, renders every category and nested conditions, previews point ranges and applies JSON edits
+PASS: editor data JSON/JS roundtrip and edited content reaches game
+PASS: editor exposes live appearance/affinity options, rejects duplicates and migrates old generic-noble project conditions
+PASS: editor live references expose new racial abilities, scale choices and weighted residents with invalid-data checks
+PASS: editor preserves authored trait markup and previews effect blocks below lore
+PASS: editor selection and typed input both update values; field help and formula dialogs open
+PASS: editor shows the enemy combat power range and refreshes it after stat edits
+PASS: editor supports backgrounds and congenital conditions/effects with references, cycle validation and creation spacing CSS
+PASS: editor templates for both status types and beasts validate; known IDs and enum choices are selectable
+PASS: editor validation rejects missing references, bad ranges/points, unknown conditions and executable input
+PASS: enemy material drops and encounter victory loot are awarded once
+PASS: enemy/template scales reject mismatched gear and optional racial stat additions occur once, never again on restore
+PASS: equipment generation/conflict recovery, important grants and bag clearing
+PASS: equipment layer selection, same-part layered gear, accessory slot, inventory discard and ammo stock
+PASS: every developer tab renders in normal and battle states
+PASS: every original equipment item has equal-performance size variants with documented prices and visible scale
+PASS: every supplied race/subspecies/hybrid is creatable, has valid body dimensions and survives base critical stats
+PASS: exact item appearance probabilities/quantities and symmetric region route distances
+PASS: exclusion OR groups, AND within groups, empty groups, direct events and choices
+PASS: expanded anatomy/HP, shoulder chains and healing order, fatal neck, frozen chains, underwear layering, calculated armor, selectable single-region cloth, restore/migration and all requested clothes
+PASS: explicit stat-status parameters, no-AP actions and guaranteed hits work only under test options
+PASS: exported custom named/status data boots in a fresh game and quest edits use the canonical source
+PASS: fame multiplier, actual sanity recovery streak, hidden HP, identified mushrooms, antique save and repair, mine collapse
+PASS: fatigue interruption preserves final travel step and facility destination
+PASS: firearm ammunition is consumed once and never recovered; retired thrown techniques migrate
+PASS: fish and bird anatomy, phoenix rebirth and regeneration, quality and repairs, forge facilities, customers, apprentice work, contracts and save compatibility
+PASS: five slots, non-equipment stacks and individual gear, physical coins and limited change, branch banking, fees, foreign exchange, portable bills, save and prison choices
+PASS: five vital parts, lethal congenital/acquired loss, legacy snapshots, nonlethal limb damage and paired tooltip colors
+PASS: five-minute Maru refresh and save, child reunion/death/extortion, seven lessons and tutoring, student-only tournament and appointment, rescued guest battle and guild payout
+PASS: folders navigate, move entries and export independently across event/spell/art/enemy/trait/job/rune categories
+PASS: food and plant editor views share item IDs, six biological equipment forms and restored crafting descriptors
+PASS: force status explicitly bypasses immunity and restores the normal immunity mode
+PASS: forced choices and probability branches bypass conditions once while consuming real costs and resetting force flags
+PASS: forge application choices and cooldown, saved repair queue, 40% repair boundary, leisure exits, and smith shift wages
+PASS: formation, stitchworm treatment skill, AP threshold, bottle consumption and nonlethal capture
+PASS: formula help contains actual current source for all 18 documented calculations
+PASS: four continent cultures/residents, smallfolk dimensions, ancestry-based starting regions and 40–60 step crossings
+PASS: free guild registration, merit/rank, discoveries and quest completion/proof/return tools
+PASS: frozen time, fatigue prevention and explicit simulated/raw time changes
+PASS: full introduction, four choices and guard against repeated consequence
+PASS: gate confrontation, victory waiting, 3–4 stronger guards, shared equipment, mixed enemies and one-time rewards
+PASS: generic noble option is gone and former generic-noble events accept every detailed noble rank
+PASS: ghost abilities, poison/disease immunity, light weakness and physical resistance are live gameplay values
+PASS: ghost physical resistance reduces actual weapon/basic damage, not just displayed numbers
+PASS: giant weapons, accessories and prosthetics require matching separately manufactured gear
+PASS: god mode prevents party damage and free skills bypass cost without changing normal combat
+PASS: grade-gated cooking and kitchen rent, cockatrice disease and premium roast, trophy sale values, and equipment size aliases
+PASS: hidden counterfeit swap and recognition, fence orders, severing loot, four independent revenge records, graft odds and stacking, saved graft traits and Stein recruitment
+PASS: higher-ranked quests blocked and full rank range
+PASS: hunt openings and reinforcements, petrification, lingering bleeding and treatment, shepherd and warehouse branches, honey quest and save
+PASS: independent companion inventory, neutral learning, loadout, growth, tabs and chosen player name
+PASS: inline victory retains encounter identity/text with loot and no duplicate rewards; mixed enemy counts/actual-point gating/editor preview; main/editor parchment themes and high-contrast black text
+PASS: inn and tavern stock, paid lodging, port meals, saved meals and woodcut scenes, persistent hunger, battle effects, and Lily gift
+PASS: invalid injected gear provides no stats/defense/weapon effects, is recovered without loss and cannot duplicate on rerender
+PASS: lantern leather outfit, stealth bonus, bloat worm recoil combo, and foot-only ankle cut
+PASS: learning/equipping/forgetting, all skills, loadout and talent bypass are developer-only
+PASS: legacy circulation merges into magic power in real save loading and magic complexity
+PASS: library prologue branches, staged CYOA, and persistent monster and old-age reincarnation text
+PASS: limb prerequisites/refund cascade, authored effect values, new trait labels, daily regeneration, debuff duration/amount and immunity preserve buffs
+PASS: live enemy spawn, manual rounds/steps, chosen ally turn and reward-bearing victory
+PASS: live trait totals, all added social ranks, fame ±1000, 100+last-run-only points, legacy ID migration, shared and companion-owned item turn costs, invalid/repeated item guards
+PASS: local debug slots and reversible panel operations
+PASS: loot always selected even with space; quantities grouped but physical slots remain separate
+PASS: mandatory orientation, adult romance, cult escape and capture, inheritance reward, destination-only black market, drug recipes and save round-trip
+PASS: manuals, improvised attacks, hand preference, dropped weapons, interruptible preparation, HP display, specialty shops and layering
+PASS: map list toggles, legacy routes scale once, passersby retain their grade, cart merchants carry goods, and Moriel carries sold stock across visits
+PASS: material dropdown saves source modifiers and loot controls reject unfinished rows
+PASS: melee distance gating, ranged targeting and no resource loss for blocked attacks
+PASS: merchants choose strongest compatible stock and both general/forge shops offer separate giant/smallfolk products
+PASS: mine beetle ambush is gated by torch ownership
+PASS: mirror copies armor and active weapon arts; quality stays hidden; first lethal body hit leaves other HP intact
+PASS: mixed encounter editor selects multiple enemy species and preserves per-type counts
+PASS: mob points and actual roster determine minimum power, no upper limit or legacy static gate
+PASS: name, removed aptitudes and visible disabled money choice
+PASS: named enemy death shares registry with recruitment and drops actual possessions
+PASS: named uniqueness, permanent death, event conditions and explicit resurrection
+PASS: narrative uses formal prose and authored choices use short action labels while direct character dialogue is retained
+PASS: nested goods folders navigate and preserve item assignments in exported content
+PASS: neutral magic learned without elemental talent and descriptions exist
+PASS: new encounter branches, bet validation and settlement, sheltered sleep, next-battle status consumption and racial effects
+PASS: new status and named references immediately populate editor choices and calculators return expected values
+PASS: no remote overflow wallet, fractional storage fees, previous-run point floor and actual instant spell action
+PASS: noncombat mission travel, proof-only completion, physical return, one-slot replacement, promotion, no double payout
+PASS: one-turn spell casting and interruption, Galion entry and Sabra, storage, research, save and leaked magic
+PASS: payment frees its occupied slot, denomination fee and invalid financial saves leave live state intact
+PASS: player revival preserves run/death award guards and does not duplicate next-life points
+PASS: player, trait and goal resistance multiply and zero resistance provides actual immunity
+PASS: power cap, floor bands, nonlethal permit exam, tower entry, guarded opening, and combined apex finish
+PASS: prolonged combat withdrawal also exposes spent throwing weapons for recovery
+PASS: quest letter and rewards, journal discovery and notes, two rotating saves, attack preview, shop reactions, scaling bounties and nonlethal sparring
+PASS: quest-specific proof name and physical proof possession required before one-time payout
+PASS: race description expands on hover or keyboard focus and collapses on leave
+PASS: racial and trait swimming unlock the same existing choices; humanoid snake/shark do not inherit unearned venom
+PASS: rebuilt bodies keep live HP bindings; malformed equipment is rejected and imported binding markers are safely rebuilt
+PASS: registration fee, rank eligibility and stable board visits
+PASS: registration funds, immediate single-slot refill, stable return, original guild submission
+PASS: repeated ordinary companions, party cap, reordering and instance data preserved
+PASS: required handedness, readable status effects, event-panel travel, coastal event odds with full inventory, and shared material pricing
+PASS: resident weighting affects actual selection, outsiders stay outside local pools and diaspora spans continents
+PASS: retired racial arts are cleared while snake poison resistance and elemental weaknesses work
+PASS: sampled roster retained through candidate selection and battle entry
+PASS: selected companion stat, body, resource and independent inventory controls
+PASS: shared material previews, legacy equipment, configured loot and invalid editor inputs
+PASS: shop separation, all 47×5 manuals and recipes, knowledge learning, priced/timed craft orders/no duplicate claim, thrown exhaustion/recovery/stacking, battle swap trait/AP and material attack/defense/AP effects
+PASS: silent handedness gate, trait effect blocks, authored map, and late-game shop stock across bag sizes
+PASS: single authored weapon, no material/size item entries, live prefix calculation without mutating authored content, structured shop material/scale, old IDs usable
+PASS: smallfolk can wear only smallfolk-scale gear; ordinary gear remains owned when rejected
+PASS: smallfolk start in central continent, other continents remain locked, map displays continent descriptions
+PASS: stat point awards, four destination shortcuts, route isolation, name coloring and file save restoration
+PASS: state AP additions and multipliers combine with per-turn resource percentage
+PASS: subspecies show readable names while retaining stable IDs and predefined half-elf recipes
+PASS: symmetric route distances and relative facility distances
+PASS: target body part required before attack; no cost on invalid attack
+PASS: ten weapon categories and weapon-specific improvised attacks; gauntlet keeps punch
+PASS: three continuous southern years, reset at departure, save and restore, discovery and skip, nine answers, evidence, and three selectable books
+PASS: tobacco habituation, combat AP buff, affinity departure and hostility, sanity collapse and recovery
+PASS: tower exploration routes persist; map discovery, experiment outcomes, relative encounter scaling and ten-step floor transitions
+PASS: undead ancestry disguises named subspecies below wisdom threshold, while living species use their authored names
+PASS: undo includes debug switches and backups can load from the title screen without making a character
+PASS: unlimited important guild card and two formation rows
+PASS: unselecting prerequisite removes congenital extension; switching to a tailless race clears both tail traits
+PASS: used book stock and prices, repair-only forge, house and breakfast, per-unit spoilage, 24-hour poisoning, corpse burial, and persistent equipment curse
+PASS: weighted outcome selection adds common and branch effects once
+PASS: withdrawal stacking, drug stat and resource multipliers, and necrogen recovery protection
+PASS: work pays initial registration funds with time and fatigue cost

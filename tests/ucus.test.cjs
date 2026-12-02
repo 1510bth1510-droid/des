@@ -1,0 +1,48 @@
+const {create}=require('./harness.cjs');
+create().run(`
+draft=newTestDraft();commitCharacter();showGame();
+const id='ucus_vital3_heal1';
+assert(!arrive('shop_ucusSculptor'));
+movePlayerToRegion('heartland_city');testSetMoney(5000);
+assert(arrive('shop_ucusSculptor'));assert(encounterShop.stock.length===5);
+assert(!canAttackEncounter());
+encounterShop.stock=[id];buy(id);assert.equal(player.inventory[id],1);
+assert(shopStockAllowed(id,'moriel'));
+changeAccessory(id,false,'accessory1');
+startBattle('goblin');
+const hero=battle.actors[0];
+battle.waiting=true;battle.activeId=hero.id;
+hero.body.parts.torso.hp=1;hero.current.mp=0;
+hero.states.push('curse');assert(!useUcus(hero,id));
+hero.states.pop();hero.statuses.push({id:'battleCurse',stacks:1,turns:1});
+assert(!useUcus(hero,id));hero.statuses=[];
+assert(useUcus(hero,id));assert.equal(hero.body.parts.torso.hp,hero.body.parts.torso.max);
+assert(!useUcus(hero,id));
+`);
+create().run(`
+draft=newTestDraft();commitCharacter();
+player.allies=['guard'];startBattle('goblin');const [hero,ally,enemy]=battle.actors;
+assert(ally && enemy);
+ally.ucusWard=2;damagePart(ally,'torso',999999,true);assert.equal(ally.body.parts.torso.hp,1);
+assert(!ally.ucusWard);assert(!ally.body.fatal);
+ally.ucusWard=3;damagePart(ally,'leftHand',999999,true);assert.equal(ally.body.parts.leftHand.hp,1);
+`);
+console.log('PASS: Ucus sculptor region and exclusivity, purchase and curse locks, one-use recovery and companion wards');
+create().run(`
+draft=newTestDraft();commitCharacter();
+const id='ucus_power3_delay2';
+player.allies=['guard'];player.allyData={};
+ALLIES.guard.equipped=[id];
+startBattle('dragon');
+const [hero,ally,enemy]=battle.actors;
+battle.waiting=true;battle.activeId=ally.id;
+assert(ucusReady(ally,GOODS[id]));
+assert(useUcus(ally,id,enemy));assert.equal(enemy.ap,-300);
+assert(!useUcus(ally,id,enemy));
+const buff='ucus_power3_buff3';
+ally.equipped=[buff];battle.ucusUsed={};
+assert(useUcus(ally,buff,null,'weaponFocus'));
+assert(hasStatus(ally,'weaponFocus'));assert(!hasStatus(hero,'weaponFocus'));
+finishRound();assert(!hasStatus(ally,'weaponFocus'));
+`);
+console.log('PASS: companion wearer, enemy AP selection, and end-of-round blessing expiration');

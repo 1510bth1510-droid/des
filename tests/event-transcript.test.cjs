@@ -1,0 +1,16 @@
+const {create,assert}=require('./harness.cjs');
+const h=create();
+h.run(`draft=newTestDraft();commitCharacter();testSetMoney(100);
+EVENTS.dialogA={title:'길가의 노인',text:'갈림길에 노인이 서 있다.',timeHours:0,fatigue:0,conditions:{},weight:0,choices:[{text:'길을 묻기',effects:{gold:-5},resultText:'노인은 동쪽 길을 가리켰다.',nextEvent:'dialogB'}]};
+EVENTS.dialogB={title:'추가 대화',text:'노인이 한 가지를 더 일러 주었다.',timeHours:0,fatigue:0,conditions:{},weight:0,choices:[]};
+arrive('dialogA');render();choose(0);
+assert.equal(document.getElementById('chapter-title').textContent,'길을 묻기');
+assert.equal(document.getElementById('event-text').textContent,'노인은 동쪽 길을 가리켰다.');
+assert.equal(player.gold,95);choose(0);assert.equal(player.gold,95);
+developer.enabled=true;const snapshot=devCapture();choiceResult=null;assert(devRestore(snapshot));
+assert.equal(document.getElementById('event-text').textContent,'노인은 동쪽 길을 가리켰다.');
+assert(continueEventChoice());assert.equal(currentEvent,'dialogB');
+assert.equal(document.getElementById('chapter-title').textContent,'추가 대화');
+assert.equal(document.getElementById('event-text').textContent,'노인이 한 가지를 더 일러 주었다.');
+`);
+console.log('PASS: choice results display in a separate scene, survive restore, and charge only once');

@@ -1,0 +1,12 @@
+{
+  "backgroundSource": "embedded PNG data URLs, independent of CSS file location",
+  "titles": {
+    "0..9999": "디스토르티오",
+    "-5000..-1": "?",
+    "-9999..-5001": "페르페투아"
+  },
+  "documentTitleSynchronized": true,
+  "shopAndTraitsPreserved": true,
+  "backgroundAndTitleBoundaryTests": true,
+  "browserVisualReview": false
+}

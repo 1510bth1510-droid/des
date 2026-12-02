@@ -1,0 +1,724 @@
+{
+  "format": "eldria-save-v1",
+  "meta": {
+    "bank": 0,
+    "runs": 0,
+    "awarded": [],
+    "lastReward": 0,
+    "lastDeath": null,
+    "pointsRule": 3,
+    "achievements": {}
+  },
+  "state": {
+    "format": "eldria-dev-state-v1",
+    "savedAt": "2026-11-20T07:32:16.524Z",
+    "player": {
+      "stats": {
+        "hp": 100,
+        "sp": 100,
+        "mp": 50,
+        "str": 5,
+        "agi": 5,
+        "wis": 5,
+        "cha": 5,
+        "dex": 5,
+        "def": 2,
+        "magicPower": 5,
+        "sanity": 100,
+        "up": 0,
+        "inventorySlots": 0,
+        "magicSlots": 0,
+        "artSlots": 0
+      },
+      "soulDebt": 0,
+      "identityKnowledge": {
+        "people": {},
+        "named": {}
+      },
+      "lastInjury": null,
+      "cookingEngine": {
+        "version": 1,
+        "clock": 0,
+        "serial": 3,
+        "tools": [
+          {
+            "id": "tool_1",
+            "instance": "utensil_1",
+            "key": "restaurant:central_town",
+            "type": "pot",
+            "name": "철 냄비",
+            "material": "iron",
+            "capacity": 3500,
+            "efficiency": 1,
+            "present": true,
+            "parts": [],
+            "water": 0,
+            "steps": [],
+            "method": null,
+            "fire": "medium",
+            "heating": false,
+            "elapsed": 0,
+            "record": [],
+            "parents": [],
+            "output": null
+          },
+          {
+            "id": "tool_2",
+            "instance": "utensil_2",
+            "key": "restaurant:central_town",
+            "type": "pan",
+            "name": "철 팬",
+            "material": "iron",
+            "capacity": 1800,
+            "efficiency": 1,
+            "present": true,
+            "parts": [],
+            "water": 0,
+            "steps": [],
+            "method": null,
+            "fire": "medium",
+            "heating": false,
+            "elapsed": 0,
+            "record": [],
+            "parents": [],
+            "output": null
+          },
+          {
+            "id": "tool_3",
+            "instance": "utensil_3",
+            "key": "restaurant:central_town",
+            "type": "bowl",
+            "name": "나무 혼합 그릇",
+            "material": "wood",
+            "capacity": 3500,
+            "efficiency": 0.95,
+            "present": true,
+            "parts": [],
+            "water": 0,
+            "steps": [],
+            "method": null,
+            "fire": "medium",
+            "heating": false,
+            "elapsed": 0,
+            "record": [],
+            "parents": [],
+            "output": null
+          }
+        ],
+        "foods": {},
+        "saved": [],
+        "discoveries": {},
+        "jobs": [],
+        "direct": null,
+        "history": [],
+        "log": [],
+        "worldCarry": 0,
+        "revision": 2
+      },
+      "progressionVersion": 1,
+      "chef": {
+        "fame": 0,
+        "xp": 0,
+        "books": {
+          "west": [],
+          "central": [],
+          "east": []
+        },
+        "employment": null,
+        "applications": {},
+        "sites": {
+          "restaurant:central_town": {
+            "kind": "restaurant",
+            "region": "central_town",
+            "location": "restaurant",
+            "tools": [
+              {
+                "id": "kitchen|pot|iron",
+                "type": "pot",
+                "material": "iron",
+                "hp": 110,
+                "max": 110,
+                "locked": false,
+                "uid": "utensil_1"
+              },
+              {
+                "id": "kitchen|pan|iron",
+                "type": "pan",
+                "material": "iron",
+                "hp": 110,
+                "max": 110,
+                "locked": false,
+                "uid": "utensil_2"
+              },
+              {
+                "id": "kitchen|bowl|wood",
+                "type": "bowl",
+                "material": "wood",
+                "hp": 70,
+                "max": 70,
+                "locked": false,
+                "uid": "utensil_3"
+              },
+              {
+                "id": "kitchen|chest|wood",
+                "type": "chest",
+                "material": "wood",
+                "hp": 70,
+                "max": 70,
+                "locked": false,
+                "uid": "utensil_4"
+              }
+            ],
+            "pantry": {},
+            "pantryAges": {},
+            "menu": {
+              "food_ferryPorridge": 12
+            },
+            "customers": [],
+            "regulars": [],
+            "occupied": [],
+            "wealthUntil": 0,
+            "day": 1,
+            "arrivals": 0,
+            "lastEvent": -1,
+            "nextSerial": 0,
+            "business": {
+              "kind": "restaurant",
+              "staff": 0,
+              "lastBill": 0,
+              "debt": 0,
+              "revenue": 0,
+              "outlay": 0,
+              "costOfSales": 0,
+              "overhead": 0,
+              "sold": 0,
+              "contracts": [],
+              "lastOffer": -1
+            }
+          }
+        },
+        "active": "restaurant:central_town",
+        "rented": null,
+        "portableWear": {},
+        "serial": 0,
+        "shift": null,
+        "log": [
+          "라오덴에 식당을 샀습니다."
+        ],
+        "foodLife": {
+          "version": 1,
+          "xp": {},
+          "made": {},
+          "sales": 0,
+          "toolSerial": 4,
+          "portable": {},
+          "selection": {},
+          "craftOrders": [],
+          "nextOrder": 1
+        }
+      },
+      "npcScene": null,
+      "npcRoster": {
+        "central_town:restaurant": {
+          "name": "릴리언",
+          "gender": "female",
+          "noble": false,
+          "region": "central_town",
+          "given": "릴리언",
+          "family": "",
+          "father": null
+        }
+      },
+      "plantJournal": {
+        "plant_ferryRice": {
+          "day": 1,
+          "region": "central_town"
+        }
+      },
+      "cookingGrades": [
+        5
+      ],
+      "kitchenVisit": null,
+      "campfireVisit": null,
+      "newLife": {
+        "bardTips": 0,
+        "bardLastTip": null,
+        "bardListened": null,
+        "bardAttempt": null,
+        "bardDue": null,
+        "bardJoinDay": 0,
+        "bardDays": 0,
+        "lastDay": 0,
+        "joyBefore": null,
+        "plant": null,
+        "wildlife": null,
+        "cellarDrug": null,
+        "cellarSearched": null,
+        "outdoorDrugs": null,
+        "addictDrug": null,
+        "guardRegion": null,
+        "guardDefeated": false,
+        "guardFriends": {},
+        "doctorTreated": false,
+        "horse": false,
+        "pilgrim": false,
+        "beasts": null,
+        "stolenGold": 0,
+        "snakePaid": 0,
+        "snakeCompensation": 0,
+        "snakeExposed": false,
+        "nestParent": null,
+        "nestAttack": false,
+        "rootDoses": 0,
+        "rootLastDay": 0,
+        "coolUsedAt": null,
+        "mossAt": null
+      },
+      "commerce": {
+        "intoxicatedUntil": 0,
+        "posters": {},
+        "soldAlcohol": {},
+        "recognitionUsed": {},
+        "droppedFood": null,
+        "foundFood": null,
+        "rebellion": null
+      },
+      "clockMinutes": 0,
+      "childEscort": null,
+      "childResolved": false,
+      "adventurerRescue": null,
+      "teaching": null,
+      "roadside": {
+        "foodAges": {
+          "meat|longNosedPig": [
+            0
+          ]
+        },
+        "spoilageDay": 0,
+        "spoiledId": null,
+        "poisonUntil": null,
+        "relicSerial": 0,
+        "relics": {}
+      },
+      "meals": {
+        "day": 0,
+        "hours": [],
+        "served": 0,
+        "followup": false,
+        "firstFood": null,
+        "marketGiftDay": 0
+      },
+      "bleedingWounds": {},
+      "shepherdHunts": {},
+      "thomas": {
+        "burdens": 0
+      },
+      "granaryHunts": {},
+      "galion": {},
+      "craftedMagic": {},
+      "current": {
+        "hp": 100,
+        "sp": 100,
+        "sanity": 100,
+        "mp": 50
+      },
+      "name": "요리 연습",
+      "resist": {},
+      "namedState": {},
+      "mine": null,
+      "ecologyKnowledge": false,
+      "mushroomPoison": null,
+      "antiqueStock": [],
+      "antiqueItems": {},
+      "antiqueSerial": 0,
+      "orientation": "opposite",
+      "drugDoses": {},
+      "medicineRecipes": [],
+      "fenceTrade": 0,
+      "smoking": {
+        "day": 0,
+        "count": 0
+      },
+      "happyStreak": 0,
+      "happyTolerance": 0,
+      "attackMemory": {},
+      "seenEnemies": [],
+      "surgeDay": null,
+      "magicSealed": false,
+      "inspiration": null,
+      "journal": {
+        "items": {
+          "identityCard": {
+            "name": "신분증",
+            "description": "이름과 공인된 신분, 현재 직업을 증명합니다.",
+            "day": 1,
+            "region": "central_town",
+            "detail": ""
+          },
+          "coin_copper": {
+            "name": "동화",
+            "description": "실물 동화입니다. 같은 주화는 한 칸에 겹쳐 보관합니다. 은행에서 단위를 바꾸거나 다른 지역의 화폐로 환전할 수 있습니다.",
+            "day": 1,
+            "region": "central_town",
+            "detail": "주화 · 5급"
+          },
+          "plant_ferryRice": {
+            "name": "나루쌀",
+            "description": "나루벼에서 수확한다. 강물 위에 띄운 갈대밭에서 자라는 벼의 쌀입니다. 추수할 무렵이면 농부들이 밭째 배에 묶어 나루로 끌고 옵니다. 낟알이 작고 잘 퍼져 죽을 끓이기에 좋습니다. (자포니카 쌀 대체)\n\n주산지: 비브렌\n보조 산지: 아이시\n특산품 산지: 비브렌",
+            "day": 1,
+            "region": "central_town",
+            "detail": "식물 · 생산 식물 · 5급"
+          },
+          "meat|longNosedPig": {
+            "name": "긴코돼지 고기",
+            "description": "긴코돼지에서 얻은 고기입니다.",
+            "day": 1,
+            "region": "central_town",
+            "detail": "음식 · 5급"
+          },
+          "food_salt": {
+            "name": "소금",
+            "description": "조리에 사용하는 소금입니다.\n\n특산품 산지: 하핀",
+            "day": 1,
+            "region": "central_town",
+            "detail": "식재료 · 5급"
+          }
+        },
+        "enemies": {},
+        "named": {},
+        "records": [
+          {
+            "text": "방문 · 식당",
+            "key": "",
+            "day": 1,
+            "region": "central_town"
+          },
+          {
+            "text": "라오덴에 식당을 샀습니다.",
+            "key": "",
+            "day": 1,
+            "region": "central_town"
+          }
+        ],
+        "notes": ""
+      },
+      "lastAutosaveBucket": 0,
+      "lastSparHour": null,
+      "sparResult": null,
+      "sparReturn": null,
+      "smithApprenticeship": null,
+      "smithApplicationDays": {},
+      "smithShift": null,
+      "nextSmithExpedition": 0,
+      "smithContracts": {},
+      "smithXP": 0,
+      "smithFame": 0,
+      "displayedLevel": "adventure",
+      "smithMarks": [],
+      "lastSmithMarkDay": 0,
+      "banditSmithGear": [],
+      "guildMaterialOrders": [],
+      "achievements": {},
+      "caravanGift": [],
+      "caravanSelecting": false,
+      "nextJobChange": 0,
+      "homes": [],
+      "workshops": {},
+      "artisanMember": false,
+      "artisanGuildOrders": {},
+      "fraudsterKnown": false,
+      "fraudsterCaught": false,
+      "fenceOrder": null,
+      "revengeQueue": [],
+      "revengeSerial": 0,
+      "grafts": {},
+      "steinOfferResolved": false,
+      "morielTrade": {
+        "total": 0,
+        "sold": {}
+      },
+      "roadPerson": null,
+      "wanderEvents": 0,
+      "shellBet": 0,
+      "nextBattleStatuses": {},
+      "firstAttackSurvived": false,
+      "crimeRecords": {},
+      "gateEntry": null,
+      "prison": null,
+      "arena": null,
+      "lily": {
+        "metAt": null,
+        "donated": 0,
+        "purchased": 0
+      },
+      "forestPrey": null,
+      "battleAftermath": null,
+      "eventStory": {
+        "title": "나의 주방",
+        "eventId": "chefWork",
+        "eventCount": 3,
+        "serial": 3,
+        "revision": 0,
+        "entries": [
+          {
+            "kind": "narrative",
+            "text": "주문표와 조리 기구를 확인합니다. 손님을 맞을 준비를 합니다."
+          }
+        ]
+      },
+      "clothPlacements": {},
+      "harvestMaterials": {},
+      "craftedGoods": {},
+      "runeForges": {},
+      "runeGrade": null,
+      "customGoods": {},
+      "runeSerial": 0,
+      "uniqueOwned": {},
+      "uniqueStock": {},
+      "smithKnowledge": false,
+      "knownRecipes": [],
+      "knownRefining": [],
+      "craftOrders": [],
+      "craftSerial": 0,
+      "sleepStatBonus": {},
+      "growthRemainders": {},
+      "importantItems": {
+        "identityCard": 1
+      },
+      "job": "cook",
+      "ownedJobs": [
+        "unemployed",
+        "cook"
+      ],
+      "social": "commoner",
+      "states": [],
+      "missing": [],
+      "congenitalMissing": [],
+      "background": "common",
+      "currencyUnit": "copper",
+      "currencyPhysical": true,
+      "droppedCoins": {},
+      "overflowGoods": {},
+      "banking": {
+        "accounts": {},
+        "notes": {},
+        "serial": 0
+      },
+      "fame": 0,
+      "xp": 0,
+      "statPoints": 5,
+      "fatigue": 0,
+      "elapsedHours": 0,
+      "tower": {
+        "cleared": 0,
+        "guardsDefeated": false,
+        "rewarded": false
+      },
+      "knightSchool": {
+        "enrolled": false,
+        "nextTuition": null,
+        "expelled": false
+      },
+      "magicSchool": {
+        "enrolled": false,
+        "nextTuition": null,
+        "expelled": false
+      },
+      "southSince": null,
+      "mageVisit": {
+        "seen": false,
+        "asked": [],
+        "shown": [],
+        "selected": []
+      },
+      "inventory": {
+        "coin_copper": 500,
+        "plant_ferryRice": 2,
+        "meat|longNosedPig": 1,
+        "food_salt": 1
+      },
+      "equipped": [],
+      "knownMagic": [],
+      "activeMagic": [],
+      "knownArts": [
+        "basic",
+        "guard"
+      ],
+      "activeArts": [
+        "guard"
+      ],
+      "chronicHours": {
+        "disease": 0,
+        "curse": 0
+      },
+      "traits": [
+        "rightHanded"
+      ],
+      "raceName": "인간",
+      "lifespan": 80,
+      "raceBonus": {},
+      "appearance": {
+        "name": "요리 연습",
+        "gender": "여성",
+        "hair": "검정",
+        "hairStyle": "단발",
+        "pupil": "원",
+        "eyes": "갈색",
+        "eyeShape": "표준",
+        "skin": "흰색",
+        "races": [
+          "human"
+        ],
+        "beast": "고양이",
+        "subrace": null,
+        "hybridMode": false,
+        "background": "common",
+        "undead": "좀비",
+        "height": 170,
+        "traits": [],
+        "handedness": "rightHanded",
+        "orientation": "opposite",
+        "goal": "hero",
+        "sideGoals": [
+          "firstBlood"
+        ]
+      },
+      "goal": "hero",
+      "sideGoals": [
+        "firstBlood"
+      ],
+      "completedGoals": [],
+      "completedSides": [],
+      "kills": 0,
+      "eventCount": 3,
+      "ageDays": 0,
+      "agingCounter": 0,
+      "agingTier": 0,
+      "dead": false,
+      "runId": "mwns0y4v-i",
+      "allies": [],
+      "diseaseStacks": 0,
+      "worldStatusStacks": {},
+      "worldStatusHours": {},
+      "chronicDebt": {
+        "disease": 0,
+        "curse": 0
+      },
+      "body": {
+        "maxTotal": 100,
+        "parts": {
+          "head": {
+            "max": 15,
+            "hp": 15
+          },
+          "neck": {
+            "max": 5,
+            "hp": 5
+          },
+          "torso": {
+            "max": 20,
+            "hp": 20
+          },
+          "chest": {
+            "max": 8,
+            "hp": 8
+          },
+          "waist": {
+            "max": 6,
+            "hp": 6
+          },
+          "groin": {
+            "max": 4,
+            "hp": 4
+          },
+          "leftShoulder": {
+            "max": 3,
+            "hp": 3
+          },
+          "rightShoulder": {
+            "max": 3,
+            "hp": 3
+          },
+          "leftArm": {
+            "max": 5,
+            "hp": 5
+          },
+          "rightArm": {
+            "max": 5,
+            "hp": 5
+          },
+          "leftHand": {
+            "max": 3,
+            "hp": 3
+          },
+          "rightHand": {
+            "max": 3,
+            "hp": 3
+          },
+          "leftLeg": {
+            "max": 7,
+            "hp": 7
+          },
+          "rightLeg": {
+            "max": 7,
+            "hp": 7
+          },
+          "leftFoot": {
+            "max": 3,
+            "hp": 3
+          },
+          "rightFoot": {
+            "max": 3,
+            "hp": 3
+          }
+        },
+        "layoutVersion": 2,
+        "plan": "humanoid",
+        "limbCount": 8,
+        "fatal": false
+      },
+      "region": "central_town",
+      "location": "restaurant",
+      "visited": [
+        "central_town"
+      ],
+      "visitedServices": [
+        "central_town:restaurant"
+      ],
+      "openContinents": [
+        "west"
+      ],
+      "travel": null,
+      "allyData": {},
+      "positions": [
+        "front",
+        "front",
+        "front",
+        "front",
+        "front"
+      ],
+      "accessorySlots": {},
+      "guild": {
+        "registered": false,
+        "merit": 0,
+        "boards": {},
+        "active": null,
+        "serial": 0
+      },
+      "gold": 500,
+      "player": true
+    },
+    "currentEvent": "chefWork",
+    "eventText": "주문표와 조리 기구를 확인합니다. 손님을 맞을 준비를 합니다.",
+    "battle": null,
+    "encounterShop": null,
+    "pendingLoot": [],
+    "lootOrigin": null,
+    "choiceResult": null,
+    "itemChanges": [],
+    "worldNotes": [],
+    "encounterRace": "인간",
+    "mapContinent": "west",
+    "sleepShelter": "outdoors"
+  }
+}

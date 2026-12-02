@@ -1,0 +1,12 @@
+{
+  "counts": {
+    "wildlife": 57,
+    "monster": 127,
+    "unclassified": 37
+  },
+  "classifiedEnemyCount": 184,
+  "faunaRecordCount": 203,
+  "allClassifiedEnemiesIncluded": true,
+  "allFaunaRecordsIncluded": true,
+  "descriptionsNewlyAuthored": false
+}

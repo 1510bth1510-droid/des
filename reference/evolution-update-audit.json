@@ -1,0 +1,35 @@
+{
+  "profiles": 292,
+  "uniqueNames": 292,
+  "materials": 287,
+  "discoveryLanguages": {
+    "east": 40,
+    "west": 160,
+    "central": 92
+  },
+  "sourceEnemyIdsPreserved": true,
+  "missingSpeciesReferences": [],
+  "newCreatures": [
+    "longlegLeafBrowser",
+    "seaweedJellyfish",
+    "goldenSunfish",
+    "backbladeRhino"
+  ],
+  "testsPassed": [
+    "evolution-update.test.cjs",
+    "monster-techniques.test.cjs",
+    "camp-simple-cooking.test.cjs",
+    "environment-tolerance.test.cjs",
+    "equipment-map.test.cjs",
+    "field-exploration.test.cjs",
+    "regional-ecology.test.cjs",
+    "meat-variants.test.cjs",
+    "journal-reputation.test.cjs"
+  ],
+  "editorValidationErrors": 0,
+  "recipes": 701,
+  "limits": "진화 경로와 크기·기관의 생존 가능성을 실험·하중 해석으로 검증한 결과는 아님. 가정은 V/M로 구분.",
+  "nameDisplay": "기존 통칭·영어식 이름",
+  "conlangDisplay": "생물 도감 전용",
+  "visibleTableConlangNames": 0
+}

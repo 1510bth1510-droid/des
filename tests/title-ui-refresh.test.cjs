@@ -1,0 +1,12 @@
+const assert=require('assert'),create=require('./title-scene-harness.cjs');
+const storage={},g=create(storage),preventDefault=()=>{};
+const old=x=>Math.sign(x)*Math.floor(Math.abs(x)/4+Math.pow(Math.abs(x)/32,2));
+assert.equal(g.run('TitleCalendar.dragYears(250)'),old(250)*2);
+g.hit.fire('pointerdown',{button:0,pointerId:7,clientX:800,preventDefault});g.hit.fire('pointermove',{pointerId:7,clientX:0});
+const before=g.run('TitleCalendar.year');g.advance(64);g.frames();assert(g.run('TitleCalendar.year')<before);assert.equal(g.bg.dataset.file,'library.png');
+g.hit.fire('pointercancel',{pointerId:7});assert.equal(g.run('TitleCalendar.year'),1487);
+g.run('TitleCalendar.setYear(-1)');g.advance(3000);assert.equal(g.bg.dataset.file,'theater_ruins.png');assert.equal(create(storage).bg.dataset.file,'library.png');assert(create(storage).art.children.length>0);
+g.run("TitleCalendar.selectBackground('library')");assert(g.art.children.length>0);
+g.run('TitleCalendar.setYear(-5001)');const theater=create(storage);assert.equal(theater.bg.dataset.file,'theater.png');assert.equal(theater.art.children.length,0);
+theater.run("TitleCalendar.selectBackground('library')");assert(theater.art.children.length>0);assert.equal(theater.nodes['game-title'].textContent,'디스토르티오');
+console.log('PASS: doubled drag, continuous edge preview, cancel, release-only switch, transient ruins, theater persistence, restored calendar layers');

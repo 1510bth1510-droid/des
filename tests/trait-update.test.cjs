@@ -1,0 +1,20 @@
+const {create,assert}=require('./harness.cjs');
+const a=create();a.run(`
+showCreator();draft.orientation='opposite';
+creatorBodyMode='missing_';renderBodyTraitDialog(raceInfo(draft));$('body-trait-dialog').showModal();assert(!$('body-trait-options').textContent.includes(TRAITS.missing_leftArm.name));
+toggleTrait('missing_leftArm');assert(!draft.traits.includes('missing_leftArm'));
+toggleTrait('missing_leftHand');assert(document.getElementById('body-trait-options').textContent.includes(TRAITS.missing_leftArm.name));
+toggleTrait('missing_leftArm');assert.equal(draftCost(),-12);
+toggleTrait('missing_leftHand');assert(!draft.traits.includes('missing_leftArm'));
+assert.equal(TRAITS.hideous.stats.cha,-2);assert.equal(TRAITS.shakyHands.stats.str,-3);
+assert.equal(TRAITS.goodSleep.flags.sleep,1.5);assert.equal(TRAITS.sensitive.flags.painMultiplier,1.5);
+assert.equal(TRAITS.weakImmune.flags.diseaseDamage,1.5);
+assert(TRAITS.vulnerable_stat && TRAITS.curseBurden);
+draft=newTestDraft();draft.traits=['regeneration'];commitCharacter();
+const torso=player.body.parts.torso;torso.hp-=10;const before=torso.hp;dailyRecovery();assert.equal(torso.hp,before+2);
+startBattle('goblin');const hero=battle.actors.find(a=>a.player);
+player.traits=['vulnerable_silence'];addStatus(hero,{id:'silence',turns:2});assert.equal(hero.statuses.find(s=>s.id==='silence').turns,4);
+player.traits=['vulnerable_stat'];addStatus(hero,{id:'stat',key:'str',amount:-2,turns:3});assert.equal(hero.statuses.find(s=>s.id==='stat').amount,-3);
+player.traits=['immune_stat'];const count=hero.statuses.length;addStatus(hero,{id:'stat',key:'agi',amount:-1});assert.equal(hero.statuses.length,count);addStatus(hero,{id:'stat',key:'agi',amount:1});assert.equal(hero.statuses.length,count+1);
+`);
+console.log('PASS: limb prerequisites/refund cascade, authored effect values, new trait labels, daily regeneration, debuff duration/amount and immunity preserve buffs');

@@ -1,0 +1,14 @@
+{
+  "renderer": "dedicated IMG src",
+  "CSSBackgroundDependency": false,
+  "nativeAlert": true,
+  "customAlertMarkupRemoved": true,
+  "backgroundBeforeAlert": true,
+  "paintOpportunitiesBeforeAlert": 2,
+  "ruinsSource": "theater_ruins.png",
+  "theaterSource": "theater.png",
+  "cacheVersion": "native-img-20261129",
+  "browserVisualReview": false,
+  "browserVisualReviewLimitation": "Connected browser security policy rejected file:// access; no bypass attempted.",
+  "integrationTests": "Pointer input, image src at four boundaries, shader removal, native alert/exit mocks and cancellation passed."
+}

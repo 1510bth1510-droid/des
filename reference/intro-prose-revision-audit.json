@@ -1,0 +1,20 @@
+{
+  "baselineVersion": 20,
+  "scope": "libraryIntro prose and corresponding offline HTML/creation guidance",
+  "preserved": [
+    "all event definitions and choices",
+    "all item, race, trait and world data",
+    "intro scene destinations",
+    "book-cover thresholds and replacement token",
+    "the exact fall sentence used by the shake effect",
+    "layout and white footer rules"
+  ],
+  "changes": [
+    "Removed the glass/cut-hand passage and unsupported present-body reaction.",
+    "Clarified the return of memory as the life book is read.",
+    "Kept the carried life book distinct from the guide book and the blank new book.",
+    "Replaced instant seating with a chair invitation and voluntary seating.",
+    "Revised the guide dialogue and exposition; checked ocean-only intercontinental routes.",
+    "Synchronized editable data, JS fallback data, HTML fall paragraphs and review copy."
+  ]
+}

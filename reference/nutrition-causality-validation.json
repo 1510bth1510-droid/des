@@ -1,0 +1,72 @@
+{
+  "tests/field-exploration.test.cjs": {
+    "passed": true,
+    "output": "PASS: fame multiplier, actual sanity recovery streak, hidden HP, identified mushrooms, antique save and repair, mine collapse\nPASS: body picker prerequisites, village herb exchange, and flight requires acquired limb loss\n"
+  },
+  "tests/expansion.test.cjs": {
+    "passed": true,
+    "output": "PASS: melee distance gating, ranged targeting and no resource loss for blocked attacks\nPASS: distinct editable beast stat profiles apply at creation and appear in character information\nPASS: custom battle statuses change stats, DOT, resources, AP, restrictions, duration and stacks\nPASS: custom world status stacks, temporary modifiers, timed permanent effects and removal\nPASS: developer-only stat/identity/status editing, all-region visibility, teleport and chosen encounter\nPASS: editor templates for both status types and beasts validate; known IDs and enum choices are selectable\nPASS: formula help contains actual current source for all 18 documented calculations\n"
+  },
+  "tests/event-expansion.test.cjs": {
+    "passed": true,
+    "output": "EVENT ENTRY 506 ACTIONS 2090 FOLLOWUP PATHS 24 COMBAT PREPARATIONS 12 FAILURES 0\n"
+  },
+  "tests/roadside.test.cjs": {
+    "passed": true,
+    "output": "PASS: used book stock and prices, repair-only forge, house and breakfast, per-unit spoilage, 24-hour poisoning, corpse burial, and persistent equipment curse\n"
+  },
+  "tests/knight-school.test.cjs": {
+    "passed": true,
+    "output": "PASS: combat formation, school exam, lessons, double dorm recovery, tuition, expulsion and save restoration\nPASS: annual tournament choice and six rounds, half-power foes, loaned weapon, equipment-first lesson reward, and Harion enrollment and incidents\n"
+  },
+  "tests/nutrition-language.test.cjs": {
+    "passed": true,
+    "output": "PASS nutrition: hourly hunger, 2 prompts/day, calorie intake, 7-day body traits, save roundtrip, languages, choices, pain traits, longevity, intro identity\nPASS actual food/alcohol use, primer consumption, invalid save rejection and nightmare sleep\n"
+  },
+  "tests/shop-tags.test.cjs": {
+    "passed": true,
+    "output": "PASS: all item/shop tags, metal/wood variants, multi-tag dagger and miscellaneous wood, data-driven allow/deny changes, all-store final stock caps, currency/story exclusions, save/load and editor validation\n"
+  },
+  "tests/library-intro.test.cjs": {
+    "passed": true,
+    "output": "PASS: library prologue branches, staged CYOA, and persistent monster and old-age reincarnation text\n"
+  },
+  "tests/distortio-lore.test.cjs": {
+    "passed": true,
+    "output": "PASS: Distortio setting references, editor round trip, regional census and sea routes, dragon elements, tower encounters, lore and lodging\n"
+  },
+  "tests/guild-escort-plants.test.cjs": {
+    "passed": true,
+    "output": "PASS: book-gated plants, walking escort steps/outcomes/save/sentence, ranked fame-scaled guild recruits and passive random encounter exclusion\n"
+  },
+  "tests/new-life.test.cjs": {
+    "passed": true,
+    "output": "PASS: bard tips and support-only party, doctor care, plant journal and remedies, cannibal food restriction, fake cure exposure, guard favor, prison marks, drug exposure, and mounted travel\n"
+  },
+  "tests/commerce.test.cjs": {
+    "passed": true,
+    "output": "PASS: bargaining, continent alcohol stocks, intoxication and expiry, foreign sales and recognition, lost food, traps, poster deadlines, and both rebellion battles with saved allied fighters\n"
+  },
+  "tests/editor-workflow-rich-text.test.cjs": {
+    "passed": true,
+    "output": "PASS: HTML/newlines and unsafe markup removal; one validation/serialization per revision; folder handle reuse; unchanged apply skips writes; external edits backed up; partial writes roll back; in-flight revisions remain distinguishable\n"
+  },
+  "tests/intro-white-shake.test.cjs": {
+    "passed": true,
+    "output": "PASS: only the specified sentence shakes on entering view, scrolls do not restart it, replay resets it, and the full intro column remains white\n"
+  },
+  "tests/intro-book-cover.test.cjs": {
+    "passed": true,
+    "output": "PASS: revised intro and hidden paragraph state, book directive replaced, strict +/- fame boundaries, previous-life history over current fame, browser/save persistence, old dead-save recovery, invalid save rejection and next-life replacement\n"
+  },
+  "tests/music.test.cjs": {
+    "passed": true,
+    "output": "PASS: gesture gating, repeat renders preserve position, crossfades/volume/tab suspension, playlist rotation, single-use event cues, intermittent outdoor silence, mute and media failures\nPASS: context priority, exact +200 enemy threshold and stable battle mood, settings persistence, seven unchanged audio assets and measured duplicate detection\nPASS: autoplay rejection stays recoverable and never blocks gameplay\n"
+  },
+  "tests/developer-console.test.cjs": {
+    "passed": true,
+    "output": "PASS: developer actions and cheat flags are gated, normal limits unchanged when disabled\nPASS: repeated ordinary companions, party cap, reordering and instance data preserved\nPASS: developer named recruit/dismiss/death/explicit resurrection retain uniqueness\nPASS: selected companion stat, body, resource and independent inventory controls\nPASS: equipment generation/conflict recovery, important grants and bag clearing\nPASS: learning/equipping/forgetting, all skills, loadout and talent bypass are developer-only\nPASS: force status explicitly bypasses immunity and restores the normal immunity mode\nPASS: god mode prevents party damage and free skills bypass cost without changing normal combat\nPASS: frozen time, fatigue prevention and explicit simulated/raw time changes\nPASS: free guild registration, merit/rank, discoveries and quest completion/proof/return tools\nPASS: live enemy spawn, manual rounds/steps, chosen ally turn and reward-bearing victory\nPASS: battle backup restores linked body/resources/AP and rejects bad input atomically without altering meta\nPASS: local debug slots and reversible panel operations\nPASS: player revival preserves run/death award guards and does not duplicate next-life points\nPASS: every developer tab renders in normal and battle states\nPASS: undo includes debug switches and backups can load from the title screen without making a character\nPASS: forced choices and probability branches bypass conditions once while consuming real costs and resetting force flags\nPASS: explicit stat-status parameters, no-AP actions and guaranteed hits work only under test options\nPASS: active-battle dead named states can be backed up and cancellation cleans the party without resurrecting them\nPASS: rebuilt bodies keep live HP bindings; malformed equipment is rejected and imported binding markers are safely rebuilt\n"
+  },
+  "historical": true,
+  "supersededBy": "personal-prose-test-results.json"
+}

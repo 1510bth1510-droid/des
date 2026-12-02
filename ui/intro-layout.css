@@ -1,0 +1,44 @@
+/* The narrative stays centered independently of either outside dock. */
+body #creator-layout:has(> #creator-screen:not([hidden])) {
+ position:relative;display:grid;grid-template-columns:minmax(0,1fr);
+ justify-content:stretch;align-items:start;gap:0;
+ width:calc(100% - 2rem);max-width:none;margin-inline:auto;
+ --sono-column:0px;--totals-column:0px;
+}
+body #creator-layout > #creator-screen:not([hidden]) {
+ grid-column:1;grid-row:2;justify-self:center;
+ background-color:transparent!important;
+ background-image:url('../assets/background_middle.webp')!important;
+ background-size:var(--paper-size) var(--paper-size)!important;
+ background-position:center var(--paper-cap)!important;
+ background-repeat:repeat-y!important;
+ box-shadow:none!important;
+}
+body #creator-layout > #creator-sono-outside {
+ position:absolute;left:calc(50% - var(--creator-paper-width,1152px) / 2 - 18rem - 1rem);
+ top:var(--sono-dialogue-offset,0px);width:18rem;margin:0;
+ background:none!important;
+}
+body #creator-layout > #trait-summary-dock {
+ position:absolute;left:calc(50% + var(--creator-paper-width,1152px) / 2 + 1rem);
+ top:1.5rem;width:20rem;margin:0;
+}
+body #creator-screen #library-story,
+body #creator-screen #library-fall,
+body #creator-screen #library-scene-text,
+body #creator-screen #library-dialogue {
+ background:none!important;box-shadow:none!important;
+}
+body #creator-screen #library-fall::before {content:none!important;}
+@media(max-width:1880px) {
+ body #creator-layout > #trait-summary-dock {
+  position:static;grid-column:1;grid-row:3;justify-self:center;
+  width:min(20rem,100%);margin:1rem 0;top:auto;
+ }
+}
+@media(max-width:1800px) {
+ body #creator-layout > #creator-sono-outside {
+  position:static;grid-column:1;grid-row:1;justify-self:start;
+  margin:1rem 0 1rem max(0px,calc(50% - var(--creator-paper-width,1152px) / 2));top:auto;
+ }
+}

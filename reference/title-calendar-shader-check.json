@@ -1,0 +1,7 @@
+{
+  "vertexCompile": true,
+  "fragmentCompile": true,
+  "programLink": true,
+  "context": "EGL OpenGL ES 2 (software)",
+  "browserVisualReview": false
+}

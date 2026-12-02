@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+      디스토르티오  /  잊혀진 왕관
+    </title>
+    <link rel="stylesheet" href="style.css">
+    <script src="shared/item-spec.js" defer></script>
+    <script src="shared/trait-description.js" defer></script>
+    <script src="shared/prose-style.js" defer></script>
+<script src="data/content.js" defer>
+    </script>
+    <script src="data/core.js" defer>
+    </script>
+    <script src="data/weapons.js" defer>
+    </script>
+    <script src="data/important.js" defer>
+    </script>
+    <script src="data/statuses.js" defer>
+    </script>
+    <script src="data/jobs.js" defer>
+    </script>
+    <script src="data/goods.js" defer>
+    </script>
+    <script src="data/shops.js" defer>
+    </script>
+    <script src="data/skills.js" defer>
+    </script>
+    <script src="data/characters.js" defer>
+    </script>
+    <script src="data/events.js" defer>
+    </script>
+    <script src="data/world.js" defer>
+    </script>
+    <script src="data/traits.js" defer>
+    </script>
+    <script src="data/travel.js" defer>
+    </script>
+    <script src="data/guild.js" defer>
+    </script>
+    <script src="systems/material-model.js" defer></script>
+    <script src="systems/body-clothing.js" defer></script>
+    <script src="systems/wardrobe.js" defer></script>
+    <script src="systems/item-sources.js" defer></script>
+    <script src="systems/journal.js" defer></script>
+    <script src="state.js" defer>
+    </script>
+    <script src="systems/content-runtime.js" defer></script>
+    <script src="systems/companion-management.js" defer></script>
+    <script src="systems/persistence.js" defer>
+    </script>
+    <script src="systems/developer-tools.js" defer></script>
+    <script src="systems/developer-console.js" defer></script>
+    <script src="systems/settings.js" defer>
+    </script>
+    <script src="systems/party.js" defer>
+    </script>
+    <script src="systems/status-effects.js" defer></script>
+    <script src="systems/attack-range.js" defer></script>
+    <script src="systems/jobs.js" defer></script>
+    <script src="systems/character.js" defer>
+    </script>
+    <script src="systems/body.js" defer>
+    </script>
+    <script src="systems/clock.js" defer>
+    </script>
+    <script src="systems/crafting.js" defer></script>
+    <script src="systems/runes.js" defer></script>
+    <script src="systems/weapon-combat.js" defer></script>
+    <script src="systems/inventory.js" defer>
+    </script>
+    <script src="systems/technique-effects.js" defer></script>
+    <script src="systems/combat.js" defer>
+    </script>
+    <script src="systems/conditions.js" defer>
+    </script>
+    <script src="systems/moriel.js" defer></script>
+    <script src="systems/reputation.js" defer></script>
+    <script src="systems/underworld.js" defer></script>
+    <script src="systems/caravan.js" defer></script>
+    <script src="systems/artisan.js" defer></script>
+    <script src="systems/economy.js" defer></script>
+    <script src="systems/banking.js" defer></script>
+    <script src="systems/anatomy.js" defer></script>
+    <script src="systems/smithing.js" defer></script>
+    <script src="systems/grafts.js" defer></script>
+    <script src="systems/encounters.js" defer>
+    </script>
+    <script src="systems/areas.js" defer>
+    </script>
+    <script src="systems/equipment.js" defer>
+    </script>
+    <script src="systems/law.js" defer></script>
+    <script src="systems/life-events.js" defer></script>
+    <script src="systems/arena.js" defer></script>
+    <script src="systems/nameless-mage.js" defer></script>
+    <script src="systems/knight-school.js" defer></script>
+    <script src="systems/tower.js" defer></script>
+    <script src="systems/ucus.js" defer></script>
+    <script src="systems/psyche.js" defer></script>
+    <script src="systems/lukanta.js" defer></script>
+    <script src="systems/zakd-rey.js" defer></script>
+    <script src="systems/galion.js" defer></script>
+    <script src="systems/hunts.js" defer></script>
+    <script src="systems/thomas.js" defer></script>
+    <script src="systems/apothecary.js" defer></script>
+    <script src="systems/field-exploration.js" defer></script>
+    <script src="systems/meals.js" defer></script>
+    <script src="systems/woodcut.js" defer></script>
+    <script src="systems/roadside.js" defer></script>
+    <script src="systems/encounter-stories.js" defer></script>
+    <script src="systems/teaching.js" defer></script>
+    <script src="systems/commerce.js" defer></script>
+    <script src="systems/cooking.js" defer></script>
+    <script src="systems/npc-names.js" defer></script>
+    <script src="systems/meat.js" defer></script>
+    <script src="shared/shop-tags.js" defer></script>
+    <script src="systems/shop-tags.js" defer></script>
+    <script src="shared/rich-text.js" defer></script>
+    <script src="shared/food-grades.js" defer></script>
+    <script src="systems/progression.js" defer></script>
+    <script src="systems/chef.js" defer></script>
+    <script src="systems/food-compat.js" defer></script>
+    <script src="systems/food-life.js" defer></script>
+    <script src="systems/world-coherence.js" defer></script>
+    <script src="systems/phoenix-art.js" defer></script>
+    <script src="systems/guild-escort.js" defer></script>
+  <script src="systems/food-recovery.js" defer></script>
+  <script src="systems/environment.js" defer></script>
+  <script src="systems/clothing-weather.js" defer></script>
+  <script src="systems/food-climate.js" defer></script>
+  <script src="systems/super-regeneration.js" defer></script>
+  <script src="systems/starting-possessions.js" defer></script>
+    <script src="ui/food-life.js" defer></script>
+    <script src="systems/camp-cooking.js" defer></script>
+    <script src="systems/simple-cooking.js" defer></script>
+    <script src="ui/simple-cooking.js" defer></script>
+    <script src="ui/chef.js" defer></script>
+    <script src="systems/regional-ecology.js" defer></script>
+    <script src="systems/new-life.js" defer></script>
+    <script src="systems/flora.js" defer></script>
+    <script src="systems/underground-life.js" defer></script>
+    <script src="systems/events.js" defer>
+    </script>
+    <script src="systems/travel.js" defer>
+    </script>
+    <script src="systems/guild.js" defer>
+    </script>
+    <script src="ui/components.js" defer>
+    </script>
+    <script src="ui/status-message.js" defer></script>
+    <script src="ui/library-intro.js" defer></script>
+    <script src="systems/creation-preset.js" defer></script>
+    <script src="ui/creation.js" defer>
+    </script>
+    <script src="ui/inventory.js" defer>
+    </script>
+    <script src="ui/party.js" defer>
+    </script>
+    <script src="ui/narration.js" defer>
+    </script>
+    <script src="ui/map.js" defer>
+    </script>
+    <script src="ui/guild.js" defer>
+    </script>
+    <script src="ui/journal.js" defer></script>
+    <script src="ui/important.js" defer>
+    </script>
+    <script src="ui/new-life.js" defer></script>
+    <script src="ui/events.js" defer>
+    </script>
+    <script src="ui/battle.js" defer>
+    </script>
+    <script src="ui/game.js" defer>
+    </script>
+    <script src="shared/face-rig.js" defer></script>
+    <script src="systems/nutrition-language.js" defer></script>
+    <script src="systems/event-approaches.js" defer></script>
+    <script src="ui/player-portrait.js" defer></script>
+    <script src="shared/music-player.js" defer></script>
+    <script src="systems/music.js" defer></script>
+    <script src="systems/shop-theft-traits.js" defer></script>
+    <script src="assets/title-calendar-images.js?v=title-ui-20261201" defer></script>
+    <script src="ui/title-calendar.js?v=title-ui-20261201" defer></script>
+    <script src="systems/evolution.js"></script>
+    <script src="ui/pixel-panels.js" defer></script>
+<script src="script.js" defer>
+    </script>
+  <link rel="stylesheet" href="theme-parchment.css?v=centered-paper-20261202">
+  <link rel="stylesheet" href="ui/simple-cooking.css">
+  <link rel="stylesheet" href="ui/title-calendar.css?v=centered-paper-20261202">
+  <link rel="stylesheet" href="ui/intro-layout.css?v=centered-paper-20261202">
+</head>
+  <body>
+    <div id="world-backdrop" class="landscape" aria-hidden="true">
+      <div class="sun">
+      </div>
+      <div class="mountains mountains-back">
+      </div>
+      <div class="mountains mountains-front">
+      </div>
+      <div class="castle">
+        <i>
+        </i>
+        <i>
+        </i>
+        <i>
+        </i>
+      </div>
+      <div class="mist">
+      </div>
+    </div>
+    <!-- 시작 화면과 게임 화면을 JS로 전환합니다. 모든 스타일은 style.css에 있습니다. -->
+    <div class="settings-tab">
+      <button id="save-button" class="small-button" type="button" hidden>저장하기</button>
+      <button id="settings-button" class="small-button" type="button">설정</button>
+    </div>
+    <main>
+      <section id="title-screen" class="screen title-screen" aria-labelledby="game-title">
+        <p class="eyebrow">
+          운명이 잠든 땅, 다시 쓰이는 전설
+        </p>
+        <h1 id="game-title">
+          디스토르티오
+        </h1>
+        <p class="subtitle">
+          <span>
+          </span>
+          잊혀진 왕관
+          <span>
+          </span>
+        </p>
+        <p class="intro">
+          빛이 저문 왕국의 끝에서,
+          <br>
+          당신의 이야기가 시작됩니다.
+        </p>
+        <nav class="menu" aria-label="게임 메뉴">
+          <button id="start-button" class="button button-primary" type="button">
+            시작
+          </button>
+          <button id="continue-button" class="button button-primary" type="button" disabled>최근 플레이 계속하기</button>
+          <button id="previous-autosave-button" class="button button-secondary" type="button" hidden>이전 자동 저장 불러오기</button>
+          <button id="load-button" class="button button-secondary" type="button">
+            불러오기
+          </button>
+        </nav>
+        <input id="load-file" type="file" accept=".json,application/json" hidden>
+        <p id="load-message" class="menu-note" role="status"></p>
+      </section>
+      <!-- 최초 100잔여 인과, 이후 사망 실적 잔여 인과로 설정하는 스크롤형 CYOA 화면입니다. -->
+      <div id="creator-layout">
+        <aside id="creator-sono-outside" aria-label="소노" hidden><img id="library-storyteller" src="assets/storyteller.png" width="288" height="288" alt="도서관 안내인" hidden></aside>
+      <section id="creator-screen" class="creator-screen" aria-labelledby="creator-title" hidden>
+        <header id="creator-header" class="creator-header">
+          <div>
+            <p class="eyebrow">
+              CHARACTER CHAPTER
+            </p>
+            <h1 id="creator-title" tabindex="-1">
+              첫 번째 장
+            </h1>
+          </div>
+          <strong id="creator-points">
+          </strong>
+          <button id="creator-back" class="small-button" type="button">
+            돌아가기
+          </button>
+        </header>
+        <p id="creator-intro" class="creator-intro"></p>
+        <div id="library-skip-controls"><button id="library-skip" class="small-button" type="button">skip</button></div>
+        <section id="library-fall" aria-label="도서관 프롤로그" hidden>
+          <div class="library-fall-beat">
+            <p id="library-fall-opening" tabindex="-1"></p>
+          </div>
+          <div class="library-fall-beat">
+            <p id="library-fall-p-1">무언가를 붙잡으려 손을 뻗지만 아무것도 닿지 않습니다.
+몸은 계속 아래로 끌려갑니다. 그런데 바람 소리도, 옷자락이 펄럭이는 소리도 들리지 않습니다.</p>
+            <p id="library-fall-p-2">어떻게 여기까지 왔는지 떠올려 봅니다.
+마지막으로 있던 장소도, 그곳에서 무엇을 하고 있었는지도 생각나지 않습니다. 자신의 이름조차 떠오르지 않습니다.</p>
+          </div>
+          <div class="library-fall-beat">
+            <p id="library-fall-p-3">아래쪽에 어두운 점이 나타납니다.
+점은 점점 넓어집니다. 당신이 그쪽으로 떨어지고 있습니다. 몸을 돌려 보지만 속도는 줄지 않습니다.</p>
+            <p id="library-fall-p-4">숨이 가빠지고 심장이 빠르게 뜁니다.
+다시 손을 뻗어 봅니다. 붙잡을 것은 없습니다. 비명이 터져 나옵니다.</p>
+          </div>
+          <div class="library-fall-beat">
+            <p id="library-first-line">다가오는 표면에 가느다란 선들이 보입니다.
+돌과 돌 사이의 줄눈입니다. 바닥이 코앞까지 다가옵니다.</p>
+            <p id="library-fall-p-5" hidden></p>
+          </div>
+          <div id="library-impact">
+            <p id="library-impact-lead">그 순간 바닥에 부딪칩니다.</p>
+            <p id="library-fall-p-6">눈을 질끈 감았다가 뜹니다.
+당신은 돌바닥에 앉아 있습니다. 이상하게도 아픈 곳이 없습니다. 가슴에 손을 대 보지만, 방금까지 요란하던 심장박동이 느껴지지 않습니다.</p>
+            <p id="library-fall-p-7">몸을 일으켜 주위를 둘러봅니다.
+양옆으로 높다란 책장들이 줄지어 서 있습니다. 책장 사이의 통로는 멀리까지 이어져 있고, 그 끝은 어둠에 가려 보이지 않습니다.</p>
+            <p id="library-fall-p-8">가까운 책상 위에 두꺼운 책 한 권이 놓여 있습니다.
+{bookCover} 표지에는 아무런 제목도 없습니다.
+당신은 책상으로 다가갑니다.</p>
+            <div class="choices"><button type="button" class="small-button" id="library-open-book">책을 펼친다.</button></div>
+          </div>
+        </section>
+        <section id="library-story" aria-labelledby="library-scene-title" hidden>
+          <h2 id="library-scene-title" tabindex="-1"></h2>
+          <div id="library-scene-text"><div id="library-speaker-name" class="library-speaker-name" hidden></div></div>
+          <div id="library-dialogue" hidden>
+          <div id="library-greeting-speaker" class="library-speaker-name" hidden></div><p id="library-greeting" hidden></p></div>
+        </section>
+        <section id="creator-race-page" class="panel creator-section">
+          <h2>
+            종족 / 키 / 나이
+          </h2>
+          <p class="help-text">
+            복수 선택 시 혼혈.
+          </p>
+          
+          <div id="race-portrait" class="player-face"></div>
+          <div id="race-options" class="tabs">
+          </div>
+          <div id="race-subtypes" class="creator-fields"></div>
+          <div id="race-description" class="race-overview" aria-live="polite"></div>
+          <label id="height-label" for="height-input">
+          </label>
+          <input id="height-input" type="range" min="140" max="210" value="170">
+          <label id="age-label" for="age-input">시작 나이</label><input id="age-input" type="number" min="10" max="80" step="1" value="18"><div id="starting-region"></div>
+        </section>
+        <section id="creator-appearance-page" class="panel creator-section">
+          <h2>
+            외모 설정
+          </h2>
+          <label id="creator-name-field" class="creator-field creator-name-field" for="name-input">
+            이름
+            <input id="name-input" type="text" maxlength="20" autocomplete="off" placeholder="여행자">
+          </label>
+          <div class="appearance-layout"><aside class="appearance-preview"><div id="creator-portrait" class="player-face"></div><div id="portrait-expression"></div></aside><div><div id="appearance-options" class="creator-fields"></div><div id="portrait-options"></div></div></div>
+          
+        </section>
+        <div id="library-scene-choices" class="choices library-scene-choices"></div>
+        <div id="creator-other-pages">
+        <section class="panel creator-section"><h2>설정 보관</h2><div class="choices"><button id="creation-preset-edit" type="button" class="small-button">종족 / 외모</button><button id="creation-preset-save" title="기존 설정 덮어쓰기" type="button" class="small-button">저장</button><button id="creation-preset-load" type="button" class="small-button">불러오기</button></div><p id="creation-preset-status" role="status" class="help-text"></p></section>
+        
+        <h2 id="creator-traits-title" tabindex="-1" hidden>세 번째 장  /  특성</h2>
+        <section class="panel creator-section">
+          <h2>출신 배경</h2>
+          
+          <div id="background-options" class="trait-grid"></div>
+        </section>
+        <section class="panel creator-section">
+          <h2>주손</h2>
+          <div id="handedness-options" class="trait-grid"></div>
+        </section>
+        <section class="panel creator-section">
+          <h2>성적 지향</h2>
+          <div id="orientation-options" class="trait-grid"></div>
+        </section>
+        <div class="trait-selection-layout"><div class="trait-selection-main">
+        <section class="panel creator-section">
+          <h2>
+            장점
+          </h2>
+          <div id="body-traits" class="trait-grid">
+          </div>
+        </section>
+        <section class="panel creator-section">
+          <h2>
+            단점
+          </h2>
+          <div id="mind-traits" class="trait-grid">
+          </div>
+        </section>
+        </div></div>
+        <section class="panel creator-section">
+          <h2>
+            삶의 목표
+          </h2>
+          <p class="help-text">
+            달성 보상  /  주목표 +300  /  부목표 각각 +100
+          </p>
+          <h3>
+            주목표
+          </h3>
+          <div id="goal-options" class="choices">
+          </div>
+          <h3>
+            부목표
+          </h3>
+          <div id="side-goal-options" class="choices">
+          </div>
+        </section>
+        <section id="starting-items-section" class="panel creator-section"><h2>시작 물품</h2><div id="starting-possessions"></div></section>
+        <section class="panel creator-section">
+          <h2>
+            최종 확인
+          </h2>
+          <p id="creation-stats" class="help-text">
+          </p>
+          <p id="creation-warning" class="help-text" role="status">
+          </p>
+          <button id="create-button" class="button button-primary" type="button">
+            시작
+          </button>
+        </section>
+        </div>
+      </section>
+        <aside id="trait-summary-dock" hidden><div id="trait-summary" class="panel trait-summary" aria-live="polite"></div></aside>
+      </div>
+      <section id="game-screen" class="screen game-screen" aria-labelledby="chapter-title" hidden>
+        <header class="game-header">
+          <a class="wordmark" href="#" id="home-link">
+            디스토르티오
+            <span>
+              잊혀진 왕관
+            </span>
+          </a>
+          <div class="clock">
+            <div class="clock-top">
+              <strong id="time-text"></strong>
+              <p id="weather-text" class="help-text"></p><details class="help-text"><summary>기상 / 체감 정보</summary><p id="weather-details"></p></details>
+              <span id="clock-destination" hidden></span>
+            </div>
+            <span id="elapsed-text">
+            </span>
+          </div>
+          <button id="back-button" class="small-button" type="button">
+            시작 화면
+          </button>
+        </header>
+        <div class="game-layout">
+          <!-- 왼쪽 고정 정보: 날짜/자원/공개 능력치/전투력. 업은 내부 전용입니다. -->
+          <div class="sidebar-scroll">
+            <aside class="panel character-panel">
+              <p class="eyebrow">
+                ADVENTURER
+              </p>
+              <h2>
+                이름 없는 모험가
+              </h2>
+              <div id="player-portrait" class="player-face"></div>
+              <p class="character-meta" id="job-name">
+              </p>
+              <div id="resources">
+              </div>
+              <div class="wallet">
+                소지금
+                <strong id="gold">
+                </strong>
+
+              </div>
+              <p id="fame-text" class="help-text">
+              </p>
+              <p id="power-text" class="power-text">
+              </p>
+              <div class="panel-heading">
+                <h3>
+                  능력치
+                </h3>
+                <span>
+                  잔여 인과
+                  <b id="stat-points">
+                  </b>
+                </span>
+              </div>
+              <div id="stats">
+              </div>
+              <p id="state-text" class="help-text">
+              </p>
+            </aside>
+            <section class="panel companions-panel">
+              <h3>
+                동료
+              </h3>
+              <div id="companions">
+              </div>
+            </section>
+          </div>
+          <!-- 중앙만 스크롤: 텍스트 아래 선택지, 전투 버튼, 상점 물품을 출력합니다. -->
+          <div class="content-column">
+            <section class="panel story-panel">
+              <p class="eyebrow">
+                CHRONICLE  /  EVENT
+              </p>
+              <h2 id="chapter-title" tabindex="-1">
+              </h2>
+              <p id="event-cost" class="help-text">
+              </p>
+              <p id="event-text">
+              </p>
+              <div id="item-changes" aria-live="polite">
+              </div>
+              <div id="choices" class="choices">
+              </div>
+            </section>
+            <section id="battle-panel" class="panel" hidden>
+              <h3 id="battle-turn">
+              </h3>
+              <div id="battle-actors">
+              </div>
+              <div id="battle-actions" class="choices">
+              </div>
+              <div id="battle-targets" class="creator-fields">
+              </div>
+              <div class="battle-records">
+                <div id="battle-log" class="battle-log" role="log" aria-label="전투 기록"></div>
+                <aside id="battle-skill-details" aria-label="선택한 기술 세부 사항" aria-live="polite"></aside>
+              </div>
+            </section>
+            <section id="rune-panel" class="panel rune-panel" hidden></section>
+            <section id="craft-panel" class="panel" hidden><h3>대장간  /  제작과 의뢰</h3><div id="craft-controls"></div><div id="craft-orders"></div></section>
+            <section id="shop-panel" class="panel shop-panel" hidden>
+              <h3 id="shop-title">
+              </h3>
+              <p id="shop-description" class="help-text">
+              </p>
+              
+              <h4>
+                구매 물품
+              </h4>
+              <div id="shop" class="item-list">
+              </div>
+              <h4>
+                판매 물품
+              </h4>
+              <div id="shop-sell" class="item-list">
+              </div>
+            </section>
+            <p id="game-message" class="game-message" role="status" aria-live="polite">
+              
+            </p>
+          </div>
+          <!-- 오른쪽 고정 메뉴: 모든 목록은 팝업으로 엽니다. -->
+          <aside class="panel utility-panel">
+            <p class="eyebrow">
+              JOURNEY
+            </p>
+            <h3>
+              여행자의 준비
+            </h3>
+            <p id="region-text" class="help-text">
+            </p>
+            <p id="travel-text" class="help-text">
+            </p>
+            <p id="capacity-text" class="help-text">
+            </p>
+            <div class="panel-buttons">
+              <button data-popup="equipment-dialog" class="small-button illustrated-tab" type="button">
+                <img src="assets/equipment.png" alt="" width="48" height="48"><span>장비창</span>
+              </button>
+              <button data-popup="inventory-dialog" class="small-button illustrated-tab" type="button">
+                <img src="assets/inventory.png" alt="" width="48" height="48"><span>소유 물품</span>
+              </button>
+              <button data-popup="magic-dialog" class="small-button" type="button">
+                소유 마법
+              </button>
+              <button data-popup="art-dialog" class="small-button" type="button">
+                소유 전투술
+              </button>
+
+              <button data-popup="journal-dialog" class="small-button" type="button">일지</button>
+              <button data-popup="traits-dialog" class="small-button" type="button">
+                특성  /  목표  /  동료
+              </button>
+            </div>
+            <hr>
+            <button id="map-button" class="small-button" type="button">
+              대륙 / 지역 지도
+            </button>
+            <button id="rest-button" class="small-button" type="button">
+              1시간 휴식  /  피로 -5
+            </button>
+            <button id="sleep-button" class="small-button" type="button">
+              1시간 수면  /  피로 -10
+            </button>
+            <!-- 개발용 직업/신분 스위치. 밸런스 플레이에서는 숨깁니다. -->
+            <details id="developer-character" hidden>
+              <summary>
+                개발용 설정
+              </summary>
+              <label for="job-select">
+                직업
+              </label>
+              <select id="job-select">
+              </select>
+              <label for="social-select">
+                신분
+              </label>
+              <select id="social-select">
+              </select>
+            </details>
+          </aside>
+        </div>
+      </section>
+      <!-- 네이티브 dialog: Esc로 닫기, 배경 입력 차단, 초점 복귀를 브라우저가 처리합니다. -->
+      <dialog id="body-trait-dialog" aria-labelledby="body-trait-title"><h2 id="body-trait-title"></h2><div id="body-trait-options"></div><button data-close="body-trait-dialog" type="button">닫기</button></dialog>
+      <dialog id="cloth-slot-dialog"><h2>천을 감쌀 부위 선택</h2><div id="cloth-slot-options"></div><button data-close="cloth-slot-dialog" type="button">닫기</button></dialog>
+      <dialog id="jobs-dialog" aria-labelledby="jobs-title"><h2 id="jobs-title">전직</h2><div id="jobs-owned"></div><div id="jobs-list" class="jobs-grid"></div><button data-close="jobs-dialog" type="button">닫기</button></dialog>
+      <dialog id="equipment-dialog" aria-labelledby="equipment-title">
+        <header class="dialog-header">
+          <h2 id="equipment-title">
+            장비창
+          </h2>
+          <button type="button" data-close class="small-button">
+            닫기
+          </button>
+        </header>
+        <div id="equipment">
+        </div>
+        <h3>
+          가방에 있는 장비
+        </h3>
+        
+        <div id="equipment-candidates" class="item-list">
+        </div>
+      </dialog>
+      <dialog id="inventory-dialog" aria-labelledby="inventory-title">
+        <header class="dialog-header">
+          <h2 id="inventory-title">
+            소유 물품
+          </h2>
+          <button type="button" data-close class="small-button">
+            닫기
+          </button>
+        </header>
+        <p id="inventory-count" class="help-text">
+        </p>
+        
+        <div id="inventory-tabs" class="tabs">
+        </div>
+        <div id="inventory" class="item-list">
+        </div>
+      </dialog>
+      <dialog id="journal-dialog" aria-labelledby="journal-title">
+        <header class="dialog-header"><h2 id="journal-title">모험 일지</h2><button type="button" data-close class="small-button">닫기</button></header>
+        <div id="journal-tabs" class="tabs"></div>
+        <div id="journal-content" class="item-list"></div>
+      </dialog>
+      <dialog id="quest-letter-dialog" aria-labelledby="quest-letter-title">
+        <header class="dialog-header"><h2 id="quest-letter-title">의뢰문</h2><button type="button" data-close class="small-button">닫기</button></header>
+        <div id="quest-letter-details"></div>
+      </dialog>
+      <dialog id="magic-dialog" aria-labelledby="magic-title">
+        <header class="dialog-header">
+          <h2 id="magic-title">
+            소유 마법
+          </h2>
+          <button type="button" data-close class="small-button">
+            닫기
+          </button>
+        </header>
+        <div id="magic-info" class="help-text">
+        </div>
+        <div id="magic-list" class="item-list">
+        </div>
+      </dialog>
+      <dialog id="art-dialog" aria-labelledby="art-title">
+        <header class="dialog-header">
+          <h2 id="art-title">
+            소유 전투술
+          </h2>
+          <button type="button" data-close class="small-button">
+            닫기
+          </button>
+        </header>
+        <div id="art-info" class="help-text">
+        </div>
+        <div id="art-list" class="item-list">
+        </div>
+      </dialog>
+      <dialog id="traits-dialog" aria-labelledby="traits-title">
+        <header class="dialog-header">
+          <h2 id="traits-title">
+            특성  /  목표  /  동료
+          </h2>
+          <button type="button" data-close class="small-button">
+            닫기
+          </button>
+        </header>
+        <div id="goals-info">
+        </div>
+        <hr>
+        <div id="traits-list">
+        </div>
+      </dialog>
+      <dialog id="map-dialog" aria-labelledby="map-title">
+        <header class="dialog-header">
+          <h2 id="map-title">
+            대륙과 지역
+          </h2>
+          <button type="button" data-close class="small-button">
+            닫기
+          </button>
+        </header>
+        <div id="map-content">
+        </div>
+      </dialog>
+      <dialog id="companion-dialog" aria-labelledby="companion-title">
+        <header class="dialog-header">
+          <h2 id="companion-title">
+            동료 정보
+          </h2>
+          <button type="button" data-close class="small-button">
+            닫기
+          </button>
+        </header>
+        <div id="companion-details">
+        </div>
+      </dialog>
+      <dialog id="healing-dialog" aria-labelledby="healing-title">
+        <header class="dialog-header">
+          <h2 id="healing-title">
+            회복할 신체 부위
+          </h2>
+          <button type="button" data-close class="small-button">
+            닫기
+          </button>
+        </header>
+        <div id="healing-parts" class="item-list">
+        </div>
+      </dialog>
+      <dialog id="item-target-dialog" aria-labelledby="item-target-title">
+        <header class="dialog-header">
+          <h2 id="item-target-title">
+            물품을 사용할 대상
+          </h2>
+          <button type="button" data-close class="small-button">
+            닫기
+          </button>
+        </header>
+        <div id="item-targets" class="item-list">
+        </div>
+      </dialog>
+      <section id="settings-screen" class="screen settings-screen" hidden>
+        <header class="dialog-header">
+          <h2>
+            설정
+          </h2>
+          <button id="settings-back" class="small-button" type="button">
+            돌아가기
+          </button>
+        </header>
+        <p class="help-text">
+          설정 화면에서는 전투 진행을 일시 정지합니다.
+        </p>
+        <p><a href="editor/index.html" target="_blank" rel="noopener">요리 데이터 편집</a></p>
+        <div id="settings-content">
+        </div>
+      </section>
+    </main>
+  <button id="cooking-toggle" type="button" hidden>조리대</button>
+    <aside id="cooking-dock" aria-label="조리대" hidden></aside>
+</body>
+</html>

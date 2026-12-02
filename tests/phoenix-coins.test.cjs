@@ -1,0 +1,11 @@
+const {create,assert,fs}=require('./harness.cjs');
+const root=require('path').resolve(__dirname,'..');
+for(const text of ['피로도 100 → 60','모험은 새로고침 시 초기화됩니다.','전투·상점은 이동 중 무작위 발견.'])assert(!fs.readFileSync(root+'/index.html','utf8').includes(text));
+create().run(`
+draft=newTestDraft();commitCharacter();showGame();
+player.inventory={coin_gold:2,coin_silver:3,coin_copper:4};renderCharacter();assert.equal($('gold').children.length,3);assert($('gold').textContent.includes('2'));assert(goodCard('coin_gold','sell').children[0].children[0].children.some(n=>n.src==='assets/coins/gold.png'));
+arrive('helper');renderEvent();const before=eventStoryText(player.eventStory);attackEncounter();renderEvent();assert.equal(eventStoryText(player.eventStory).split(before).length-1,1);
+battle=null;startBattle('phoenix');let foe=living('enemy')[0];assert.equal(actorBodyPlan(foe),'phoenix');assert.deepEqual(vitalParts(foe),['head','torso']);assert(!foe.body.parts.neck);assert(foe.body.parts.tail);assert(phoenixAirborne(foe));assert(bodyFigure(foe,true).className.includes('phoenix-flying')||bodyFigure(foe,true).classList);damagePart(foe,'leftWing',999999);assert.equal(foe.position,'front');assert(!phoenixAirborne(foe));foe.ap=200;assert(!changeBattleFormation(foe,'back'));beginRound();beginRound();assert(phoenixHas(foe,'leftWing'));foe.ap=200;foe.waitedRound=-1;assert(changeBattleFormation(foe,'back'));damagePart(foe,'leftFoot',99999);foe.ap=200;foe.waitedRound=-1;assert(!changeBattleFormation(foe,'front'));assert.equal(foe.position,'back');damagePart(foe,'rightWing',999999);assert.equal(foe.position,'front');damagePart(foe,'tail',99999);assert.equal(phoenixTailPenalty(foe),.15);loadGameSave(JSON.stringify(createGameSave()));foe=living('enemy')[0];assert.equal(foe.bodyPlan,'phoenix');assert.equal(foe.position,'front');
+`);
+create().run(`draft=newTestDraft();commitCharacter();const old=makeActor({...ENEMIES.phoenix,templateId:'phoenix',bodyPlan:'bird'},'enemy',0);migrateAquaticBody(old);assert.equal(old.bodyPlan,'phoenix');assert(!old.body.parts.neck);assert(old.body.parts.tail);`);
+console.log('PASS: coin art and purse, no repeated assault text, phoenix anatomy/flight/fall/mobility/tail/regeneration/save');

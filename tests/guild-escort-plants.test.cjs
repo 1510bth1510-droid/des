@@ -1,0 +1,22 @@
+const {create,assert}=require('./harness.cjs'),d=require('../data/content.json');assert(!d.settings.appearanceOptions.pupils.includes('복수 동공'));assert(!d.tables.events.companion);assert.deepEqual(require('../editor/model.js').validate(d),[]);
+const boot=`draft=newTestDraft();commitCharacter();showGame();player.stats.inventorySlots=1000;`;
+create().run(boot+`
+arrive('plantEncounter');assert.equal(currentEventNarration(),'길가에서 낯선 식물이 눈에 들어옵니다.');assert(!eventStoryText(player.eventStory).includes(GOODS[player.newLife.plant].name));
+player.ecologyKnowledge=true;arrive('road');arrive('plantEncounter');const name=GOODS[player.newLife.plant].name;assert(currentEventNarration().includes(name));assert(!eventStoryText(player.eventStory).includes('낯선 식물'));assert(eventStoryText(player.eventStory).includes(GOODS[player.newLife.plant].description));
+`);
+create().run(boot+`
+player.stats.up=9;player.current.sanity=10000;player.stats.sanity=10000;const origin=player.region,where=player.location,town=nearestCity(origin);const horse=player.newLife.horse;player.newLife.horse=false;const n=travelCost(origin,town,where,'prison');player.newLife.horse=horse;arrestPlayer();assert.equal(currentEvent,'prisonEscort');assert.equal(player.prison.escort.total,n);assert.equal(player.region,origin);assert(!Object.keys(player.inventory).length);let now=player.elapsedHours;advancePrisonEscort();assert.equal(player.prison.escort.remaining,n-1);assert.equal(player.elapsedHours,now+1);const saved=JSON.stringify(createGameSave());loadGameSave(saved);assert.equal(player.prison.escort.remaining,n-1);Math.random=()=>.6;while(player.prison.escort.remaining)advancePrisonEscort();assert.equal(currentEvent,'prisonEscort');advancePrisonEscort();assert.equal(currentEvent,'prisonCell');assert.equal(player.region,town);assert.equal(player.prison.releaseAt-player.elapsedHours,72);
+`);
+create().run(boot+`
+player.location='guild';currentEvent='guildHall';assert(!guildRecruitRecords().length);testSetMoney(100);registerAdventurer();assert.equal(adventurerRank(),5);const r=guildRecruitRecords();assert(r.length);const low=guildRecruitActor(r[0]);const power=combatPower(actorEquippedStats(low),low);guildRecruit(0);assert.equal(player.allies.length,1);const joined=companionActor(0);assert.equal(combatPower(actorEquippedStats(joined),joined),power);guildRecruit(0);assert.equal(player.allies.length,1);loadGameSave(JSON.stringify(createGameSave()));assert(guildRecruitRecords()[0].used);player.fame=1000;advanceHours(24);const higher=guildRecruitRecords();assert(higher[0].target>r[0].target);player.guild.merit=100000;assert.equal(adventurerRank(),1);assert(guildRecruitRecords()[0].target>higher[0].target);player.allies=['guard','guard','guard','guard'];const count=player.allies.length;guildRecruit(1);assert.equal(player.allies.length,count);
+assert(!eventEligible({weight:1,enemy:'threeHornSheep'},['threeHornSheep'],true));assert(!eventEligible({weight:1,enemy:'bestiary_61'},['bestiary_61'],true));assert(eventEligible({conditions:{},enemy:'threeHornSheep',powerMultiplier:0},['threeHornSheep'],false));
+`);
+for(const roll of [.05,.30,.60,.90])create().run(boot+`
+player.stats.up=1;arrestPlayer();const before=player.current.sanity,hp=player.current.hp;Math.random=()=>${roll};advancePrisonEscort();assert.equal(player.prison.escort.step,1);assert.equal(player.current.sanity,before-(${roll}<.25?1:${roll}<.5?1:${roll}<.75?0:3));if(${roll}>.25&&${roll}<.5)assert(player.current.hp<hp);
+`);
+create().run(boot+`
+const saved=createGameSave();saved.state.currentEvent='companion';saved.state.eventText='old';loadGameSave(JSON.stringify(saved));assert.equal(currentEvent,'road');
+for(const candidate of prepareRandomEvents())assert(candidate.ids.every(id=>ENEMIES[id].attacksHumans!==false));
+battle=null;developer.enabled=true;developer.disabledEvents=Object.keys(EVENTS).filter(id=>id!=='road');player.guild.registered=true;player.guild.merit=100000;player.location='guild';currentEvent='guildHall';guildBoard()[0]={instanceId:'passive-test',templateId:'collect_bestiary_156'};acceptQuest(0);player.travel=null;player.region=player.guild.active.region;player.location='quest';player.guild.active.stage='objective';performQuest();assert(battle);assert.equal(living('enemy')[0].templateId,'bestiary_156');
+`);
+console.log('PASS: book-gated plants, walking escort steps/outcomes/save/sentence, ranked fame-scaled guild recruits and passive random encounter exclusion');

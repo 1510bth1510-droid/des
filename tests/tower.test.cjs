@@ -1,0 +1,67 @@
+const {create}=require('./harness.cjs');
+create().run(`
+draft=newTestDraft();commitCharacter();showGame();
+assert.equal(encounterEnemyPower('dragon'),5000);
+for(const [floor,low,high] of [[1,500,1000],[29,500,1000],[30,1000,3000],[79,1000,3000],[80,3000,4000],[149,3000,4000],[150,4000,5000],[199,4000,5000]]){
+ const {template}=towerOpponent(floor);assert(combatPower(template.stats)>=low && combatPower(template.stats)<=high);
+}
+Math.random=()=>0;
+EVENTS.towerCapTest={weight:1,enemy:'goblin'};
+player.stats.hp=10;player.stats.sp=10;player.stats.mp=10;player.stats.str=1;player.stats.wis=1;player.stats.agi=1;player.stats.dex=1;player.stats.def=1;player.stats.cha=1;
+assert(!prepareRandomEvents().some(x=>x.id==='towerCapTest'));
+player.stats.str=500;
+assert(prepareRandomEvents().some(x=>x.id==='towerCapTest'));
+movePlayerToRegion(TOWER_CITY);player.location='guild';currentEvent='guildHall';testSetMoney(100);
+towerExam();assert.equal(player.gold,0);assert.equal(battle.towerMode,'exam');
+const examiner=battle.actors[1];
+damagePart(examiner,'leftArm',999999);assert.equal(examiner.body.parts.leftArm.hp,1);
+damagePart(examiner,'torso',999999);assert(battleResult());assert(player.importantItems.towerPermit);
+enterFacility('fallenTower');assert.equal(currentEvent,'towerGate');
+openTower();assert.equal(currentEvent,'towerFloor');
+player.tower.room='fight';player.tower.steps=9;startTowerFloor();assert.equal(battle.towerMode,'floor');
+let [hero,foe]=battle.actors;
+assert.equal(towerAdjustedDamage(hero,foe,ARTS.basic,'torso',100),0);
+foe.ap=100;towerEnemyTurn(foe);hero.guarding=true;
+foe.ap=100;towerEnemyTurn(foe);assert(foe.towerOpening);
+damagePart(foe,'torso',999999);assert(battleResult());assert.equal(player.tower.cleared,1);
+pendingLoot=[];player.tower.cleared=200;arrive('towerCeiling');claimTowerTeachings();
+assert(player.knownMagic.includes('towerStop') && player.knownMagic.includes('towerCurse'));
+assert(player.knownArts.includes('towerFinish_unarmed'));
+startBattle('bestiary_89');[hero,foe]=battle.actors;foe.towerOpening=true;
+assert.equal(towerAdjustedDamage(hero,foe,ARTS.towerFinish_unarmed,'torso',100),0);
+applyTowerSpell(hero,'towerStop');applyTowerSpell(hero,'towerCurse');hero.current.mp=1000;towerTimeRound();
+assert.equal(hero.current.mp,600);assert(towerFrozen(foe));
+assert(towerAdjustedDamage(hero,foe,ARTS.towerFinish_unarmed,'torso',100,true)>=foe.body.parts.torso.hp);
+battle.bodyTargets={[foe.id]:'torso'};hero.ap=artAPCost(ARTS.towerFinish_unarmed);hero.current.sp=100;
+assert.notEqual(doAction(hero,foe,'art','towerFinish_unarmed'),false);
+assert.equal(foe.current.hp,0);
+`);
+console.log('PASS: power cap, floor bands, nonlethal permit exam, tower entry, guarded opening, and combined apex finish');
+
+create().run(`
+draft=newTestDraft();commitCharacter();showGame();movePlayerToRegion(TOWER_CITY);
+player.location='fallenTower';addImportant('towerPermit');
+player.tower.steps=4;openTower();startTowerFloor();
+assert.equal(player.tower.room,'map');
+const find=label=>{const walk=node=>node.textContent===label&&node.events?.click?node:node.children?.map(walk).find(Boolean);return walk($('choices'));};
+find('마탑 지도 챙기기').fire('click');
+assert(player.importantItems.towerMap);
+assert.equal(player.tower.steps,5);assert.equal(player.tower.routes.length,3);
+const routes=JSON.stringify(player.tower.routes);
+loadGameSave(JSON.stringify(createGameSave()));assert.equal(JSON.stringify(player.tower.routes),routes);
+player.tower.routes=['experiment','rest','fight'];startTowerFloor(0);
+const oldMP=player.stats.mp,oldHP=player.stats.hp;
+Math.random=()=>0;find('체력 10을 마나로 바꾸기').fire('click');
+assert.equal(player.stats.hp,oldHP-10);assert.equal(player.stats.mp,oldMP);
+player.tower.routes=['experiment','rest','fight'];startTowerFloor(0);
+Math.random=()=>.5;find('체력 10을 마나로 바꾸기').fire('click');
+assert.equal(player.stats.hp,oldHP-20);assert.equal(player.stats.mp,oldMP+10);
+const power=combatPower(),strong=combatPower(towerOpponent(1,true).template.stats);
+assert(strong>=power*1.1 && strong<=power*1.5);
+player.tower.steps=9;player.tower.routes=['loot','rest','fight'];startTowerFloor(0);
+find('상자 열기').fire('click');assert.equal(player.tower.cleared,1);assert.equal(player.tower.steps,0);
+assert.equal(pendingLoot.length,1);
+const id=pendingLoot[0];claimLoot(id);assert(player.tower.foundGoods.includes(id));
+assert.equal(currentEvent,'towerFloor');
+`);
+console.log('PASS: tower exploration routes persist; map discovery, experiment outcomes, relative encounter scaling and ten-step floor transitions');
