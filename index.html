@@ -151,7 +151,7 @@
     <script src="ui/components.js" defer>
     </script>
     <script src="ui/status-message.js" defer></script>
-    <script src="ui/library-intro.js?v=book-spread2-20261203" defer></script>
+    <script src="ui/library-intro.js?v=book-mirror-20261203" defer></script>
     <script src="systems/creation-preset.js" defer></script>
     <script src="ui/creation.js" defer>
     </script>
@@ -178,22 +178,22 @@
     <script src="shared/face-rig.js" defer></script>
     <script src="systems/nutrition-language.js" defer></script>
     <script src="systems/event-approaches.js" defer></script>
-    <script src="ui/player-portrait.js?v=book-spread2-20261203" defer></script>
+    <script src="ui/player-portrait.js?v=book-mirror-20261203" defer></script>
     <script src="shared/music-player.js" defer></script>
     <script src="systems/music.js" defer></script>
     <script src="systems/shop-theft-traits.js" defer></script>
     <script src="assets/title-calendar-images.js?v=title-ui-20261201" defer></script>
     <script src="ui/title-calendar.js?v=title-ui-20261201" defer></script>
     <script src="systems/evolution.js"></script>
-    <script src="ui/pixel-panels.js?v=book-spread2-20261203" defer></script>
-    <script src="ui/creator-book.js?v=book-spread2-20261203" defer></script>
+    <script src="ui/pixel-panels.js?v=book-mirror-20261203" defer></script>
+    <script src="ui/creator-book.js?v=book-mirror-20261203" defer></script>
 <script src="script.js" defer>
     </script>
-  <link rel="stylesheet" href="theme-parchment.css?v=book-spread2-20261203">
+  <link rel="stylesheet" href="theme-parchment.css?v=book-mirror-20261203">
   <link rel="stylesheet" href="ui/simple-cooking.css">
-  <link rel="stylesheet" href="ui/title-calendar.css?v=book-spread2-20261203">
-  <link rel="stylesheet" href="ui/intro-layout.css?v=book-spread2-20261203">
-  <link rel="stylesheet" href="ui/creator-book.css?v=book-spread2-20261203">
+  <link rel="stylesheet" href="ui/title-calendar.css?v=book-mirror-20261203">
+  <link rel="stylesheet" href="ui/intro-layout.css?v=book-mirror-20261203">
+  <link rel="stylesheet" href="ui/creator-book.css?v=book-mirror-20261203">
 </head>
   <body>
     <div id="world-backdrop" class="landscape" aria-hidden="true">
@@ -347,7 +347,7 @@
           <div class="creation-book-presets"><button id="creation-preset-edit" type="button">종족 / 외모</button><button id="creation-preset-save" type="button">저장</button><button id="creation-preset-load" type="button">불러오기</button><span id="creation-preset-status" role="status"></span></div>
           <div><span id="creation-warning" role="status"></span><button id="create-button" type="button">시작</button></div>
         </div>
-        <div id="creator-book" aria-label="캐릭터 설정 책"><div id="creator-book-portrait" class="player-face" aria-label="외모 미리보기"></div>
+        <div class="creator-book-workspace"><aside id="creator-mirror" aria-label="외형 거울"><img class="creator-mirror-frame" src="assets/mirror.png" alt=""><div id="creator-book-portrait" class="player-face" aria-label="외모 미리보기"></div></aside><div class="creator-book-holder"><div id="creator-book" aria-label="캐릭터 설정 책">
           <img class="creator-book-art" src="assets/bock.webp" alt="">
           <svg class="book-alpha-filter" width="0" height="0" aria-hidden="true"><defs><filter id="book-opaque-alpha" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncA type="linear" slope="255"/></feComponentTransfer></filter></defs></svg>
           <nav id="creator-book-marks" aria-label="책갈피"></nav>
@@ -356,6 +356,7 @@
           <span id="creator-book-counter" aria-live="polite"></span>
           <button id="creator-book-next" type="button" aria-label="다음 페이지">다음</button>
         </div>
+        </div></div>
         <dialog id="creator-book-detail"><button id="creator-book-detail-close" type="button">닫기</button><div id="creator-book-detail-content"></div></dialog>
         <div id="creator-book-source" hidden>
         <h2 id="creator-traits-title" tabindex="-1" hidden>세 번째 장  /  특성</h2>

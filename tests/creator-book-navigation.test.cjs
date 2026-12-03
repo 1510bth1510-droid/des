@@ -16,9 +16,11 @@ g.run(`
  assert(CreatorBook.state.chapters[0].some(p=>p.topic==='외모'));
  assert.equal(CreatorBook.state.chapters[5].length,2);
  assert.equal($('creator-book-prev').disabled,true);
- const gender=$('creator-book-grid').children[1].children.find(n=>n.tagName==='LABEL').children.find(n=>n.tagName==='SELECT');
- gender.value='남성';gender.fire('change');assert.equal(draft.gender,'남성');
- const pictures=$('creator-book-grid').children[1].children.find(n=>n.className==='book-gender-options');assert.equal(pictures.children.length,2);pictures.children[1].fire('click');assert.equal(draft.gender,'여성');
+ const male=$('creator-book-grid').children[0],female=$('creator-book-grid').children[1];
+ assert(male.className.includes('book-gender-card'));assert(female.className.includes('book-gender-card'));
+ male.children.find(n=>n.tagName==='BUTTON').fire('click');assert.equal(draft.gender,'남성');
+ $('creator-book-grid').children[1].children.find(n=>n.tagName==='BUTTON').fire('click');assert.equal(draft.gender,'여성');
+ assert.equal($('creator-mirror').hidden,false);
  for(let i=0;i<12;i++){const slot=$('creator-book-grid').children[i];assert.equal(slot.style.gridColumn,String(Math.floor(i/6)*3+i%2+1));assert.equal(slot.style.gridRow,String(Math.floor(i%6/2)+1));}
  assert.equal(CreatorBook.state.mark,0);assert.equal(CreatorBook.state.pages[0],0);
 

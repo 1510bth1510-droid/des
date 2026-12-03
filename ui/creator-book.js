@@ -65,11 +65,12 @@ const CreatorBook=(()=>{
   const card=(title,...nodes)=>{const box=document.createElement('article');box.className='trait-card book-setting-card';const h=document.createElement('h4');h.textContent=title;box.append(h,...nodes);return box;};
   const input=(title,type,value,min,max,change)=>{const label=document.createElement('label'),control=document.createElement('input');label.textContent=title;control.type=type;control.value=value;if(min!==undefined)control.min=min;if(max!==undefined)control.max=max;control.setAttribute('aria-label',title);control.addEventListener('change',()=>change(control.value));label.append(control);return label;};
   const name=input('이름','text',draft.name,undefined,undefined,v=>{draft.name=v.slice(0,20);renderCreator();});
-  const gender=fieldSelect('성별',draft.gender,['여성','남성'],v=>{draft.gender=v;renderCreator();});
-  const genderPictures=document.createElement('div');genderPictures.className='book-gender-options';
-  for(const [value,file]of [['남성','male'],['여성','female']]){const option=button(value,()=>{draft.gender=value;renderCreator();});option.className='book-gender-option';option.setAttribute('aria-pressed',String(draft.gender===value));const image=document.createElement('img');image.src='assets/gender-'+file+'.png';image.alt=value;image.width=64;image.height=64;option.append(image);genderPictures.append(option);}
-  const preview=document.createElement('div');preview.className='player-face book-character-preview';state.preview=preview;
-  const base=batch([card('이름',name),card('성별',gender,genderPictures),card('모습',preview)],'성별 / 이름');
+  const genders=[['남성','male'],['여성','female']].map(([value,file])=>{
+   const image=document.createElement('img');image.src='assets/gender-'+file+'.png';image.alt=value;image.width=64;image.height=64;image.className='book-gender-image';
+   const choose=button(value,()=>{draft.gender=value;renderCreator();});choose.setAttribute('aria-pressed',String(draft.gender===value));choose.setAttribute('aria-label',value+' 선택');
+   const option=card(value,image,choose);option.className+=' book-gender-card';option.dataset.selected=String(draft.gender===value);return option;
+  });
+  const base=batch([...genders,card('이름',name)],'성별 / 이름');
   const raceEntries=Object.entries(RACES).filter(([,v])=>!v.raceType||v.raceType==='normal');
   const raceCards=[...$('race-options').children].map((n,i)=>card(raceEntries[i]?.[1].name||'종족',n,paragraph(raceEntries[i]?.[1].description||'','trait-description')));
   const info=raceInfo(draft);
@@ -81,7 +82,7 @@ const CreatorBook=(()=>{
   const accessories=[...$('portrait-options').children].filter(n=>n.tagName!=='P').map(n=>card(n.querySelector?.('legend')?.textContent||'외모',n));
   return [...base,...batch(raceCards,'종족 / 복수 선택 시 혼혈'),...batch(measures,'아종 / 키 / 나이 / 시작 지역'),...batch(appearance,'외모'),...batch([...expression,...accessories],'표정 / 장식')];
  }
- function syncPreview(){if(!draft)return;if(state.preview)paintPortrait(state.preview,draft,portraitPreview,false,draftStats().up);paintPortrait($('creator-book-portrait'),draft,portraitPreview,false,draftStats().up);}
+ function syncPreview(){if(!draft)return;paintPortrait($('creator-book-portrait'),draft,portraitPreview,false,draftStats().up);}
  function openIdentity(){state.mark=0;state.pages[0]=0;}
  function rebuild(){
   if(typeof document.querySelector!=='function'||$('creator-other-pages').hidden)return;
@@ -103,7 +104,7 @@ const CreatorBook=(()=>{
   const pages=state.chapters[state.mark]||[];state.pages[state.mark]=Math.max(0,Math.min(state.pages[state.mark],pages.length-1));
   const index=state.pages[state.mark],page=pages[index]||{topic:'',items:[]};
   $('creator-book-title').textContent=labels[state.mark];
-  $('creator-book-portrait').hidden=state.mark!==0;
+  $('creator-mirror').hidden=false;
   $('creator-book-note').textContent=page.topic+(state.mark===5?' / 가방 '+inventoryCount(startingBag())+'/'+startingCapacity()+'칸':'');
   const cards=page.items.map(e=>e.card);
   for(const card of cards){if(!card.dataset.bookDetail){card.dataset.bookDetail='true';const heading=card.querySelector('h4');if(heading){heading.tabIndex=0;heading.setAttribute('role','button');heading.title='전체 설명';heading.addEventListener('click',()=>detail(card));heading.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();detail(card);}});}}}
