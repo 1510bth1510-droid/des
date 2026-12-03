@@ -44,6 +44,7 @@ try { showAttackFormula=localStorage.getItem(ATTACK_FORMULA_KEY)==='on'; } catch
 function renderSettings() {
   const root = $('settings-content');
   root.replaceChildren();
+  if(typeof InterfaceLayout!=='undefined')InterfaceLayout.renderSettingsButton(root);
   renderMusicSettings(root);
   if(typeof TitleCalendar!=='undefined')TitleCalendar.renderSettings(root);
   const formulas=button("공격 미리보기 계산식 / "+(showAttackFormula?'켜짐':'꺼짐'),()=>{

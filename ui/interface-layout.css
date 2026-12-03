@@ -1,0 +1,17 @@
+body #interface-layout-editor{position:fixed;inset:0;z-index:2147483000;pointer-events:none;font-size:14px;}
+body #interface-layout-editor .layout-shield{position:absolute;inset:0;pointer-events:auto;background:transparent!important;}
+body #interface-layout-editor .layout-box{position:fixed;border:2px dashed #d6a842;box-sizing:border-box;pointer-events:auto;cursor:move;touch-action:none;background:transparent!important;}
+body #interface-layout-editor .layout-box[hidden]{display:none!important;}
+body #interface-layout-editor .layout-box[data-selected=true]{border:3px solid #c14828;}
+body #interface-layout-editor .layout-box>span:first-child{position:absolute;left:-2px;top:-24px;background:#fff0c9!important;color:#111!important;padding:1px 6px;font:13px/20px sans-serif;white-space:nowrap;}
+body #interface-layout-editor .layout-resize{position:absolute;right:-7px;bottom:-7px;width:18px;height:18px;background:#c14828!important;border:2px solid #fff;cursor:nwse-resize;}
+body #interface-layout-editor .layout-tools{position:fixed;bottom:12px;left:12px;width:min(320px,calc(100vw - 24px));max-height:70vh;overflow:auto;padding:14px;background:#f5ecd5!important;color:#111!important;border:2px solid #725d32;pointer-events:auto;z-index:5;box-sizing:border-box;}
+body #interface-layout-editor .layout-tools h2{font-size:18px;margin:0 0 8px;}
+body #interface-layout-editor .layout-tools p{font:13px/1.6 sans-serif;margin:8px 0;}
+body #interface-layout-editor .layout-tools select{width:100%;font:14px sans-serif;padding:6px;}
+body #interface-layout-editor .layout-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0;}
+body #interface-layout-editor .layout-fields label{display:grid;font:13px sans-serif;gap:3px;}
+body #interface-layout-editor .layout-fields input{width:100%;min-width:0;box-sizing:border-box;padding:5px;font:14px sans-serif;}
+body #interface-layout-editor .layout-actions{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;}
+body #interface-layout-editor button{font:13px/1.5 sans-serif;padding:6px;min-height:30px;}
+body #interface-layout-editor .layout-tools.folded>:not(h2):not(:last-child){display:none!important;}
