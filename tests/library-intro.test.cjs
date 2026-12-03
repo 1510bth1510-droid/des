@@ -61,21 +61,15 @@ create().run(`
   chooseLibrary(1);
   assert(el('library-scene-text').textContent.includes('출발할 곳의 말'));
   chooseLibrary(1);
-  assert.equal(el('library-scene-title').textContent,'첫 번째 장 / 성별');
-  chooseLibrary(1);
-  assert.equal(libraryScene,LIBRARY_RACE);
-  assert.equal(draft.gender,'남성');
-  assert(!draft.races.length);
-  assert(el('library-scene-choices').children[0].disabled);
-  chooseLibrary(0);assert.equal(libraryScene,LIBRARY_RACE);
-  assert(!el('creator-appearance-page').hidden && !el('creator-race-page').hidden);
+  assert.equal(libraryScene,10);assert.equal(el('creator-screen').dataset.book,'true');
+  assert(!draft.races.length);assert(el('create-button').disabled);
+  assert(el('creator-appearance-page').hidden && el('creator-race-page').hidden);
+  const gender=el('appearance-options').children[0].children[1];gender.value='남성';gender.fire('change');
   el('race-options').children.find(n=>n.textContent==='엘프').fire('click');
   el('height-input').value='175';el('height-input').fire('input');
-  assert.equal(libraryScene,LIBRARY_RACE);
-  assert(!el('creator-appearance-page').hidden && !el('creator-race-page').hidden);
+  assert.equal(libraryScene,10);
   const hair=el('appearance-options').children.find(n=>n.children[0].textContent==='머리스타일').children[1];
   hair.value='포니테일';hair.fire('change');
-  chooseLibrary(0);
   assert(!el('creator-other-pages').hidden && el('library-scene-choices').hidden);
   assert.equal(draft.hairStyle,'포니테일');assert.equal(draft.height,175);
   draft.orientation='opposite';commitCharacter();
@@ -95,7 +89,7 @@ create().run(`
   for(let i=0;i<3;i++)choices.children[0].fire('click');
   assert.equal(libraryScene,5);
   choices.children[0].fire('click');
-  assert.equal(libraryScene,7);
+  assert.equal(libraryScene,10);
 `);
 
 create(undefined,.99).run(`

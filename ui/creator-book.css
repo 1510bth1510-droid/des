@@ -1,0 +1,66 @@
+/* New nine-piece parchment. Image pixels are half the previous scale. */
+body #creator-layout > #creator-screen::before,body #creator-layout > #creator-screen::after,
+body #game-screen .story-panel::before,body #game-screen .story-panel::after {content:none!important;}
+body #creator-layout > #creator-screen > .pixel-paper-art,
+body #game-screen .story-panel > .pixel-paper-art {
+ display:block;position:absolute;inset:0;width:100%;height:100%;z-index:0;
+ pointer-events:none;image-rendering:pixelated;
+}
+body:has(#creator-screen:not([hidden])) #creator-layout > #creator-screen[data-stage][data-book="true"] {
+ background:none!important;padding:.5rem 0!important;min-height:0!important;
+}
+body #creator-layout > #creator-screen[data-book="true"] > .pixel-paper-art {display:none!important;}
+body #creator-screen[data-book="true"] #creator-header {padding:.25rem 1rem;margin:0;}
+body #creator-screen[data-book="true"] #creator-other-pages {display:block;}
+#creator-book-source[hidden] {display:none!important;}
+.creation-book-toolbar {display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:.25rem 0;}
+.creation-book-presets {display:flex;align-items:center;gap:.4rem;}
+.creation-book-toolbar button {padding:.4rem .8rem;min-height:2rem;}
+#creation-warning {font-size:.8rem;margin-right:.6rem;}
+#creation-preset-status {font-size:.75rem;}
+#creator-book {--book-scale:6;position:relative;isolation:isolate;width:calc(var(--book-scale) * 128px);height:calc(var(--book-scale) * 98px);max-width:100%;margin:0 auto;}
+#creator-book .creator-book-art {position:absolute;left:0;top:calc(var(--book-scale) * -30px);width:100%;height:auto;pointer-events:none;image-rendering:pixelated;z-index:0;}
+#creator-book #creator-book-turn {z-index:5;}
+#creator-book-marks {position:absolute;inset:0;z-index:6;pointer-events:none;}
+body #creator-book-marks .creator-book-mark {position:absolute;pointer-events:auto;height:calc(var(--book-scale) * 7px);padding:0;border:0;background:none!important;box-shadow:none!important;overflow:hidden;image-rendering:pixelated;}
+#creator-book-marks .creator-book-mark img {position:absolute;top:calc(var(--book-scale) * -31px);width:calc(var(--book-scale) * 128px);max-width:none;height:auto;image-rendering:pixelated;}
+#creator-book-marks .creator-book-mark[aria-pressed="true"] {filter:brightness(1.15);}
+.creator-book-page {position:absolute;inset:calc(var(--book-scale) * 12px) calc(var(--book-scale) * 6px) calc(var(--book-scale) * 11px);display:flex;flex-direction:column;gap:.25rem;}
+body #creator-book-title {font-size:1rem;text-align:center;margin:0;line-height:1.3;}
+#creator-book-note {font-size:.75rem;text-align:center;line-height:1.3;margin:0 0 .4rem;}
+body #creator-book-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:.7rem;flex:1;min-height:0;}
+body #creator-book-grid .trait-card {padding:.65rem;gap:.35rem;min-width:0;min-height:0;margin:0;overflow:hidden;display:flex;flex-direction:column;background:#e9dfc4ed!important;border:1px solid #9d8b6555;box-shadow:none!important;}
+body #creator-book-grid .trait-card h4 {font-size:.9rem;line-height:1.4;margin:0;cursor:pointer;}
+body #creator-book-grid .trait-card :is(p,.trait-description,.trait-effect-list) {font-size:.75rem;line-height:1.5;margin:.1rem 0;}
+body #creator-book-grid .trait-card .trait-description {min-height:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;}
+body #creator-book-grid .trait-card > button {margin-top:auto;min-height:1.8rem;padding:.25rem .5rem;font-size:.8rem;white-space:normal;}
+body #creator-book-grid .book-simple-option > button {margin:auto 0;flex:1;}
+body #creator-book-prev,body #creator-book-next {position:absolute;bottom:calc(var(--book-scale) * 2px);z-index:4;min-height:2rem;padding:.25rem 1rem;}
+#creator-book-prev {left:calc(var(--book-scale) * 5px);}
+#creator-book-next {right:calc(var(--book-scale) * 5px);}
+#creator-book-counter {position:absolute;bottom:calc(var(--book-scale) * 3px);left:45%;width:10%;text-align:center;font-size:.8rem;}
+#creator-book-detail {width:min(40rem,92vw);max-height:85svh;overflow:auto;}
+#creator-book-detail-content .trait-card {border:0;box-shadow:none!important;}
+#creator-book-detail-content .trait-description {display:block;overflow:visible;}
+@media(max-width:700px){.creation-book-toolbar{flex-wrap:wrap;gap:.3rem;}body #creator-book-grid .trait-card{padding:.3rem;gap:.15rem;}body #creator-book-grid .trait-card h4{font-size:.7rem;}body #creator-book-grid .trait-card :is(p,.trait-description,.trait-effect-list){font-size:.65rem;}body #creator-book-title{font-size:.8rem;}}
+body #creator-book-grid .trait-card > .trait-category {display:none;}
+body #creator-book-grid .trait-card .trait-description {max-height:9em;flex-shrink:1;}
+body #creator-book-grid .trait-card > :is(.trait-lore,.help-text) {display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+body #creator-book-grid .trait-card > button {flex-shrink:0;}
+
+/* Put all narrative text above the decorative sheet, including static old layouts. */
+body #creator-layout > #creator-screen > .pixel-paper-art,
+body #game-screen .story-panel > .pixel-paper-art {z-index:-1!important;shape-rendering:crispEdges;}
+body #creator-layout #creator-screen #library-story {position:relative!important;z-index:2!important;}
+body #creator-layout #creator-screen #library-scene-text {display:block!important;visibility:visible!important;opacity:1!important;color:#111!important;}
+body #creator-screen[data-book="true"] #creator-intro {display:none!important;}
+body #creator-book-grid .book-setting-card {overflow:hidden;}
+body #creator-book-grid .book-setting-card :is(input,select) {max-width:100%;width:100%;font:inherit;}
+body #creator-book-grid .book-setting-card fieldset {min-width:0;overflow:auto;max-height:100%;font-size:.75rem;}
+body #creator-book-grid .book-setting-card > :is(label,fieldset,.custom-portrait-controls) {margin:0;flex:1;min-height:0;}
+body #creator-book-grid .book-character-preview {width:128px;height:128px;max-width:100%;margin:auto;flex-shrink:0;}
+body #creator-book-grid .book-setting-card h4 {cursor:default;}
+
+body #creator-book-portrait {position:absolute;right:calc(var(--book-scale) * 5px);top:0;width:calc(var(--book-scale) * 10px);height:calc(var(--book-scale) * 10px);margin:0;z-index:7;pointer-events:none;}
+
+@media(min-width:1881px){body #creator-layout:has(> #creator-screen[data-book="true"]) > #trait-summary-dock {left:calc(50% + var(--creator-book-width,1152px) / 2 + 1rem);}}

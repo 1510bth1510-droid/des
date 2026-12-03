@@ -1,7 +1,7 @@
 const {create,assert}=require('./harness.cjs');
 const data=require('../data/content.json');
 for(const stage of [0,2,3,4,5,6,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28])create().run(`
- showCreator();openLibraryScene(${stage});assert(!$('library-skip-controls').hidden);$('library-skip').fire('click');assert.equal(libraryScene,8);assert(!$('creator-appearance-page').hidden);assert(!$('creator-race-page').hidden);assert(!$('creator-points').hidden);assert($('library-skip-controls').hidden);assert.equal(draft.races.length,0);assert($('library-scene-choices').children[0].disabled);assert($('appearance-options').children.some(x=>x.children[0].textContent==='성별'));assert(!hasRun);
+ showCreator();openLibraryScene(${stage});assert(!$('library-skip-controls').hidden);$('library-skip').fire('click');assert.equal(libraryScene,10);assert($('creator-appearance-page').hidden);assert($('creator-race-page').hidden);assert.equal($('creator-screen').dataset.book,'true');assert(!$('creator-points').hidden);assert($('library-skip-controls').hidden);assert.equal(draft.races.length,0);assert($('create-button').disabled);assert($('appearance-options').children.some(x=>x.children[0].textContent==='성별'));assert(!hasRun);
 `);
 const h=create();h.run(`
  showCreator();draft=newTestDraft();draft.races=['celestial','demon'];renderCreator();draft.skin='흰색';draft.eyes='빨강';draft.hair='흰색';draft.eyeShape='처진';draft.faceAccessoriesAuto=false;draft.faceAccessories=['acc_Tatoo'];
@@ -14,7 +14,7 @@ const h=create();h.run(`
  const before=JSON.stringify(draft);localStorage.setItem(CREATION_PRESET_KEY,'{');assert(!loadCreationPreset());assert.equal(JSON.stringify(draft),before);
  localStorage.setItem(CREATION_PRESET_KEY,JSON.stringify({version:1,draft:{...savedDraft,traits:['removedTrait']}}));assert(!loadCreationPreset());assert.equal(JSON.stringify(draft),before);
  localStorage.setItem(CREATION_PRESET_KEY,JSON.stringify({version:1,draft:{...savedDraft,startItems:{...savedDraft.startItems,travelTent:true,blankNotebook:true,beastToothNecklace:true,wornDice:true,oldDebtBond:true}}}));assert(loadCreationPreset());assert(!validStartingPossessions());assert($('create-button').disabled);assert($('creation-preset-status').textContent.includes('용량 초과'));
- $('creation-preset-edit').fire('click');assert.equal(libraryScene,8);assert.equal(draft.skin,'흰색');
+ $('creation-preset-edit').fire('click');assert.equal(libraryScene,10);assert.equal(draft.skin,'흰색');
 `);
 create().run(`showCreator();openLibraryScene(10);meta.bank=10000;for(const id of Object.keys(RACES).filter(id=>!RACES[id].parentRace&&(!RACES[id].raceType||RACES[id].raceType==='normal'))){draft={...newTestDraft(),races:[id]};renderCreator();draft.cheekFur=false;draft.furryMuzzle=false;assert(saveCreationPreset(),id+': '+$('creation-preset-status').textContent);draft=newTestDraft();assert(loadCreationPreset(),id+': '+$('creation-preset-status').textContent);assert.equal(draft.races[0],id);assert.equal(draft.cheekFur,false);assert.equal(draft.furryMuzzle,false);}`);
 const fresh=create();fresh.context.raw=h.context.savedRaw;fresh.run(`showCreator();openLibraryScene(10);localStorage.setItem(CREATION_PRESET_KEY,raw);assert(loadCreationPreset());assert.equal(draft.name,'보관검사');`);

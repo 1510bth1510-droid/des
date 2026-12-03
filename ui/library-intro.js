@@ -44,7 +44,7 @@ function skipLibraryIntro(){
  openLibraryScene(LIBRARY_RACE);
 }
 function openLibraryScene(index) {
-  if(index===9)index=LIBRARY_RACE;
+  if(index>=LIBRARY_GENDER&&index<=10){index=10;CreatorBook.openIdentity();}
   introShakeTargets=[];
   libraryScene=index;
   const scene=LIBRARY_SCENES[index];
@@ -66,6 +66,8 @@ function openLibraryScene(index) {
     return;
   }
   if (!scene) {
+    $('library-scene-choices').replaceChildren();
+    renderCreator();
     const traitsTitle=$('creator-title');
     traitsTitle.focus({preventScroll:true});
     traitsTitle.scrollIntoView?.({block:'start'});
@@ -110,7 +112,7 @@ function renderLibraryCreatorStage() {
   $('trait-summary-dock').hidden=!!scene||falling;
   $('creator-screen').dataset.stage=configuring?'configure':staged?'intro':'free';
   $('library-skip-controls').hidden=!staged||configuring;
-  $('creator-title').textContent=libraryScene===LIBRARY_RACE?'두 번째 장':libraryScene>LIBRARY_RACE?'세 번째 장':'첫 번째 장';
+  $('creator-title').textContent=libraryScene===10?'새 삶':'도서관';
   $('library-scene-title').hidden=configuring;
   $('library-fall').hidden=!falling;
   const immersive=!!scene && !configuring;
@@ -119,11 +121,12 @@ function renderLibraryCreatorStage() {
   $('library-story').hidden=!scene;
   $("library-scene-choices").hidden=!scene;
   $('creator-intro').hidden=falling || !!scene;
-  $('creator-appearance-page').hidden=staged && libraryScene!==LIBRARY_APPEARANCE;
-  $('creator-race-page').hidden=staged && libraryScene!==LIBRARY_RACE;
+  $('creator-appearance-page').hidden=true;
+  $('creator-race-page').hidden=true;
   $('creator-other-pages').hidden=falling || !!scene;
+  $('creator-screen').dataset.book=String(!falling&&!scene);
   $('creator-name-field').hidden=falling || !!scene;
-  $('creator-points').hidden=staged&&(!configuring||libraryScene<LIBRARY_RACE);
+  $('creator-points').hidden=falling||!!scene;
   if (libraryScene===LIBRARY_RACE) {
     const next=$('library-scene-choices').children[0];
     if (next) next.disabled=!draft.races.length;

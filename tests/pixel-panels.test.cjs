@@ -2,7 +2,7 @@ const {create,assert,fs}=require('./harness.cjs');
 const g=create();
 for(const width of [192,320,450,767,1024,1152]){
  const m=g.run(`PixelPanels.paperMetrics(${width})`);
- assert.equal(m.size%64,0);assert(m.size<=width);assert.equal(m.size/64,m.scale);assert.equal(m.cap,16*m.scale);
+ assert.equal(m.size%64,0);assert(m.size<=width);assert.equal(m.size/64,m.scale);assert.equal(m.cap,8*m.scale);
 }
 for(const width of [144,256,320,900])for(const h of [32,56,64,101,320]){
  const m=g.run(`PixelPanels.choiceMetrics(${h},${width})`);
@@ -22,7 +22,7 @@ g.run(`
  assert.equal(choice.textContent,'선택지를 고른다.');
  assert.equal(choice.children.at(-1).children.length,3);
  assert.equal(creator.style['background-color'],'transparent');
- assert.equal(creator.style['background-image'],'url("assets/background_middle.webp")');
+ assert.equal(creator.style['background-image'],'none');
  assert.equal(layout.style['--creator-paper-width'],'1152px');
  // Toggling either dock changes neither the paper width nor its center.
  for(const columns of ['0px 1400px 0px','288px 1072px 0px','0px 1040px 320px']){

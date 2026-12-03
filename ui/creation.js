@@ -141,6 +141,7 @@ function renderCreator() {
     const selected=draft.traits.filter(id=>id.startsWith(prefix));
     const card=document.createElement('article');
     card.className='trait-card drawback'+(selected.length?' selected':'');
+    card.dataset.bodyGroup=prefix;
     const title=document.createElement('h4');
     title.textContent=label;
     card.append(paragraph('신체','trait-category'),title,paragraph(description),
@@ -159,6 +160,7 @@ function renderCreator() {
       shown.add(id);
       const selected = draft.traits.includes(id),
         card = document.createElement("article");
+      card.dataset.traitId=id;
       card.className = "trait-card" + (selected ? " selected" : "") + (t.cost < 0 ? " drawback" : "");
       const h = document.createElement("h4");
       h.textContent = `${t.name} / ${t.cost >= 0 ? "-" + t.cost : "+" + -t.cost}`;
@@ -210,6 +212,7 @@ function renderCreator() {
       if (card.textContent.includes(TRAITS.missing_tail.name) || card.textContent.includes(TRAITS.congenital_tail.name)) card.hidden = true;
     }
   }
+  renderCreatorBook();
 }
 function showCreator() {
   if (hasRun && !player.dead) {

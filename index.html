@@ -151,7 +151,7 @@
     <script src="ui/components.js" defer>
     </script>
     <script src="ui/status-message.js" defer></script>
-    <script src="ui/library-intro.js" defer></script>
+    <script src="ui/library-intro.js?v=book-fixes-20261203" defer></script>
     <script src="systems/creation-preset.js" defer></script>
     <script src="ui/creation.js" defer>
     </script>
@@ -178,20 +178,22 @@
     <script src="shared/face-rig.js" defer></script>
     <script src="systems/nutrition-language.js" defer></script>
     <script src="systems/event-approaches.js" defer></script>
-    <script src="ui/player-portrait.js" defer></script>
+    <script src="ui/player-portrait.js?v=book-fixes-20261203" defer></script>
     <script src="shared/music-player.js" defer></script>
     <script src="systems/music.js" defer></script>
     <script src="systems/shop-theft-traits.js" defer></script>
     <script src="assets/title-calendar-images.js?v=title-ui-20261201" defer></script>
     <script src="ui/title-calendar.js?v=title-ui-20261201" defer></script>
     <script src="systems/evolution.js"></script>
-    <script src="ui/pixel-panels.js" defer></script>
+    <script src="ui/pixel-panels.js?v=book-fixes-20261203" defer></script>
+    <script src="ui/creator-book.js?v=book-fixes-20261203" defer></script>
 <script src="script.js" defer>
     </script>
-  <link rel="stylesheet" href="theme-parchment.css?v=centered-paper-20261202">
+  <link rel="stylesheet" href="theme-parchment.css?v=book-fixes-20261203">
   <link rel="stylesheet" href="ui/simple-cooking.css">
-  <link rel="stylesheet" href="ui/title-calendar.css?v=centered-paper-20261202">
-  <link rel="stylesheet" href="ui/intro-layout.css?v=centered-paper-20261202">
+  <link rel="stylesheet" href="ui/title-calendar.css?v=book-fixes-20261203">
+  <link rel="stylesheet" href="ui/intro-layout.css?v=book-fixes-20261203">
+  <link rel="stylesheet" href="ui/creator-book.css?v=book-fixes-20261203">
 </head>
   <body>
     <div id="world-backdrop" class="landscape" aria-hidden="true">
@@ -341,8 +343,21 @@
         </section>
         <div id="library-scene-choices" class="choices library-scene-choices"></div>
         <div id="creator-other-pages">
-        <section class="panel creator-section"><h2>설정 보관</h2><div class="choices"><button id="creation-preset-edit" type="button" class="small-button">종족 / 외모</button><button id="creation-preset-save" title="기존 설정 덮어쓰기" type="button" class="small-button">저장</button><button id="creation-preset-load" type="button" class="small-button">불러오기</button></div><p id="creation-preset-status" role="status" class="help-text"></p></section>
-        
+        <div class="creation-book-toolbar">
+          <div class="creation-book-presets"><button id="creation-preset-edit" type="button">종족 / 외모</button><button id="creation-preset-save" type="button">저장</button><button id="creation-preset-load" type="button">불러오기</button><span id="creation-preset-status" role="status"></span></div>
+          <div><span id="creation-warning" role="status"></span><button id="create-button" type="button">시작</button></div>
+        </div>
+        <div id="creator-book" aria-label="캐릭터 설정 책"><div id="creator-book-portrait" class="player-face" aria-label="외모 미리보기"></div>
+          <img class="creator-book-art" src="assets/bock.webp" alt="">
+          <img id="creator-book-turn" class="creator-book-art" alt="" hidden>
+          <nav id="creator-book-marks" aria-label="책갈피"></nav>
+          <div class="creator-book-page"><h2 id="creator-book-title"></h2><p id="creator-book-note"></p><div id="creator-book-grid"></div></div>
+          <button id="creator-book-prev" type="button" aria-label="이전 페이지">이전</button>
+          <span id="creator-book-counter" aria-live="polite"></span>
+          <button id="creator-book-next" type="button" aria-label="다음 페이지">다음</button>
+        </div>
+        <dialog id="creator-book-detail"><button id="creator-book-detail-close" type="button">닫기</button><div id="creator-book-detail-content"></div></dialog>
+        <div id="creator-book-source" hidden>
         <h2 id="creator-traits-title" tabindex="-1" hidden>세 번째 장  /  특성</h2>
         <section class="panel creator-section">
           <h2>출신 배경</h2>
@@ -392,18 +407,8 @@
           </div>
         </section>
         <section id="starting-items-section" class="panel creator-section"><h2>시작 물품</h2><div id="starting-possessions"></div></section>
-        <section class="panel creator-section">
-          <h2>
-            최종 확인
-          </h2>
-          <p id="creation-stats" class="help-text">
-          </p>
-          <p id="creation-warning" class="help-text" role="status">
-          </p>
-          <button id="create-button" class="button button-primary" type="button">
-            시작
-          </button>
-        </section>
+        <p id="creation-stats" hidden></p>
+        </div>
         </div>
       </section>
         <aside id="trait-summary-dock" hidden><div id="trait-summary" class="panel trait-summary" aria-live="polite"></div></aside>
