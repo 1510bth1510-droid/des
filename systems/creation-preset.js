@@ -17,6 +17,8 @@ function creationPresetDraft(value){
  if(!COLORS.includes(next.hair)||!COLORS.includes(next.eyes)||!appearanceChoices('skinColors').includes(next.skin)||!appearanceChoices('hairStyles').includes(next.hairStyle)||!appearanceChoices('pupils').includes(next.pupil)||!Object.hasOwn(FaceRig.eyes,next.eyeShape))throw Error('현재 버전에 없는 외모가 들어 있습니다.');
  if(value.startingRegion!==null&&!has(REGIONS,value.startingRegion))throw Error('현재 버전에 없는 출발 지역입니다.');
  next.startingRegion=value.startingRegion;
+ next.subraceSelections={};for(const [parent,ids]of Object.entries(value.subraceSelections||{})){if(!has(RACES,parent)||!Array.isArray(ids)||ids.some(id=>!has(RACES,id)||RACES[id].parentRace!==parent))throw Error('아종 혼혈 설정이 올바르지 않습니다.');next.subraceSelections[parent]=[...new Set(ids)];}
+ next.appearanceCategories=Array.isArray(value.appearanceCategories)?value.appearanceCategories.filter(id=>['hair','eyes','skin','ear','horn','tattoo','scale','fur','wings'].includes(id)):undefined;
  next.subraces={};
  if(!value.subraces||typeof value.subraces!=='object'||Array.isArray(value.subraces))throw Error('아종 설정이 올바르지 않습니다.');
  for(const [parent,id]of Object.entries(value.subraces)){if(!has(RACES,parent)||!has(RACES,id)||RACES[id].parentRace!==parent)throw Error('현재 버전에 없는 아종입니다.');next.subraces[parent]=id;}
@@ -29,6 +31,7 @@ function creationPresetDraft(value){
  for(const key of ['cheekFur','furryMuzzle'])if(value[key]!==undefined){if(typeof value[key]!=='boolean')throw Error('털과 주둥이 설정이 올바르지 않습니다.');next[key]=value[key];}
  if(value.faceAccessories!==undefined){if(!Array.isArray(value.faceAccessories)||value.faceAccessories.length>100||value.faceAccessories.some(v=>typeof v!=='string'||!FaceRig.allowedAccessories(next).includes(v)))throw Error('현재 혈통에 맞지 않는 외모 장식입니다.');next.faceAccessories=[...new Set(value.faceAccessories)];}
  if(value.customPortrait!==undefined){if(!validCustomPortrait(value.customPortrait))throw Error('초상 이미지가 올바르지 않습니다.');next.customPortrait=value.customPortrait;}
+ if(value.faceWings!==undefined){if(!Array.isArray(value.faceWings)||value.faceWings.some(id=>!['angel','demon','eagle'].includes(id)))throw Error('날개 설정이 올바르지 않습니다.');next.faceWings=[...new Set(value.faceWings)];}
  next.wingColors={};
  for(const [id,color]of Object.entries(value.wingColors||{})){if(!['angel','demon','eagle'].includes(id)||!['검정','흰색','갈색'].includes(color))throw Error('날개 색상이 올바르지 않습니다.');next.wingColors[id]=color;}
  for(const id of next.traits){const t=TRAITS[id];if(!t.requires.every(x=>next.traits.includes(x))||t.excludes.some(x=>next.traits.includes(x)))throw Error('선행 조건이나 충돌하는 특성을 다시 확인해야 합니다.');}

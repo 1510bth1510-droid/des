@@ -20,10 +20,10 @@ const FaceRig=(()=>{
  const horns={'갈라진 뿔':'Horn1','감긴 뿔':'Horn2','짧은 뿔':'Horn3','곧은 뿔':'Hron4','작은 뿔':'Hron5'};
  const conflicts={"acc_Ear2": ["acc_Horn1", "acc_Hron4", "acc_Ear3", "acc_Ear4", "acc_Ear2-1", "acc_Ear1", "acc_Horn2", "acc_Tattoo1", "acc_Horn3", "acc_Scale2"], "acc_Horn1": ["acc_Ear2", "acc_Hron4", "acc_Ear3", "acc_Ear4", "acc_Ear2-1", "acc_Ear1", "acc_Horn2", "acc_Tattoo1", "acc_Horn3", "acc_Scale2"], "acc_Ear": ["acc_EarLong"], "acc_Hron4": ["acc_Ear2", "acc_Horn1", "acc_Ear3", "acc_Ear4", "acc_Ear2-1", "acc_Horn2", "acc_Horn3"], "acc_Scale1": ["acc_Tattoo5"], "acc_Ear3": ["acc_Ear2", "acc_Horn1", "acc_Hron4", "acc_Ear4", "acc_Ear2-1", "acc_Ear1", "acc_Horn2", "acc_Tattoo1", "acc_Scale2"], "acc_Ear4": ["acc_Ear2", "acc_Horn1", "acc_Hron4", "acc_Ear3", "acc_Ear1", "acc_Horn2", "acc_Tattoo1", "acc_Scale2"], "acc_Ear2-1": ["acc_Ear2", "acc_Horn1", "acc_Hron4", "acc_Ear3", "acc_Ear1", "acc_Horn2", "acc_Horn3"], "acc_Ear1": ["acc_Ear2", "acc_Horn1", "acc_Ear3", "acc_Ear4", "acc_Ear2-1", "acc_Horn2", "acc_Tattoo1", "acc_Scale2"], "acc_Hron5": ["acc_Tattoo3", "acc_Scale2"], "acc_Tattoo2": ["acc_Horn2", "acc_Horn3", "acc_Scale2"], "acc_Horn2": ["acc_Ear2", "acc_Horn1", "acc_Hron4", "acc_Ear3", "acc_Ear4", "acc_Ear2-1", "acc_Ear1", "acc_Tattoo2", "acc_Tattoo1", "acc_EarLong", "acc_Horn3", "acc_Scale2"], "acc_Tattoo1": ["acc_Ear2", "acc_Horn1", "acc_Ear3", "acc_Ear4", "acc_Ear1", "acc_Horn2", "acc_Horn3", "acc_Scale2"], "acc_Tattoo5": ["acc_Scale1"], "acc_Tattoo3": ["acc_Hron5", "acc_Scale2"], "acc_EarLong": ["acc_Ear", "acc_Horn2"], "acc_Horn3": ["acc_Ear2", "acc_Horn1", "acc_Hron4", "acc_Ear2-1", "acc_Tattoo2", "acc_Horn2", "acc_Tattoo1", "acc_Scale2"], "acc_Scale2": ["acc_Ear2", "acc_Horn1", "acc_Ear3", "acc_Ear4", "acc_Ear1", "acc_Hron5", "acc_Tattoo2", "acc_Horn2", "acc_Tattoo1", "acc_Tattoo3", "acc_Horn3", "acc_Scale3", "acc_Tattoo4"], "acc_Scale3": ["acc_Scale2", "acc_Tattoo4"], "acc_Tattoo4": ["acc_Scale2", "acc_Scale3"]};
  const accessoryGroups={ear:ears,horn:horns,tattoo:Object.fromEntries(options.tattoo.slice(1).map((n,i)=>[n,"Tattoo"+(i+1)])),scale:{"목 비늘":"Scale1","얼굴 비늘":"Scale2","볼 비늘":"Scale3"}};
- function validAccessories(ids){const out=[];for(const id of ids||[])if(conflicts[id]&&!out.includes(id)&&!out.some(x=>conflicts[id].includes(x)))out.push(id);return out;}
+ function validAccessories(ids){return [...new Set(ids||[])].filter(id=>Object.hasOwn(conflicts,id));}
  // Profiles are resolved from actual ancestry, not display names.
  function phenotype(a={}){
-  const rs=a.races?.length?a.races:['human'],ids=[...rs,...rs.map(root=>a.subraces?.[root]).filter(id=>typeof id==='string'),a.subrace||''];
+  const rs=a.races?.length?a.races:['human'],ids=[...rs,...rs.flatMap(root=>a.subraceSelections?.[root]||[a.subraces?.[root]]).filter(id=>typeof id==='string'),a.subrace||''];
   const has=id=>ids.includes(id), animal=(ids.find(x=>/^(beast|demihuman)_/.test(x))||'').split('_')[1]||((has('beast')||has('demihuman'))?({'고양이':'cat','묘족':'cat','늑대':'wolf','말':'horse','여우':'fox','호랑이':'tiger','독수리':'eagle','뱀':'snake','상어':'shark','곰':'bear','개구리':'frog','사슴':'deer'}[a.beast]||'cat'):'');
   const full=has('beast')||ids.some(x=>x.startsWith('beast_')), demi=has('demihuman')||ids.some(x=>x.startsWith('demihuman_'));
   const fur=['cat','wolf','horse','fox','tiger','bear','deer'].includes(animal)&&(full||demi);
@@ -32,12 +32,12 @@ const FaceRig=(()=>{
   const skin=has('celestial')?'흰색':has('demon')?'검정':has('automaton')?'회색':has('darkElf')?'회색':animal==='snake'?'초록':animal==='frog'?'초록':animal==='shark'?'회색':has('undead')?'회색':'살구색';
   return {has,animal,fur,full,demi,ear,pupil,skin,fox:animal==='fox',wings:has('celestial')&&has('demon')?[rs.indexOf('celestial')<rs.indexOf('demon')?'angel':'demon']:[...(has('celestial')?['angel']:[]),...(has('demon')?['demon']:[]),...(animal==='eagle'?['eagle']:[])]};
  }
- function allowedAccessories(a={}){const p=phenotype(a),out=['acc_'+p.ear,...Object.values(accessoryGroups.tattoo).map(x=>'acc_'+x)];if(p.has('demon')||p.has('dragonkin')||p.animal==='deer')out.push(...Object.values(horns).map(x=>'acc_'+x));if(p.has('dragonkin')||['snake','shark'].includes(p.animal))out.push(...Object.values(accessoryGroups.scale).map(x=>'acc_'+x));return out;}
+ function allowedAccessories(){return Object.values(accessoryGroups).flatMap(group=>Object.values(group).map(id=>'acc_'+id));}
  function plan(a={},emotion='평온함',blink=false,context={}){
   const p=phenotype(a),has=p.has,e=expressions[emotion]||expressions['평온함'];
   const skin=colors.includes(a.skin)?a.skin:p.skin,hair=colors.includes(a.hair)?a.hair:'검정',iris=colors.includes(a.eyes)?a.eyes:'갈색';
   const layers=[],push=(id,color=skin,opacity=1)=>{if(id)layers.push({id,color,opacity,src:'assets/face/c'+colors.indexOf(color)+'/'+id+'.png'});};
-  for(const wing of p.wings)push({angel:'acc_AngleWing',demon:'acc_DemonWing',eagle:'acc_EgleWing'}[wing],has('celestial')&&has('demon')?'회색':['검정','흰색','갈색'].includes(a.wingColors?.[wing])?a.wingColors[wing]:{angel:'흰색',demon:'검정',eagle:'갈색'}[wing]);
+  for(const wing of (Array.isArray(a.faceWings)?a.faceWings:p.wings))push({angel:'acc_AngleWing',demon:'acc_DemonWing',eagle:'acc_EgleWing'}[wing],has('celestial')&&has('demon')?'회색':['검정','흰색','갈색'].includes(a.wingColors?.[wing])?a.wingColors[wing]:{angel:'흰색',demon:'검정',eagle:'갈색'}[wing]);
   if(!blink&&e[0]!=='Close')push('eyeball_'+(pupils[a.pupil||p.pupil]||'Normal'),iris);
   push('base');
   const allowed=allowedAccessories(a),selected=Array.isArray(a.faceAccessories)?validAccessories(a.faceAccessories.filter(x=>allowed.includes(x))):null;
@@ -45,7 +45,7 @@ const FaceRig=(()=>{
   else if(has('dragonkin')){push('acc_Scale3');push('acc_Scale1');}
   if(has('automaton'))push('acc_Automaton','회색');
   if(selected){for(const id of selected.filter(x=>x.startsWith('acc_Tattoo')))push(id,'보라');}else {const ti=options.tattoo.indexOf(a.faceTattoo);if(ti>0)push('acc_Tattoo'+ti,'보라');}
-  if(p.fur){if(a.cheekFur??p.full)push('acc_Furry',hair);if(a.furryMuzzle!==false)push(p.full?'acc_FurryNose2':'acc_FurryNose',skin);}
+  if(p.fur||a.cheekFur||a.furryMuzzle){if(a.cheekFur??p.full)push('acc_Furry',hair);if(a.furryMuzzle!==false)push(p.full?'acc_FurryNose2':'acc_FurryNose',skin);}
   if(e[3])push('acc_blush','분홍',e[3]);
   push('eye_'+(blink?'Close':e[0]==='base'?(eyes[a.eyeShape]||'Open1'):e[0]));
   push('eyebrow_'+e[2],hair);push('mouth_'+e[1]);

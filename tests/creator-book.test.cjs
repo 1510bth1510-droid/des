@@ -17,7 +17,7 @@ g.run(`
  const family=CreatorBook.arrangeTraits([{id:'base',trait:{category:'能力',group:'신체',requires:[]}},{id:'upgrade',trait:{category:'다름',group:'신체',requires:['base']}},{id:'other',trait:{category:'별개',group:'신체',requires:[]}}]);
  assert(family.some(p=>p.items.some(e=>e.id==='base')&&p.items.some(e=>e.id==='upgrade')));
  const m=PixelPanels.paperMetrics(1152);assert.equal(m.size,1152);assert.equal(m.pixelScale,9);assert.equal(m.cap,144);
- const markup=PixelPanels.paperMarkup(1152,1800,m.pixelScale);assert.equal((markup.match(/<pattern /g)||[]).length,9);assert(markup.includes('background_middle_middle.webp'));assert(markup.includes('viewBox="0 0'));
+ const markup=PixelPanels.paperMarkup(1152,1800,m.pixelScale);assert.equal((markup.match(/<pattern /g)||[]).length,9);assert(markup.includes('background_middle_middle.png'));assert(markup.includes('viewBox="0 0'));
 `);
 const html=fs.readFileSync(__dirname+'/../index.html','utf8');
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length,'Duplicate UI IDs');

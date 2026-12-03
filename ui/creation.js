@@ -50,11 +50,11 @@ function renderCreator() {
   $('name-input').value = draft.name || '';
   if (draft.races.includes('beast') && !Object.values(BEAST_TYPES).some(t => t.name === draft.beast || t.shortName === draft.beast)) draft.beast = Object.values(BEAST_TYPES)[0]?.name || '';
   draft.subraces||={};
-  for(const id of selectedRaceParents(draft)){const parent=RACES[id]?.parentRace;if(parent&&draft.races.includes(parent))draft.subraces[parent]=id;}
+  for(const id of selectedRaceParents(draft)){const parent=RACES[id]?.parentRace;if(parent&&draft.races.includes(parent))draft.subraces[parent]||=id;}
   const info = raceInfo(draft);
   const profile=FaceRig.phenotype(draft);
   const ancestry=JSON.stringify([draft.races,selectedRaceParents(draft)]);
-  if(draft.faceAncestry!==ancestry){if(draft.races.length>1)draft.height=Math.round((info.min+info.max)/2);draft.faceAncestry=ancestry;draft.skin=profile.skin;draft.pupil=profile.pupil;draft.faceAccessoriesAuto=true;delete draft.faceAccessories;}
+  if(draft.faceAncestry!==ancestry){if(draft.races.length>1)draft.height=Math.round((info.min+info.max)/2);draft.faceAncestry=ancestry;draft.skin=profile.skin;draft.pupil=profile.pupil;draft.faceAccessoriesAuto=true;delete draft.faceAccessories;delete draft.appearanceCategories;}
   // Persist the selected subtype so runtime portraits use the same anatomy.
   if(draft.races.length===1)draft.subrace=resolveRace(draft).id;
 
@@ -86,6 +86,7 @@ function renderCreator() {
       if(draft.races.includes(id)){draft.races=draft.races.filter(x=>x!==id);}else draft.races.push(id);
       draft.hybridMode=draft.races.length>1;
       draft.subrace = null;
+      if(draft.races.includes(id)&&raceChildren(id).length&&typeof CreatorBook!=='undefined')CreatorBook.state.pendingSubtype=id;
       renderCreator();
     });
     tab.setAttribute('aria-pressed', String(draft.races.includes(id)));

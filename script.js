@@ -90,3 +90,5 @@ renderJourneyContinue();
 validateData();
 validateGuildData();
 render();
+
+$('creator-return').addEventListener('click',()=>{$('creator-back').click();});

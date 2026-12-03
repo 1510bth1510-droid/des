@@ -13,7 +13,7 @@ for(const animal of ['cat','wolf','horse','fox','tiger','bear','eagle','snake','
   assert.equal(layers.includes('acc_Ear2-1'),animal==='fox');
   assert.equal(layers.includes('acc_EgleWing'),animal==='eagle');
   if(layers.includes('acc_FurryNose2'))assert(layers.indexOf('acc_FurryNose2')<layers.indexOf('mouth_Normal'));
-  const injected=ids({...a,faceAccessories:['acc_EarLong']});assert(!injected.includes('acc_EarLong'));
+  const injected=ids({...a,faceAccessories:['acc_EarLong']});assert(injected.includes('acc_EarLong'));
  }
 }
 assert.equal(rig.phenotype({races:['beast'],subrace:'beast_horse'}).pupil,'가로');

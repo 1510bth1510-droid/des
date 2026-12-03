@@ -13,20 +13,20 @@ function syncPlayerPortrait(){
  if(hasRun){const key=currentEvent+':'+player.eventCount;if(portraitMood.event!==key){portraitMood.event=key;const map={passingSadness:'슬픔',passingJoy:'기쁨',prisonCell:'수치심',prisonEscort:'불안',childReunion:'안도',loot:'만족',phoenixEncounter:'감탄',bardPerformance:'즐거움',emptyApothecary:'불안',snakeOilExposed:'혐오'};if(map[currentEvent]){portraitMood.emotion=map[currentEvent];portraitMood.until=Date.now()+10000;}}paintPortrait($('player-portrait'),player.appearance,currentPortraitEmotion(),portraitBlink.closed||player.dead,getStats().up);}
 }
 function renderPortraitOptions(root){
- renderCustomPortraitControls(root);
- const expression=$('portrait-expression');expression.replaceChildren(fieldSelect('표정 미리보기',portraitPreview,Object.keys(FaceRig.expressions),v=>{portraitPreview=v;syncPlayerPortrait();}));
+ $('creator-custom-portrait').replaceChildren();renderCustomPortraitControls($('creator-custom-portrait'));
+ const expression=$('creator-mirror-expression');expression.replaceChildren(fieldSelect('표정 미리보기',portraitPreview,Object.keys(FaceRig.expressions),v=>{portraitPreview=v;syncPlayerPortrait();}));
  if(!Array.isArray(draft.faceAccessories)||draft.faceAccessoriesAuto!==false){const base={...draft};delete base.faceAccessories;draft.faceAccessoriesAuto=true;draft.faceAccessories=FaceRig.validAccessories(FaceRig.plan(base).map(x=>x.id).filter(x=>FaceRig.conflicts[x]));}
- for(const wing of (draft.races.includes('celestial')&&draft.races.includes('demon')?[]:FaceRig.phenotype(draft).wings))root.append(fieldSelect(({angel:'천사',demon:'악마',eagle:'독수리'}[wing])+' 날개색',draft.wingColors?.[wing]||{angel:'흰색',demon:'검정',eagle:'갈색'}[wing],['검정','흰색','갈색'],v=>{draft.wingColors={...draft.wingColors,[wing]:v};syncPlayerPortrait();}));
- if(FaceRig.phenotype(draft).fur)for(const [key,title]of [['cheekFur','볼의 털'],['furryMuzzle','주둥이']]){const label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.checked=draft[key]??(key==='furryMuzzle'||FaceRig.phenotype(draft).full);check.addEventListener('change',()=>{draft[key]=check.checked;syncPlayerPortrait();});label.append(check,document.createTextNode(title));root.append(label);}
- root.append(paragraph('겹치지 않는 장식은 복수 선택.'));
+ for(const wing of ['angel','demon','eagle']){const label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.checked=(draft.faceWings||FaceRig.phenotype(draft).wings).includes(wing);check.addEventListener('change',()=>{const current=draft.faceWings||FaceRig.phenotype(draft).wings;draft.faceWings=check.checked?[...new Set([...current,wing])]:current.filter(id=>id!==wing);renderCreator();});label.dataset.appearanceGroup='wings';label.append(check,document.createTextNode(({angel:'천사',demon:'악마',eagle:'독수리'}[wing])+' 날개'));root.append(label);const control=fieldSelect(({angel:'천사',demon:'악마',eagle:'독수리'}[wing])+' 날개색',draft.wingColors?.[wing]||{angel:'흰색',demon:'검정',eagle:'갈색'}[wing],['검정','흰색','갈색'],v=>{draft.wingColors={...draft.wingColors,[wing]:v};syncPlayerPortrait();});control.dataset.appearanceGroup='wings';root.append(control);}
+ for(const [key,title]of [['cheekFur','볼의 털'],['furryMuzzle','주둥이']]){const label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.checked=draft[key]??(key==='furryMuzzle'||FaceRig.phenotype(draft).full);check.addEventListener('change',()=>{draft[key]=check.checked;syncPlayerPortrait();});label.append(check,document.createTextNode(title));label.dataset.appearanceGroup='fur';root.append(label);}
+
  for(const [kind,title]of [['ear','귀'],['horn','뿔'],['tattoo','문신'],['scale','비늘']]){
-  const group=document.createElement('fieldset'),legend=document.createElement('legend');legend.textContent=title;group.className='face-accessories';group.append(legend);
+  const group=document.createElement('fieldset'),legend=document.createElement('legend');legend.textContent=title;group.className='face-accessories';group.dataset.appearanceGroup=kind;group.append(legend);
   for(const[name,role]of Object.entries(FaceRig.accessoryGroups[kind])){
-   const id='acc_'+role;if(!FaceRig.allowedAccessories(draft).includes(id))continue;const label=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.checked=draft.faceAccessories.includes(id);const blocking=draft.faceAccessories.filter(x=>FaceRig.conflicts[id]?.includes(x));input.disabled=!input.checked&&blocking.length>0;input.title=input.disabled?'선택한 장식과 위치가 겹칩니다.':'';input.setAttribute('aria-label',name);
+   const id='acc_'+role;const label=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.checked=draft.faceAccessories.includes(id);input.disabled=false;input.title='';input.setAttribute('aria-label',name);
    input.addEventListener('change',()=>{draft.faceAccessoriesAuto=false;draft.faceAccessories=FaceRig.validAccessories(input.checked?[...draft.faceAccessories,id]:draft.faceAccessories.filter(x=>x!==id));renderCreator();});label.append(input,document.createTextNode(name));group.append(label);
   }root.append(group);
  }
- root.append(button('종족 기본 장식으로 되돌리기',()=>{delete draft.faceAccessories;draft.faceAccessoriesAuto=true;renderCreator();}));
+ $('creator-mirror-reset').replaceChildren(button('종족 기본',()=>{delete draft.faceAccessories;delete draft.appearanceCategories;delete draft.faceWings;delete draft.cheekFur;delete draft.furryMuzzle;draft.faceAccessoriesAuto=true;renderCreator();}));
 }
 if(typeof document.addEventListener==='function')setInterval(()=>{
  if(document.hidden||!hasRun||$('game-screen').hidden)return;const now=Date.now();if(!portraitBlink.closed&&now>=portraitBlink.at){portraitBlink.closed=true;portraitBlink.until=now+140;}else if(portraitBlink.closed&&now>=portraitBlink.until){portraitBlink.closed=false;portraitBlink.at=now+2800+Math.random()*4200;}syncPlayerPortrait();
@@ -37,8 +37,8 @@ function validCustomPortrait(value){
 }
 let customPortraitRequest=0;
 function renderCustomPortraitControls(root){
- const box=document.createElement('fieldset');box.className='custom-portrait-controls';
- const title=document.createElement('legend');title.textContent='사용자 초상';
+ const box=document.createElement('details');box.className='custom-portrait-controls';
+ const title=document.createElement('summary');title.textContent='사용자 초상';
  const file=document.createElement('input');file.type='file';file.accept='image/png,image/jpeg,image/webp,image/gif';file.setAttribute('aria-label','초상 파일');
  const url=document.createElement('input');url.type='url';url.placeholder='https://';url.setAttribute('aria-label','초상 이미지 링크');url.value=/^https?:/.test(draft.customPortrait||'')?draft.customPortrait:'';
  const status=paragraph('');status.setAttribute('aria-live','polite');

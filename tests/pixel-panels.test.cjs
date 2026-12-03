@@ -33,7 +33,7 @@ g.run(`
 `);
 g.run(`
  const calls=[],ctx={save(){},restore(){},beginPath(){},rect(){},clip(){},drawImage(...a){calls.push(a);}};
- const images=Object.fromEntries(['left','middle','right'].map(k=>['title_option_'+k+'.webp',{complete:true,naturalWidth:18,id:k}]));
+ const images=Object.fromEntries(['left','middle','right'].map(k=>['title_option_'+k+'.png',{complete:true,naturalWidth:18,id:k}]));
  PixelPanels.paintButton(ctx,{left:0,top:0,right:200,width:200,height:80},images);
  const right=calls.filter(a=>a[0].id==='right');assert(right.length>0);assert.equal(Math.min(...right.map(a=>a[5])),164);
 `);

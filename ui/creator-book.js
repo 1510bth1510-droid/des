@@ -43,7 +43,7 @@ const CreatorBook=(()=>{
   $('creator-book-marks').replaceChildren(...labels.map((label,i)=>{
    const n=button(label,()=>{state.mark=i;state.turn++;draw();});
    n.className='creator-book-mark';n.setAttribute('aria-label',label);n.title=label;n.dataset.mark=String(i+1);n.textContent='';
-   const rect=markRect(i),img=document.createElement('img');img.src='assets/bock_mark'+(i+1)+'.webp';img.alt='';
+   const rect=markRect(i),img=document.createElement('img');img.src='assets/bock_mark'+(i+1)+'.png';img.alt='';
    n.style.left='calc(var(--book-scale) * '+rect.x+'px)';n.style.top='calc(var(--book-scale) * '+(rect.y-30)+'px)';
    n.style.width='calc(var(--book-scale) * '+rect.width+'px)';n.style.height='calc(var(--book-scale) * '+rect.height+'px)';
    img.style.left='calc(var(--book-scale) * -'+rect.x+'px)';img.style.top='calc(var(--book-scale) * -'+rect.y+'px)';n.append(img);return n;
@@ -68,7 +68,7 @@ const CreatorBook=(()=>{
   const genders=[['남성','male'],['여성','female']].map(([value,file])=>{
    const image=document.createElement('img');image.src='assets/gender-'+file+'.png';image.alt=value;image.width=64;image.height=64;image.className='book-gender-image';
    const choose=button(value,()=>{draft.gender=value;renderCreator();});choose.setAttribute('aria-pressed',String(draft.gender===value));choose.setAttribute('aria-label',value+' 선택');
-   const option=card(value,image,choose);option.className+=' book-gender-card';option.dataset.selected=String(draft.gender===value);return option;
+   const option=card(value,image,paragraph(value+'으로 태어납니다.','trait-description'),choose);option.className+=' book-gender-card';option.dataset.selected=String(draft.gender===value);return option;
   });
   const base=batch([...genders,card('이름',name)],'성별 / 이름');
   const raceEntries=Object.entries(RACES).filter(([,v])=>!v.raceType||v.raceType==='normal');
@@ -76,11 +76,8 @@ const CreatorBook=(()=>{
   const info=raceInfo(draft);
   const size=input('키','range',draft.height,info.min,info.max,v=>{draft.height=Number(v);renderCreator();});
   const age=input('나이','number',draft.startingAge,CONTENT_DATA.settings.startingAge.minimum,Math.floor(lifespanForDraft(draft)),v=>{if(Number.isFinite(Number(v))){draft.startingAge=Number(v);renderCreator();}});
-  const measures=[card('키 / '+draft.height+'cm',size),card('나이 / '+draft.startingAge+'세',age),card('시작 지역',...$('starting-region').children),...[...$('race-subtypes').children].map(n=>card('아종',n))];
-  const appearance=[...$('appearance-options').children].slice(1).map(n=>card(n.children?.[0]?.textContent||'외모',n));
-  const expression=[...$('portrait-expression').children].map(n=>card('표정',n));
-  const accessories=[...$('portrait-options').children].filter(n=>n.tagName!=='P').map(n=>card(n.querySelector?.('legend')?.textContent||'외모',n));
-  return [...base,...batch(raceCards,'종족 / 복수 선택 시 혼혈'),...batch(measures,'아종 / 키 / 나이 / 시작 지역'),...batch(appearance,'외모'),...batch([...expression,...accessories],'표정 / 장식')];
+  const measures=[card('키 / '+draft.height+'cm',size),card('나이 / '+draft.startingAge+'세',age),card('시작 지역',...$('starting-region').children),];
+  return [...base,...batch(raceCards,'종족 / 복수 선택 시 혼혈'),...creatorSubtypePages(card,batch),...batch(measures,'키 / 나이 / 시작 지역'),...batch(creatorAppearanceCards(card),'외모')];
  }
  function syncPreview(){if(!draft)return;paintPortrait($('creator-book-portrait'),draft,portraitPreview,false,draftStats().up);}
  function openIdentity(){state.mark=0;state.pages[0]=0;}
@@ -98,7 +95,7 @@ const CreatorBook=(()=>{
   for(let i=1;i<=4;i++)chapters[i]=arrangeTraits(grouped[i]);
   chapters[5]=batch([...$('starting-possessions').querySelectorAll('.starting-items-grid > .trait-card')],'여행 준비');
   chapters[6]=[...batch([...$('goal-options').children].map(n=>wrap(n,'주목표')),'주목표'),...batch([...$('side-goal-options').children].map(n=>wrap(n,'부목표')),'부목표')];
-  state.chapters=chapters;draw();resize();syncPreview();
+  state.chapters=chapters;if(state.pendingSubtype){const i=chapters[0].findIndex(p=>p.subtypeParent===state.pendingSubtype);if(i>=0){state.mark=0;state.pages[0]=i;}delete state.pendingSubtype;}draw();resize();syncPreview();
  }
  function draw(){
   const pages=state.chapters[state.mark]||[];state.pages[state.mark]=Math.max(0,Math.min(state.pages[state.mark],pages.length-1));
@@ -107,13 +104,13 @@ const CreatorBook=(()=>{
   $('creator-mirror').hidden=false;
   $('creator-book-note').textContent=page.topic+(state.mark===5?' / 가방 '+inventoryCount(startingBag())+'/'+startingCapacity()+'칸':'');
   const cards=page.items.map(e=>e.card);
-  for(const card of cards){if(!card.dataset.bookDetail){card.dataset.bookDetail='true';const heading=card.querySelector('h4');if(heading){heading.tabIndex=0;heading.setAttribute('role','button');heading.title='전체 설명';heading.addEventListener('click',()=>detail(card));heading.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();detail(card);}});}}}
+  for(const card of cards)decorateCyoaCard(card,state.mark);
   const slots=[...cards];while(slots.length<12){const empty=document.createElement('div');empty.className='book-empty-slot';empty.setAttribute('aria-hidden','true');slots.push(empty);}
   slots.forEach((slot,i)=>{slot.style.gridColumn=String(Math.floor(i/6)*3+i%2+1);slot.style.gridRow=String(Math.floor(i%6/2)+1);});
   $('creator-book-grid').replaceChildren(...slots);
   $('creator-book-counter').textContent=(index+1)+' / '+Math.max(1,pages.length);
   $('creator-book-prev').disabled=index===0;$('creator-book-next').disabled=index>=pages.length-1;
-  for(const [i,n]of [...$('creator-book-marks').children].entries())n.setAttribute('aria-pressed',String(i===state.mark));
+  for(const [i,n]of [...$('creator-book-marks').children].entries()){n.setAttribute('aria-pressed',String(i===state.mark));n.style.zIndex=String(i===state.mark?20:7-i);}
  }
  function turn(delta){const pages=state.chapters[state.mark]||[],index=state.pages[state.mark]+delta;if(index<0||index>=pages.length)return;state.turn++;state.pages[state.mark]=index;draw();}
  return {rebuild,resize,bookScale,markRect,openIdentity,syncPreview,sectionFor,topicFor,arrangeTraits,state};

@@ -31,8 +31,9 @@ function mixedRaceDefinition(ids) {
 }
 function selectedRaceParents(d={}) {
  const roots=[...new Set(d.races?.length?d.races:['human'])].filter(id=>RACES[id]);
- return (roots.length?roots:['human']).map(root=>{
-  const children=raceChildren(root);if(!children.length)return root;
+ return (roots.length?roots:['human']).flatMap(root=>{
+  const children=raceChildren(root);if(!children.length)return [root];
+  const selected=[...new Set(d.subraceSelections?.[root]||[])].filter(id=>children.some(([child])=>child===id));if(selected.length)return selected;
   return children.find(([id])=>id===d.subraces?.[root])?.[0] || children.find(([id])=>id===d.subrace)?.[0] || children.find(([,v])=>[v.shortName,v.name].some(n=>n&&[d.beast,d.undead].includes(n)))?.[0] || children[0][0];
  });
 }
@@ -43,9 +44,9 @@ function resolveRace(d) {
  const requestedParent=RACES[d.subrace]?.parentRace||matches.find(id=>d.subraces?.[id]);
  const match=ids.length===1?ids[0]:matches.find(id=>id===requestedParent)||matches[0];
  const rootId=match||'mixed:'+ids.slice().sort().join('+');
- if(ids.length===1)return {id:parents[0],rootId,definition:RACES[parents[0]],root:RACES[rootId]};
+ if(ids.length===1&&parents.length===1)return {id:parents[0],rootId,definition:RACES[parents[0]],root:RACES[rootId]};
  const averaged=mixedRaceDefinition(parents),base=parents.some((id,i)=>id!==ids[i])?averaged:(RACES[match]||averaged);
- const root={...base,min:averaged.min,max:averaged.max};
+ const root={...base,flags:{...(ids.length===1?RACES[ids[0]].flags:{}),...base.flags},min:averaged.min,max:averaged.max};
  const child=raceChildren(rootId).find(([id])=>id===d.subraces?.[rootId]||id===d.subrace);
  return child?{id:child[0],rootId,definition:{...child[1],min:averaged.min,max:averaged.max},root}:{id:rootId,rootId,definition:root,root};
 }

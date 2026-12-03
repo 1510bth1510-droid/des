@@ -521,7 +521,7 @@ body #creator-layout #creator-screen #library-dialogue:not([hidden]) {display:bl
 body #choices button,
 body #library-scene-choices button,
 body #library-open-book {
- background:transparent url('assets/title_option.webp') center / 100% 100% no-repeat !important;
+ background:transparent url('assets/title_option.png') center / 100% 100% no-repeat !important;
  border:0 !important;
  border-radius:0 !important;
  color:#f4dfb2 !important;
@@ -558,7 +558,7 @@ body #game-screen .story-panel {
  position:relative;isolation:isolate;box-sizing:border-box;
  border:0!important;border-image:none!important;border-radius:0!important;
  background-color:#e6d9b6!important;
- background-image:url("assets/background_middle.webp")!important;
+ background-image:url("assets/background_middle.png")!important;
  background-size:var(--paper-size) var(--paper-size)!important;
  background-position:center var(--paper-cap)!important;
  background-repeat:repeat-y!important;
@@ -577,10 +577,10 @@ body #game-screen .story-panel::before,body #game-screen .story-panel::after {
  background-repeat:no-repeat!important;
 }
 body #creator-layout > #creator-screen::before,body #game-screen .story-panel::before {
- top:0;background-image:url("assets/background_top.webp")!important;background-position:center top!important;
+ top:0;background-image:url("assets/background_top.png")!important;background-position:center top!important;
 }
 body #creator-layout > #creator-screen::after,body #game-screen .story-panel::after {
- bottom:0;background-image:url("assets/background_bottom.webp")!important;background-position:center bottom!important;
+ bottom:0;background-image:url("assets/background_bottom.png")!important;background-position:center bottom!important;
 }
 body #creator-layout > #creator-screen > *,body #game-screen .story-panel > * {position:relative;z-index:1;}
 
@@ -601,9 +601,9 @@ body button > .pixel-button-art > span {
  border:var(--choice-border,28px) solid transparent;border-image-slice:7 fill;
  border-image-width:var(--choice-border,28px);border-image-repeat:repeat;image-rendering:pixelated;
 }
-body button > .pixel-button-art > .pixel-button-left {border-image-source:url('assets/title_option_left.webp');}
-body button > .pixel-button-art > .pixel-button-middle {border-image-source:url('assets/title_option_middle.webp');}
-body button > .pixel-button-art > .pixel-button-right {border-image-source:url('assets/title_option_right.webp');}
+body button > .pixel-button-art > .pixel-button-left {border-image-source:url('assets/title_option_left.png');}
+body button > .pixel-button-art > .pixel-button-middle {border-image-source:url('assets/title_option_middle.png');}
+body button > .pixel-button-art > .pixel-button-right {border-image-source:url('assets/title_option_right.png');}
 
 #creator-layout:has(> #creator-screen:not([hidden])) {grid-template-columns:var(--sono-column) minmax(0,1fr) var(--totals-column);max-width:calc(72rem + var(--sono-column) + var(--totals-column) + 2.5rem);}
 body:has(#creator-screen:not([hidden])) #creator-layout > #creator-screen[data-stage] {min-height:max(100svh,calc(var(--paper-size) / 2))!important;}

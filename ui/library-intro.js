@@ -146,6 +146,6 @@ function updateLibraryFall() {
 
 function alignLibraryPortrait(){
  if(typeof requestAnimationFrame!=='function')return;
- requestAnimationFrame(()=>{const dock=$('creator-sono-outside');if(dock.hidden)return;dock.style.setProperty('--sono-dialogue-offset','0px');const target=$('library-scene-text').dataset.speech==='true'?$('library-scene-text'):$('library-dialogue');const layout=$('creator-layout');dock.style.setProperty('--sono-dialogue-offset',Math.max(0,target.getBoundingClientRect().top-layout.getBoundingClientRect().top)+'px');});
+ requestAnimationFrame(()=>{const dock=$('creator-sono-outside');if(dock.hidden)return;dock.style.setProperty('--sono-dialogue-offset','0px');const target=$('library-scene-text').dataset.speech==='true'?$('library-scene-text'):$('library-dialogue');const layout=$('creator-layout');dock.style.setProperty('--sono-dialogue-offset',(Math.max(0,target.getBoundingClientRect().top-layout.getBoundingClientRect().top)+24)+'px');});
 }
 window.addEventListener('resize',alignLibraryPortrait);
