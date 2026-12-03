@@ -10,14 +10,16 @@ g.run(`
  document.querySelector=()=>null;
  draft=newTestDraft();libraryScene=10;$('creator-screen').hidden=false;renderCreator();
  assert.equal($('creator-book-marks').children.length,7);
- assert.equal($('creator-book-grid').children.length,6);
+ assert.equal($('creator-book-grid').children.length,12);
  assert(CreatorBook.state.chapters[0].length>6);
  assert(CreatorBook.state.chapters[0].some(p=>p.topic.startsWith('종족')));
  assert(CreatorBook.state.chapters[0].some(p=>p.topic==='외모'));
- assert.equal(CreatorBook.state.chapters[5].length,3);
+ assert.equal(CreatorBook.state.chapters[5].length,2);
  assert.equal($('creator-book-prev').disabled,true);
  const gender=$('creator-book-grid').children[1].children.find(n=>n.tagName==='LABEL').children.find(n=>n.tagName==='SELECT');
  gender.value='남성';gender.fire('change');assert.equal(draft.gender,'남성');
+ const pictures=$('creator-book-grid').children[1].children.find(n=>n.className==='book-gender-options');assert.equal(pictures.children.length,2);pictures.children[1].fire('click');assert.equal(draft.gender,'여성');
+ for(let i=0;i<12;i++){const slot=$('creator-book-grid').children[i];assert.equal(slot.style.gridColumn,String(Math.floor(i/6)*3+i%2+1));assert.equal(slot.style.gridRow,String(Math.floor(i%6/2)+1));}
  assert.equal(CreatorBook.state.mark,0);assert.equal(CreatorBook.state.pages[0],0);
 
  $('creator-book-next').fire('click');
@@ -29,9 +31,9 @@ g.run(`
  assert.equal($('creator-book-title').textContent,'시작 장비');
  const card=$('creator-book-grid').children[0],id=card.dataset.startingItem;
  assert(id);card.children.find(n=>n.tagName==='BUTTON').fire('click');assert.equal(draft.startItems[id],true);
- assert.equal(CreatorBook.state.mark,5);assert.equal($('creator-book-grid').children.length,6);
+ assert.equal(CreatorBook.state.mark,5);assert.equal($('creator-book-grid').children.length,12);
  $('creator-book-marks').children[0].fire('click');assert.equal(CreatorBook.state.pages[0],1);
  assert.equal($('creator-book-note').textContent,'종족 / 복수 선택 시 혼혈');
  $('creator-book-marks').children[6].fire('click');assert.equal($('creator-book-note').textContent,'주목표');
 `);
-console.log('PASS: actual bookmark/page handlers, independent section positions, six slots after rerender, starting-item selection and goal access');
+console.log('PASS: actual bookmark/page handlers, independent section positions, twelve slots after rerender and illustrated gender choices, starting-item selection and goal access');
