@@ -70,7 +70,7 @@ function openLibraryScene(index) {
     renderCreator();
     const traitsTitle=$('creator-title');
     traitsTitle.focus({preventScroll:true});
-    traitsTitle.scrollIntoView?.({block:'start'});
+    window.scrollTo(0,0);
     return;
   }
   const heading=$('library-scene-title');

@@ -98,3 +98,5 @@ body #creator-book-grid .book-gender-card[data-selected="true"] {outline:2px sol
 body #creator-layout #creator-screen :is(#library-open-book,#library-scene-choices button),
 body #creator-layout #creator-screen :is(#library-open-book,#library-scene-choices button) :is(span,strong,em,b,i,small) {font-size:clamp(15.6px,2.025vw,24px)!important;line-height:1.6!important;}
 @media(max-width:700px){.creator-book-workspace{grid-template-columns:minmax(0,1fr);}.creator-book-holder{grid-row:1;}body #creator-mirror{position:relative;top:auto;grid-row:2;margin:1rem 0;}body #creator-book-grid .book-gender-image{width:64px;height:64px;}}
+
+body #creator-screen[data-book="true"] #creator-header {padding-right:6rem!important;}
