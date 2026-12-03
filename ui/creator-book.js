@@ -53,7 +53,7 @@ const CreatorBook=(()=>{
   window.addEventListener('resize',resize);
  }
  function markRect(i){return {x:22+i*5,y:31,width:i===6?6:5,height:7};}
- function bookScale(width,height){return Math.max(2,Math.floor(Math.min(width/128,Math.max(196,height-70)/98)));}
+ function bookScale(width,height){return Math.max(2,Math.floor(Math.min(width/128,Math.max(196,height-42)/98)));}
  function resize(){
   if(typeof window.innerWidth!=='number')return;
   const available=$('creator-book').parentElement.clientWidth;
