@@ -101,3 +101,7 @@ body #creator-layout .creator-book-workspace #trait-summary :is(h3,p,span,strong
  body #cooking-dock {left:8px;right:8px;bottom:8px;width:auto;max-height:85svh;box-sizing:border-box;}
  body #map-content img,body #map-content svg {max-width:100%;height:auto;}
 }
+body #creator-book .creator-book-art {filter:none!important;}
+@media(max-width:900px){
+ body:has(#creator-screen:not([hidden])) #creator-layout > #creator-screen[data-stage][data-book=true] {width:100%!important;max-width:100%!important;}
+}
