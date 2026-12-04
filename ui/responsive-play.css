@@ -1,0 +1,103 @@
+/* Side surfaces use the remaining width and nearly the whole book height. */
+body .creator-book-workspace {grid-template-columns:minmax(180px,1fr) auto minmax(180px,1fr);gap:12px;}
+body .creator-book-holder {width:var(--creator-book-width,768px);max-width:100%;justify-self:center;}
+body #creator-mirror {width:100%;max-width:none;margin-top:24px;top:1rem;}
+body .creator-mirror-surface {width:100%;height:calc(var(--creator-book-scale,8) * 98px - 28px);}
+body #creator-mirror .creator-mirror-frame {width:calc(100% * 64 / 28);height:calc(100% * 64 / 55);left:calc(-100% * 18 / 28);top:calc(-100% * 4 / 55);}
+body #creator-mirror #creator-book-portrait {inset:4% 7% 5%;width:auto;height:auto;}
+body #creator-custom-portrait {width:100%;font-size:12px;}
+body #creator-mirror-reset {width:44%;}
+body #creator-mirror-expression {width:52%;}
+body #creator-mirror-reset button,body #creator-mirror-expression select {font-size:12px;min-height:28px;}
+body #creator-layout .creator-book-workspace > #trait-summary-dock {width:100%!important;height:calc(var(--creator-book-scale,8) * 98px - 28px);margin:24px 0 0!important;top:1rem;}
+body #creator-layout .creator-book-workspace #trait-summary {width:100%;min-height:100%;padding:12px;font-size:14px;}
+body #creator-layout .creator-book-workspace #trait-summary :is(h3,p,span,strong) {font-size:14px;}
+@media(max-width:1100px){
+ body .creator-book-workspace {grid-template-columns:1fr 1fr;gap:16px;}
+ body .creator-book-holder {grid-column:1 / -1;grid-row:1;}
+ body #creator-mirror {grid-column:1;grid-row:2;position:relative;top:auto;width:min(100%,220px);margin-top:40px;}
+ body .creator-mirror-surface {height:340px;}
+ body #creator-layout .creator-book-workspace > #trait-summary-dock {grid-column:2!important;grid-row:2!important;position:relative!important;width:min(100%,220px)!important;height:340px;margin:40px 0 0!important;top:auto;}
+}
+@media(max-width:900px){
+ html {overflow-x:clip;}
+ body {min-width:0;}
+ body main {width:100%;min-width:0;}
+ body button,body a,body [role=button] {touch-action:manipulation;}
+ body :is(input,select,textarea) {font-size:16px!important;box-sizing:border-box;max-width:100%;}
+ body :is(button,.button,.small-button) {min-height:44px;}
+ body #creator-layout:has(> #creator-screen:not([hidden])) {width:calc(100% - 16px);max-width:none;}
+ body #creator-layout > #creator-screen:not([hidden]) {max-width:100%!important;min-width:0;}
+ body #creator-screen[data-book=true] .creation-book-toolbar {gap:6px;margin-top:0;}
+ body #creator-screen .creation-book-presets {gap:4px;}
+ body .creation-book-toolbar button {padding:5px 9px;font-size:13px;}
+ body .creator-book-workspace {gap:12px;}
+ body .creator-book-holder {width:100%;}
+ body #creator-book {width:100%;height:max(640px,calc(100svh - 150px));max-width:100%;}
+ body #creator-book .creator-book-art {width:100%;height:calc(100% + var(--book-scale) * 30px);max-width:none;}
+ body #creator-book-marks {position:relative;inset:auto;display:flex;align-items:start;height:48px;--book-scale:4;}
+ body #creator-book-marks .creator-book-mark {position:relative;left:auto!important;top:auto!important;flex:1;width:auto!important;height:44px!important;min-width:40px;overflow:hidden;}
+ body #creator-book-marks .creator-book-mark::after {content:attr(data-mark);position:absolute;bottom:0;right:3px;font-size:11px;line-height:1;}
+ body .creator-book-page {inset:84px 12px 60px;gap:5px;}
+ body #creator-book-title {font-size:16px;width:calc(50% - 8px);}
+ body #creator-book-note {font-size:12px;width:calc(50% - 8px);}
+ body #creator-book > #creator-points {top:53px;right:12px;font-size:13px;}
+ body #creator-book-grid {grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:10px 3px;}
+ body #creator-book-grid .trait-card {min-width:0;padding:7px;}
+ body #creator-book-grid .cyoa-card {overflow-y:auto;overscroll-behavior:contain;}
+ body #creator-book-grid .cyoa-card .cyoa-card-image {height:42%;min-height:76px;}
+ body #creator-book-grid .trait-card h4 {font-size:14px;line-height:1.4;}
+ body #creator-book-grid .trait-card :is(p,.trait-description,.trait-effect-list) {font-size:12px;line-height:1.55;}
+ body #creator-book-grid .trait-card .trait-description {display:block;-webkit-line-clamp:unset;max-height:none;overflow:visible;}
+ body #creator-book-grid .appearance-remove {min-width:40px;min-height:40px;position:static;align-self:end;}
+ body #creator-book-grid .appearance-group-card fieldset {font-size:12px;}
+ body #creator-book-grid .appearance-group-card label {display:block;padding:4px 0;}
+ body #creator-book-prev,body #creator-book-next {min-width:72px;min-height:44px;font-size:15px;bottom:8px;}
+ body #creator-book-counter {bottom:20px;font-size:13px;}
+ body #creator-mirror {width:100%;margin-top:45px;}
+ body .creator-mirror-surface {height:300px;}
+ body #creator-layout .creator-book-workspace > #trait-summary-dock {width:100%!important;height:300px;margin-top:45px!important;}
+ body #creator-layout .creator-book-workspace #trait-summary {font-size:12px;padding:8px;}
+ body #creator-layout .creator-book-workspace #trait-summary :is(h3,p,span,strong) {font-size:12px;}
+ body #creator-mirror-reset button {font-size:10px;min-height:40px;width:100%;padding:2px;}
+ body #creator-mirror-expression {top:-44px;}
+ body #creator-mirror-expression select {width:100%;min-height:40px;font-size:12px!important;}
+ body #creator-custom-portrait input,body #creator-custom-portrait button {font-size:13px;min-height:40px;}
+ body #creator-custom-portrait summary {min-height:44px;line-height:44px;}
+ body #creator-screen[data-stage=intro] {padding:80px clamp(32px,11vw,52px) 48px!important;}
+ body #creator-screen[data-stage=intro] :is(#library-fall,#library-scene-text) {font-size:18px;line-height:1.85;}
+ body #creator-screen[data-stage=intro] :is(#library-fall p,#library-scene-text>p) {margin-bottom:56px;}
+ body #creator-screen[data-stage=intro] #library-skip-controls {left:20px;top:20px;}
+ body #creator-layout #creator-screen :is(#library-open-book,#library-scene-choices button),body #creator-layout #creator-screen :is(#library-open-book,#library-scene-choices button) :is(span,strong,em,b,i,small) {font-size:16px!important;}
+ body #creator-sono-outside {max-width:100%;}
+ body #creator-sono-outside #library-storyteller {width:160px;height:160px;max-width:100%;}
+ body #game-screen {padding:8px;box-sizing:border-box;}
+ body #game-screen .game-header {position:static;display:flex;flex-wrap:wrap;gap:8px;padding:8px;}
+ body #game-screen .game-layout {display:flex;flex-direction:column;width:100%;max-width:100%;height:auto;gap:12px;}
+ body #game-screen .content-column {order:0;width:100%;max-width:100%;padding:0;overflow:visible;min-width:0;height:auto;}
+ body #game-screen .sidebar-scroll {order:1;width:100%;max-width:100%;height:auto;overflow:visible;}
+ body #game-screen .utility-panel {order:2;width:100%;max-width:100%;height:auto;box-sizing:border-box;}
+ body #game-screen .story-panel {padding:24px!important;box-sizing:border-box;}
+ body #event-text {font-size:17px;line-height:1.8;overflow-wrap:anywhere;}
+ body #choices button {font-size:16px!important;min-height:48px;width:100%;}
+ body #battle-panel {min-width:0;overflow-x:auto;}
+ body #battle-actors {min-width:0;}
+ body #settings-screen {padding:64px 12px 24px;box-sizing:border-box;}
+ body dialog {max-width:calc(100vw - 16px);width:calc(100vw - 16px);max-height:90svh;padding:12px;box-sizing:border-box;overflow:auto;}
+ body .settings-tab {top:8px;right:8px;}
+ body #title-screen {box-sizing:border-box;padding-inline:12px;}
+ body #title-screen #game-title {font-size:clamp(36px,10vw,70px);overflow-wrap:anywhere;}
+ body #title-screen .menu {max-width:100%;width:min(512px,calc(100vw - 24px));}
+ body #interface-layout-editor .layout-tools {max-height:55svh;width:min(320px,calc(100vw - 16px));bottom:8px;left:8px;}
+ body #interface-layout-editor .layout-resize {width:28px;height:28px;right:-10px;bottom:-10px;}
+ body #interface-layout-editor button {min-height:40px;}
+}
+@media(max-width:900px){
+ body .battle-menu {grid-template-columns:repeat(3,minmax(0,1fr));}
+ body .battle-records {grid-template-columns:minmax(0,1fr);}
+ body .battle-skill-list {grid-template-columns:repeat(2,minmax(0,1fr));}
+ body .tabs,body .item-actions,body .panel-buttons {flex-wrap:wrap;}
+ body .jobs-grid {grid-template-columns:minmax(0,1fr);}
+ body #cooking-dock {left:8px;right:8px;bottom:8px;width:auto;max-height:85svh;box-sizing:border-box;}
+ body #map-content img,body #map-content svg {max-width:100%;height:auto;}
+}

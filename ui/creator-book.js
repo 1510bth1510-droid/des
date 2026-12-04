@@ -2,6 +2,7 @@
 const CreatorBook=(()=>{
  const labels=['인물 설정','신체적 장점','신체적 단점','정신적 장점','정신적 단점','시작 장비','삶의 목표'];
  const state={mark:0,pages:[0,0,0,0,0,0,0],chapters:[],turn:0};
+ function pageCapacity(width=window.innerWidth){return Number.isFinite(width)&&width<=900?4:12;}
  const mentalBody=new Set(['foolish','giftedMind','idiot','worldReadingGenius','manaScholar','spellMemory','immune_control','sleep_resistance','amygdala','immune_confusion','immune_stun','narcolepsy','insomnia','distracted','calm','immune_curse','curseBurden']);
  const physicalMind=new Set(['teratoma','polydactyly','beautifulSkin','shinyHair','beautifulVoice','bodyHairControl','quickReflex','longevity','ascension','overflow','treeSyndrome','uglyVoice','lightweight','anosmia']);
  function sectionFor(id,t){const physical=physicalMind.has(id)||(!mentalBody.has(id)&&['신체','감각'].includes(t.group));return physical?(t.cost<0?2:1):(t.cost<0?4:3);}
@@ -31,10 +32,10 @@ const CreatorBook=(()=>{
   }
   const topics=new Map();for(const f of families){if(!topics.has(f.topic))topics.set(f.topic,[]);topics.get(f.topic).push(f.items);}
   const pages=[];
-  for(const [topic,groups]of topics){let current=[];for(const group of groups){if(current.length&&current.length+group.length>12){pages.push({topic,items:current});current=[];}for(const item of group){current.push(item);if(current.length===12){pages.push({topic,items:current});current=[];}}}if(current.length)pages.push({topic,items:current});}
+  for(const [topic,groups]of topics){let current=[];for(const group of groups){if(current.length&&current.length+group.length>pageCapacity()){pages.push({topic,items:current});current=[];}for(const item of group){current.push(item);if(current.length===pageCapacity()){pages.push({topic,items:current});current=[];}}}if(current.length)pages.push({topic,items:current});}
   return pages;
  }
- function batch(nodes,topic){const out=[];for(let i=0;i<nodes.length;i+=12)out.push({topic,items:nodes.slice(i,i+12).map(card=>({card}))});return out;}
+ function batch(nodes,topic){const out=[];for(let i=0;i<nodes.length;i+=pageCapacity())out.push({topic,items:nodes.slice(i,i+pageCapacity()).map(card=>({card}))});return out;}
  function wrap(node,kind){const card=document.createElement('article');card.className='trait-card book-simple-option';card.append(paragraph(kind,'trait-category'),node);return card;}
  function detail(card){const box=$('creator-book-detail-content');const copy=card.cloneNode(true);for(const control of copy.querySelectorAll('button'))control.remove();box.replaceChildren(copy);$('creator-book-detail').showModal();}
  function init(){
@@ -50,16 +51,16 @@ const CreatorBook=(()=>{
   }));
   $('creator-book-prev').addEventListener('click',()=>turn(-1));$('creator-book-next').addEventListener('click',()=>turn(1));
   $('creator-book-detail-close').addEventListener('click',()=>$('creator-book-detail').close());
-  window.addEventListener('resize',resize);
+  window.addEventListener('resize',()=>{if(state.capacity&&state.capacity!==pageCapacity()&&$('creator-screen').dataset.book==='true'){state.pages.fill(0);renderCreator();}else resize();});
  }
  function markRect(i){return {x:22+i*5,y:31,width:i===6?6:5,height:7};}
  function bookScale(width,height){return Math.max(2,Math.floor(Math.min(width/128,Math.max(196,height-42)/98)));}
  function resize(){
   if(typeof window.innerWidth!=='number')return;
-  const available=$('creator-book').parentElement.clientWidth;
+  const holder=$('creator-book').parentElement,workspace=holder.parentElement;const available=workspace?.clientWidth?(window.innerWidth>1100?workspace.clientWidth-384:workspace.clientWidth):holder.clientWidth;
   const scale=bookScale(available,window.innerHeight);
   $('creator-book').style.setProperty('--book-scale',String(scale));
-  $('creator-layout').style.setProperty('--creator-book-width',scale*128+'px');
+  $('creator-layout').style.setProperty('--creator-book-width',scale*128+'px');$('creator-layout').style.setProperty('--creator-book-scale',String(scale));
  }
  function identityPages(){
   const card=(title,...nodes)=>{const box=document.createElement('article');box.className='trait-card book-setting-card';const h=document.createElement('h4');h.textContent=title;box.append(h,...nodes);return box;};
@@ -83,7 +84,7 @@ const CreatorBook=(()=>{
  function openIdentity(){state.mark=0;state.pages[0]=0;}
  function rebuild(){
   if(typeof document.querySelector!=='function'||$('creator-other-pages').hidden)return;
-  init();const chapters=Array.from({length:7},()=>[]);
+  init();state.capacity=pageCapacity();const chapters=Array.from({length:7},()=>[]);
   chapters[0]=[...identityPages(),...batch([...$('background-options').children],'출신 배경'),...batch([...$('handedness-options').children],'주손'),...batch([...$('orientation-options').children].map(n=>wrap(n,'성적 지향')),'성적 지향')];
   const grouped=Array.from({length:5},()=>[]);
   for(const root of [$('body-traits'),$('mind-traits')])for(const card of [...root.children]){
@@ -105,14 +106,14 @@ const CreatorBook=(()=>{
   $('creator-book-note').textContent=page.topic+(state.mark===5?' / 가방 '+inventoryCount(startingBag())+'/'+startingCapacity()+'칸':'');
   const cards=page.items.map(e=>e.card);
   for(const card of cards)decorateCyoaCard(card,state.mark);
-  const slots=[...cards];while(slots.length<12){const empty=document.createElement('div');empty.className='book-empty-slot';empty.setAttribute('aria-hidden','true');slots.push(empty);}
-  slots.forEach((slot,i)=>{slot.style.gridColumn=String(Math.floor(i/6)*3+i%2+1);slot.style.gridRow=String(Math.floor(i%6/2)+1);});
+  const slots=[...cards];while(slots.length<pageCapacity()){const empty=document.createElement('div');empty.className='book-empty-slot';empty.setAttribute('aria-hidden','true');slots.push(empty);}
+  slots.forEach((slot,i)=>{slot.style.gridColumn=String(pageCapacity()===4?(i<2?1:3):Math.floor(i/6)*3+i%2+1);slot.style.gridRow=String(pageCapacity()===4?i%2+1:Math.floor(i%6/2)+1);});
   $('creator-book-grid').replaceChildren(...slots);
   $('creator-book-counter').textContent=(index+1)+' / '+Math.max(1,pages.length);
   $('creator-book-prev').disabled=index===0;$('creator-book-next').disabled=index>=pages.length-1;
   for(const [i,n]of [...$('creator-book-marks').children].entries()){n.setAttribute('aria-pressed',String(i===state.mark));n.style.zIndex=String(i===state.mark?20:7-i);}
  }
  function turn(delta){const pages=state.chapters[state.mark]||[],index=state.pages[state.mark]+delta;if(index<0||index>=pages.length)return;state.turn++;state.pages[state.mark]=index;draw();}
- return {rebuild,resize,bookScale,markRect,openIdentity,syncPreview,sectionFor,topicFor,arrangeTraits,state};
+ return {rebuild,resize,pageCapacity,bookScale,markRect,openIdentity,syncPreview,sectionFor,topicFor,arrangeTraits,state};
 })();
 function renderCreatorBook(){CreatorBook.rebuild();}

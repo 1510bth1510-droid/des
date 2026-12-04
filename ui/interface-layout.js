@@ -1,6 +1,8 @@
 'use strict';
 const InterfaceLayout=(()=>{
  const key='distortio-interface-layout-v1';
+ const storageKey=()=>key+(Number.isFinite(window.innerWidth)&&window.innerWidth<=900?'-mobile':'');
+ let activeStorageKey=storageKey();
  const targets=[
   ['title','게임 제목','#game-title'],['subtitle','부제','#title-screen .subtitle'],['intro','타이틀 소개','#title-screen .intro'],['menu','타이틀 메뉴','#title-screen .menu'],['background','배경 전환','#title-background-switch'],
   ['paper','인트로 양피지','#creator-screen:not([data-book="true"])'],['sono','소노','#creator-sono-outside'],['book','캐릭터 설정 책','#creator-book'],['mirror','외형 거울','#creator-mirror'],['summary','특성 합계','#trait-summary-dock'],['creatorHeader','인물 설정 상단','#creator-header'],['creatorToolbar','인물 설정 메뉴','.creation-book-toolbar'],
@@ -26,7 +28,7 @@ const InterfaceLayout=(()=>{
  }
  function resizeFrom(start,dx,dy,w,h,locked){const sx=limit(start.sx*(w+dx)/Math.max(1,w),.1,4),sy=limit(start.sy*(h+dy)/Math.max(1,h),.1,4);if(!locked)return {...start,sx,sy};const factor=Math.abs(dx/Math.max(w,1))>=Math.abs(dy/Math.max(h,1))?sx/start.sx:sy/start.sy;const safe=limit(factor,Math.max(.1/start.sx,.1/start.sy),Math.min(4/start.sx,4/start.sy));return {...start,sx:start.sx*safe,sy:start.sy*safe};}
  let layout={},saved={},editing=false,selected='',drag=null,frame=0,root,style,select,status,fields={},boxes=new Map(),locked=true;
- try{layout=validate(JSON.parse(localStorage.getItem(key)||'{"version":1,"elements":{}}'));}catch{}
+ try{layout=validate(JSON.parse(localStorage.getItem(activeStorageKey)||'{"version":1,"elements":{}}'));}catch{}
  saved=clone(layout);
  function apply(){if(!style){style=document.createElement('style');style.id='interface-layout-style';document.head.append(style);}style.textContent=targets.filter(([id])=>layout[id]).map(([id,,selector])=>{const v=layout[id];return 'body '+selector+'{translate:'+v.x+'px '+v.y+'px!important;scale:'+v.sx+' '+v.sy+'!important;transform-origin:0 0!important;}';}).join('\n');}
  function visible(el){return !!el&&el.getClientRects().length>0&&getComputedStyle(el).visibility!=='hidden';}
@@ -34,7 +36,7 @@ const InterfaceLayout=(()=>{
  function message(text){status.textContent=text;}
  function sync(){const v=layout[selected]||defaults();for(const[k,f]of Object.entries(fields))f.value=String(k==='sx'||k==='sy'?Math.round(v[k]*10000)/100:Math.round(v[k]));select.value=selected;}
  function choose(id){selected=id;sync();}
- function save(){try{localStorage.setItem(key,JSON.stringify({version:1,elements:layout}));saved=clone(layout);message('저장했습니다. 다음 실행에도 이 배치를 사용합니다.');return true;}catch{message('브라우저에 저장하지 못했습니다. JSON 내보내기로 보관하세요.');return false;}}
+ function save(){try{localStorage.setItem(activeStorageKey,JSON.stringify({version:1,elements:layout}));saved=clone(layout);message('저장했습니다. 다음 실행에도 이 배치를 사용합니다.');return true;}catch{message('브라우저에 저장하지 못했습니다. JSON 내보내기로 보관하세요.');return false;}}
  function end(commit){if(commit&&!save())return;layout=clone(saved);apply();editing=false;cancelAnimationFrame(frame);root.remove();boxes.clear();document.body.classList.remove('interface-layout-editing');for(const id of ['title-screen','creator-screen','game-screen'])document.getElementById(id).hidden=true;document.getElementById('settings-screen').hidden=false;renderSettings();}
  function btn(text,action){const b=document.createElement('button');b.type='button';b.textContent=text;b.addEventListener('click',action);return b;}
  function field(label,k){const l=document.createElement('label'),input=document.createElement('input');l.textContent=label;input.type='number';input.step=k==='sx'||k==='sy'?'1':'1';input.min=k==='sx'||k==='sy'?'10':'-10000';input.max=k==='sx'||k==='sy'?'400':'10000';input.addEventListener('input',()=>{if(!selected||!Number.isFinite(input.valueAsNumber))return;const before=layout[selected]||defaults(),v={...before};if(k==='sx'||k==='sy'){const next=limit(input.valueAsNumber/100,.1,4);if(locked){const factor=limit(next/before[k],Math.max(.1/before.sx,.1/before.sy),Math.min(4/before.sx,4/before.sy));v.sx*=factor;v.sy*=factor;}else v[k]=next;}else v[k]=limit(input.valueAsNumber,-10000,10000);layout[selected]=v;apply();for(const other of ['sx','sy'])if(other!==k)fields[other].value=String(Math.round(v[other]*10000)/100);});fields[k]=input;l.append(input);return l;}
@@ -63,6 +65,6 @@ const InterfaceLayout=(()=>{
   }apply();tick();message('배치는 저장 버튼으로 보관합니다. Esc는 취소, Ctrl+Alt+I는 편집 열기입니다.');
  }
  function renderSettingsButton(root){root.append(btn('인터페이스 위치 / 크기 편집',start));}
- if(typeof document.addEventListener==='function'){document.addEventListener('DOMContentLoaded',apply);document.addEventListener('keydown',e=>{if(editing&&e.key==='Escape'){e.preventDefault();end(false);}else if(e.ctrlKey&&e.altKey&&e.key.toLowerCase()==='i'){e.preventDefault();if(!editing){if(!settingsOpen)toggleSettings();start();}}});}
- return {validate,resizeFrom,moveFrom,renderSettingsButton,start};
+ if(typeof document.addEventListener==='function'){document.addEventListener('DOMContentLoaded',apply);window.addEventListener('resize',()=>{const next=storageKey();if(next===activeStorageKey||editing)return;activeStorageKey=next;try{layout=validate(JSON.parse(localStorage.getItem(activeStorageKey)||'{"version":1,"elements":{}}'));}catch{layout={};}saved=clone(layout);apply();});document.addEventListener('keydown',e=>{if(editing&&e.key==='Escape'){e.preventDefault();end(false);}else if(e.ctrlKey&&e.altKey&&e.key.toLowerCase()==='i'){e.preventDefault();if(!editing){if(!settingsOpen)toggleSettings();start();}}});}
+ return {validate,resizeFrom,moveFrom,storageKey,renderSettingsButton,start};
 })();
