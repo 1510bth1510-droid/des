@@ -1,7 +1,9 @@
 "use strict";
 
 // 메인 화면은 각 패널을 한 번씩만 그립니다. 패널 렌더링은 게임 시간을 소모하지 않습니다.
+let lastLoadedEvent=null;
 function render() {
+  if(hasRun&&lastLoadedEvent!==currentEvent){lastLoadedEvent=currentEvent;if(typeof ScreenLoading!=="undefined"&&!ScreenLoading.active)return ScreenLoading.run(render);}
   if (!hasRun) return;
   syncThermalStates(player);
   if(currentEvent==='shop_restaurant'){encounterShop=null;if(player.eventStory?.entries?.some(e=>e.text?.includes('식당 주인이 주문서를')))player.eventStory=null;}

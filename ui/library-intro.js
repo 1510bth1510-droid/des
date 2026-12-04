@@ -4,6 +4,9 @@ const LIBRARY_GENDER = 7, LIBRARY_APPEARANCE = 8, LIBRARY_RACE = 8;
 const LIBRARY_SCENES = CONTENT_DATA.settings.libraryIntro.scenes;
 let libraryScene = null;
 let libraryGuideKnown=false;
+let libraryNameEntered=false;
+const LIBRARY_NAME_SCENE=29;
+const libraryNameScene={title:"기록할 이름",revealGuide:true,paragraphs:['소노는 빈 책의 첫 줄에 펜을 가져갔다. "새 삶에서는 어떤 이름으로 불러 드릴까요?"'],choices:[]};
 const INTRO_FALL_SHAKE_TEXT='바닥을 향해 떨어지고 있다는 걸 알아차렸다.';
 let introShakeTargets=[];
 function openingLibraryCause() {
@@ -34,20 +37,23 @@ function updateIntroTextEffects(){
  for(const span of introShakeTargets){if(span.dataset.played==='true')continue;const rect=span.getBoundingClientRect();if(rect.top<=window.innerHeight*.85&&(rect.bottom??rect.top+1)>=0&&(rect.height??1)>0){span.dataset.played='true';}}
 }
 function startLibraryIntro() {
+  if(typeof ScreenLoading!=="undefined"&&!ScreenLoading.active)return ScreenLoading.run(startLibraryIntro);
   if (hasRun && !player.dead) return showGame();
   libraryGuideKnown=false;
+  libraryNameEntered=false;
   showCreator();
   openLibraryScene(0);
 }
 function skipLibraryIntro(){
  if($('creator-screen').hidden||libraryScene===null||libraryScene>=7&&libraryScene<=10)return;
- openLibraryScene(LIBRARY_RACE);
+ openLibraryScene(libraryNameEntered?LIBRARY_RACE:LIBRARY_NAME_SCENE);
 }
 function openLibraryScene(index) {
-  if(index>=LIBRARY_GENDER&&index<=10){index=10;CreatorBook.openIdentity();}
+  if(typeof ScreenLoading!=="undefined"&&!ScreenLoading.active)return ScreenLoading.run(()=>openLibraryScene(index));
+  if(index>=LIBRARY_GENDER&&index<=10){index=libraryNameEntered?10:LIBRARY_NAME_SCENE;if(index===10)CreatorBook.openIdentity();}
   introShakeTargets=[];
   libraryScene=index;
-  const scene=LIBRARY_SCENES[index];
+  const scene=index===LIBRARY_NAME_SCENE?libraryNameScene:LIBRARY_SCENES[index];
   if(scene?.revealGuide)libraryGuideKnown=true;
   const name=$('library-speaker-name');name.hidden=index<5||!scene;name.textContent=name.hidden?'':libraryGuideKnown?'소노':'???';
   const greetingName=$('library-greeting-speaker');greetingName.hidden=!scene?.greeting;greetingName.textContent=scene?.greeting?(libraryGuideKnown?'소노':'???'):'';
@@ -88,6 +94,13 @@ function openLibraryScene(index) {
   $('library-storyteller').hidden=!(speech||scene.greeting);
   $('library-greeting').hidden=!scene.greeting;
   writeLibraryText($('library-greeting'),scene.greeting||'',true);
+  if(index===LIBRARY_NAME_SCENE){
+    const label=document.createElement('label'),input=document.createElement('input');
+    label.className='library-name-entry';label.textContent='새 삶의 이름';input.id='library-name-input';input.type='text';input.maxLength=20;input.autocomplete='off';input.value=draft.name||'';label.append(input);textPanel.append(label);
+    const proceed=button('이 이름으로 기록한다.',()=>{const value=input.value.trim();if(!value){input.focus();return;}draft.name=value;libraryNameEntered=true;openLibraryScene(10);});
+    input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();proceed.click();}});
+    $('library-scene-choices').replaceChildren(proceed);heading.focus();window.scrollTo(0,0);alignLibraryPortrait();return;
+  }
   const choices=scene.choices;
   $('library-scene-choices').replaceChildren(...choices.map(([label,next])=>button(label,()=>{
     if (libraryScene!==index) return;
@@ -103,7 +116,7 @@ function openLibraryScene(index) {
 }
 function renderLibraryCreatorStage() {
   const staged=libraryScene!==null;
-  const scene=LIBRARY_SCENES[libraryScene];
+  const scene=libraryScene===LIBRARY_NAME_SCENE?libraryNameScene:LIBRARY_SCENES[libraryScene];
   const falling=libraryScene===0;
   const configuring=staged&&libraryScene>=LIBRARY_GENDER&&libraryScene<=10;
   const showSono=!!scene&&(libraryScene>=5||!!scene.greeting);

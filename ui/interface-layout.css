@@ -15,3 +15,8 @@ body #interface-layout-editor .layout-fields input{width:100%;min-width:0;box-si
 body #interface-layout-editor .layout-actions{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;}
 body #interface-layout-editor button{font:13px/1.5 sans-serif;padding:6px;min-height:30px;}
 body #interface-layout-editor .layout-tools.folded>:not(h2):not(:last-child){display:none!important;}
+body #interface-layout-editor .layout-resize-x,body #interface-layout-editor .layout-resize-y{position:absolute;background:#c14828!important;border:2px solid #fff;box-sizing:border-box;}
+body #interface-layout-editor .layout-resize-x{right:-7px;top:calc(50% - 12px);width:14px;height:24px;cursor:ew-resize;}
+body #interface-layout-editor .layout-resize-y{bottom:-7px;left:calc(50% - 12px);height:14px;width:24px;cursor:ns-resize;}
+body #interface-layout-editor .layout-tools>label{display:flex;align-items:center;gap:8px;margin:10px 0;font:13px/1.5 sans-serif;}
+body #interface-layout-editor .layout-tools>label input[type=number]{width:90px;padding:6px;}

@@ -1,0 +1,37 @@
+body #screen-loading {position:fixed;inset:0;z-index:2147483646;display:grid;place-items:center;padding:24px;box-sizing:border-box;background:#101827!important;color:#eadfc1!important;}
+body #screen-loading[hidden] {display:none!important;}
+body #screen-loading .loading-content {max-width:600px;text-align:center;color:inherit!important;}
+body #screen-loading p,body #screen-loading span {color:inherit!important;font-size:18px;line-height:1.8;}
+body #screen-loading .loading-label {font-size:22px;margin-bottom:28px;}
+body #screen-loading .loading-pixels {display:block;animation:loading-blink 1s steps(2,end) infinite;}
+@keyframes loading-blink {50%{opacity:.3;}}
+@media(prefers-reduced-motion:reduce){body #screen-loading .loading-pixels{animation:none;}}
+/* Text-only navigation retains its full touch target. */
+body #creator-screen[data-stage=intro] #library-skip-controls {left:auto!important;right:20px!important;top:20px!important;}
+body :is(#library-skip,#creator-book-prev,#creator-book-next),body :is(#library-skip,#creator-book-prev,#creator-book-next):hover:enabled,body :is(#library-skip,#creator-book-prev,#creator-book-next):disabled {background:none!important;border:0!important;border-image:none!important;box-shadow:none!important;outline:none!important;border-radius:0!important;}
+body :is(#library-skip,#creator-book-prev,#creator-book-next):focus-visible {outline:2px dotted #725d32!important;outline-offset:-3px;}
+body :is(#library-skip,#creator-book-prev,#creator-book-next)>.pixel-button-art {display:none!important;}
+body .library-name-entry {display:grid;gap:12px;max-width:360px;margin:32px auto;font-size:18px;}
+body .library-name-entry input {font:inherit;padding:12px;box-sizing:border-box;width:100%;}
+/* The painted mirror occupies 28×55 source pixels inside the supplied 64×64 PNG. */
+body #creator-layout:has(> #creator-screen:not([hidden])) {width:calc(100% - 20px);}
+body .creator-book-workspace {grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;}
+body #creator-mirror {width:100%;margin-top:40px;}
+body .creator-mirror-surface {width:100%;height:auto;aspect-ratio:28 / 55;}
+body #creator-mirror .creator-mirror-frame {width:calc(100% * 64 / 28);height:auto;aspect-ratio:1;left:calc(-100% * 18 / 28);top:calc(-100% * 4 / 55);}
+body #creator-layout .creator-book-workspace > #trait-summary-dock {height:auto;aspect-ratio:28 / 55;margin-top:40px!important;}
+body #creator-layout .creator-book-workspace #trait-summary {min-height:100%;}
+body #creator-book-grid[data-gender=true] {grid-template-rows:minmax(0,1fr);}
+body #creator-book-grid[data-gender=true] .book-gender-card {height:100%;box-sizing:border-box;}
+body #creator-book-grid[data-gender=true] .cyoa-card .cyoa-card-image {height:70%;max-height:none;min-height:0;object-fit:contain;}
+body #creator-book-grid[data-gender=true] .book-gender-card h4 {font-size:20px;margin-top:10px;}
+body #creator-book-grid[data-gender=true] .book-gender-card p {font-size:14px;}
+@media(max-width:1100px){
+ body .creator-book-workspace {grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+ body #creator-mirror {width:min(100%,180px);}
+ body #creator-layout .creator-book-workspace > #trait-summary-dock {width:min(100%,180px)!important;}
+}
+body #game-screen .story-panel {min-height:var(--paper-size)!important;}
+body:has(#creator-screen:not([hidden])) #creator-layout > #creator-screen[data-stage=intro] {min-height:max(100svh,var(--paper-size))!important;}
+
+body:has(#creator-screen:not([hidden])) #creator-layout > #creator-screen[data-stage][data-book=true] {width:100%!important;max-width:100%!important;}

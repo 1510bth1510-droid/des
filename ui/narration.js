@@ -41,6 +41,7 @@ function finishTypewriter() {
   $("choices").hidden = false;
 }
 function showGame() {
+  if(typeof ScreenLoading!=="undefined"&&!ScreenLoading.active)return ScreenLoading.run(showGame);
   $("creator-screen").hidden = true;
   $("title-screen").hidden = true;
   $("game-screen").hidden = false;
@@ -50,6 +51,8 @@ function showGame() {
   $("chapter-title").focus();
 }
 function showTitle(e) {
+  if(e)e.preventDefault();
+  if(typeof ScreenLoading!=="undefined"&&!ScreenLoading.active)return ScreenLoading.run(()=>showTitle());
   renderJourneyContinue();
   if (e) e.preventDefault();
   stopTypewriter();

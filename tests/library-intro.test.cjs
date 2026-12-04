@@ -61,7 +61,9 @@ create().run(`
   chooseLibrary(1);
   assert(el('library-scene-text').textContent.includes('출발할 곳의 말'));
   chooseLibrary(1);
-  assert.equal(libraryScene,10);assert.equal(el('creator-screen').dataset.book,'true');
+  assert.equal(libraryScene,LIBRARY_NAME_SCENE);assert(el('library-scene-text').textContent.includes('어떤 이름'));
+  el('library-scene-text').children.find(n=>n.className==='library-name-entry').children[0].value='새이름';chooseLibrary(0);
+  assert.equal(draft.name,'새이름');assert.equal(libraryScene,10);assert.equal(el('creator-screen').dataset.book,'true');
   assert(!draft.races.length);assert(el('create-button').disabled);
   assert(el('creator-appearance-page').hidden && el('creator-race-page').hidden);
   const gender=el('appearance-options').children[0].children[1];gender.value='남성';gender.fire('change');
@@ -89,7 +91,7 @@ create().run(`
   for(let i=0;i<3;i++)choices.children[0].fire('click');
   assert.equal(libraryScene,5);
   choices.children[0].fire('click');
-  assert.equal(libraryScene,10);
+  assert.equal(libraryScene,LIBRARY_NAME_SCENE);
 `);
 
 create(undefined,.99).run(`

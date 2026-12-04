@@ -17,6 +17,7 @@ const developer = {
   forcing: false
 };
 function toggleSettings() {
+  if(typeof ScreenLoading!=="undefined"&&!ScreenLoading.active)return ScreenLoading.run(toggleSettings);
   if (settingsOpen) return closeSettings();
   settingsReturn = ['title-screen', 'creator-screen', 'game-screen'].find(id => !$(id).hidden) || 'title-screen';
   settingsFallScroll = settingsReturn==='creator-screen' && libraryScene===0 ? window.scrollY : null;
@@ -27,6 +28,7 @@ function toggleSettings() {
   renderSettings();
 }
 function closeSettings() {
+  if(typeof ScreenLoading!=="undefined"&&!ScreenLoading.active)return ScreenLoading.run(closeSettings);
   settingsOpen = false;
   $('settings-screen').hidden = true;
   $(settingsReturn || 'title-screen').hidden = false;

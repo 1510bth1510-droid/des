@@ -145,7 +145,7 @@ function chosenCongenital(d) {
 }
 function commitCharacter() {
   if(!validStartingAge(draft)||!validStartingPossessions(draft))return;
-  if (!draft?.races?.length || libraryScene===0 || LIBRARY_SCENES[libraryScene] || !draft || !HANDEDNESS_OPTIONS.includes(draft.handedness) || !Object.hasOwn(ORIENTATIONS,draft.orientation) || draft.hybridMode && draft.races.length < 2 || hasRun && !player.dead || meta.bank < draftCost() || DEATH_STATS.some(k => draftStats()[k] <= 0)) return;
+  if (!draft?.races?.length || libraryScene===LIBRARY_NAME_SCENE || libraryScene===0 || LIBRARY_SCENES[libraryScene] || !draft || !HANDEDNESS_OPTIONS.includes(draft.handedness) || !Object.hasOwn(ORIENTATIONS,draft.orientation) || draft.hybridMode && draft.races.length < 2 || hasRun && !player.dead || meta.bank < draftCost() || DEATH_STATS.some(k => draftStats()[k] <= 0)) return;
   const info = raceInfo(draft),
     stats = creationBaseStats(draft),
     missing = chosenMissing(draft);

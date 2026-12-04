@@ -10,7 +10,7 @@ g.run(`
  document.querySelector=()=>null;
  draft=newTestDraft();libraryScene=10;$('creator-screen').hidden=false;renderCreator();
  assert.equal($('creator-book-marks').children.length,7);
- assert.equal($('creator-book-grid').children.length,12);
+ assert.equal($('creator-book-grid').children.length,2);
  assert(CreatorBook.state.chapters[0].length>6);
  assert(CreatorBook.state.chapters[0].some(p=>p.topic.startsWith('종족')));
  assert(CreatorBook.state.chapters[0].some(p=>p.topic==='외모'));
@@ -21,7 +21,7 @@ g.run(`
  male.children.find(n=>n.tagName==='BUTTON').fire('click');assert.equal(draft.gender,'남성');
  $('creator-book-grid').children[1].children.find(n=>n.tagName==='BUTTON').fire('click');assert.equal(draft.gender,'여성');
  assert.equal($('creator-mirror').hidden,false);
- for(let i=0;i<12;i++){const slot=$('creator-book-grid').children[i];assert.equal(slot.style.gridColumn,String(Math.floor(i/6)*3+i%2+1));assert.equal(slot.style.gridRow,String(Math.floor(i%6/2)+1));}
+ assert.equal(male.style.gridColumn,'1 / 3');assert.equal(female.style.gridColumn,'4 / 6');assert.equal(male.style.gridRow,'1 / -1');
  assert.equal(CreatorBook.state.mark,0);assert.equal(CreatorBook.state.pages[0],0);
 
  $('creator-book-next').fire('click');

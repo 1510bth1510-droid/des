@@ -65,13 +65,13 @@ const CreatorBook=(()=>{
  function identityPages(){
   const card=(title,...nodes)=>{const box=document.createElement('article');box.className='trait-card book-setting-card';const h=document.createElement('h4');h.textContent=title;box.append(h,...nodes);return box;};
   const input=(title,type,value,min,max,change)=>{const label=document.createElement('label'),control=document.createElement('input');label.textContent=title;control.type=type;control.value=value;if(min!==undefined)control.min=min;if(max!==undefined)control.max=max;control.setAttribute('aria-label',title);control.addEventListener('change',()=>change(control.value));label.append(control);return label;};
-  const name=input('이름','text',draft.name,undefined,undefined,v=>{draft.name=v.slice(0,20);renderCreator();});
+
   const genders=[['남성','male'],['여성','female']].map(([value,file])=>{
    const image=document.createElement('img');image.src='assets/gender-'+file+'.png';image.alt=value;image.width=64;image.height=64;image.className='book-gender-image';
    const choose=button(value,()=>{draft.gender=value;renderCreator();});choose.setAttribute('aria-pressed',String(draft.gender===value));choose.setAttribute('aria-label',value+' 선택');
    const option=card(value,image,paragraph(value+'으로 태어납니다.','trait-description'),choose);option.className+=' book-gender-card';option.dataset.selected=String(draft.gender===value);return option;
   });
-  const base=batch([...genders,card('이름',name)],'성별 / 이름');
+  const base=[{topic:'성별',genderSpread:true,items:genders.map(card=>({card}))}];
   const raceEntries=Object.entries(RACES).filter(([,v])=>!v.raceType||v.raceType==='normal');
   const raceCards=[...$('race-options').children].map((n,i)=>card(raceEntries[i]?.[1].name||'종족',n,paragraph(raceEntries[i]?.[1].description||'','trait-description')));
   const info=raceInfo(draft);
@@ -108,6 +108,8 @@ const CreatorBook=(()=>{
   for(const card of cards)decorateCyoaCard(card,state.mark);
   const slots=[...cards];while(slots.length<pageCapacity()){const empty=document.createElement('div');empty.className='book-empty-slot';empty.setAttribute('aria-hidden','true');slots.push(empty);}
   slots.forEach((slot,i)=>{slot.style.gridColumn=String(pageCapacity()===4?(i<2?1:3):Math.floor(i/6)*3+i%2+1);slot.style.gridRow=String(pageCapacity()===4?i%2+1:Math.floor(i%6/2)+1);});
+  if(page.genderSpread){slots.length=2;slots.forEach((slot,i)=>{slot.style.gridColumn=pageCapacity()===4?(i===0?'1':'3'):(i===0?'1 / 3':'4 / 6');slot.style.gridRow='1 / -1';});}
+  $('creator-book-grid').dataset.gender=String(!!page.genderSpread);
   $('creator-book-grid').replaceChildren(...slots);
   $('creator-book-counter').textContent=(index+1)+' / '+Math.max(1,pages.length);
   $('creator-book-prev').disabled=index===0;$('creator-book-next').disabled=index>=pages.length-1;
