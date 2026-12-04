@@ -12,7 +12,7 @@ body :is(#library-skip,#creator-book-prev,#creator-book-next),body :is(#library-
 body :is(#library-skip,#creator-book-prev,#creator-book-next):focus-visible {outline:2px dotted #725d32!important;outline-offset:-3px;}
 body :is(#library-skip,#creator-book-prev,#creator-book-next)>.pixel-button-art {display:none!important;}
 body .library-name-entry {display:grid;gap:12px;max-width:360px;margin:32px auto;font-size:18px;}
-body .library-name-entry input {font:inherit;padding:12px;box-sizing:border-box;width:100%;}
+body #creator-screen .library-name-entry input,body #creator-screen .library-name-entry input:focus {font:inherit;padding:6px 0;box-sizing:border-box;width:100%;background:transparent!important;border:0!important;border-bottom:1px solid #6d5738!important;border-radius:0!important;box-shadow:none!important;outline:none!important;}
 /* The painted mirror occupies 28×55 source pixels inside the supplied 64×64 PNG. */
 body #creator-layout:has(> #creator-screen:not([hidden])) {width:calc(100% - 20px);}
 body .creator-book-workspace {grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;}
@@ -35,3 +35,5 @@ body #game-screen .story-panel {min-height:var(--paper-size)!important;}
 body:has(#creator-screen:not([hidden])) #creator-layout > #creator-screen[data-stage=intro] {min-height:max(100svh,var(--paper-size))!important;}
 
 body:has(#creator-screen:not([hidden])) #creator-layout > #creator-screen[data-stage][data-book=true] {width:100%!important;max-width:100%!important;}
+
+body #creator-custom-portrait {background-color:#f3ead7!important;padding:8px;box-sizing:border-box;color:#111!important;}

@@ -204,7 +204,6 @@ function renderCreator() {
     invalid = DEATH_STATS.filter(k => s[k] <= 0);
   $("creation-stats").textContent = Object.entries(STAT_DEFS).map(([k, d]) => `${d.label} ${s[k]}`).join(" / ");
   $("creation-warning").textContent = !validStartingPossessions(draft)?'가방 용량 초과.':invalid.length ? `시작 불가: ${invalid.map(k => STAT_DEFS[k].label).join(", ")} 0 이하.` : meta.bank < draftCost() ? "잔여 인과 부족." : '';
-  if (!draft.races.length) $('creation-warning').textContent = '종족 미선택.';
   if (mixed && draft.races.length < 2) $('creation-warning').textContent = '혼혈: 종족 2개 이상.';
   $("create-button").disabled = !draft.races.length || !validStartingPossessions(draft)||!draft.handedness || !draft.orientation || invalid.length > 0 || meta.bank < draftCost() || mixed && draft.races.length < 2;
   renderLibraryCreatorStage();

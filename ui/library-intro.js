@@ -96,7 +96,7 @@ function openLibraryScene(index) {
   writeLibraryText($('library-greeting'),scene.greeting||'',true);
   if(index===LIBRARY_NAME_SCENE){
     const label=document.createElement('label'),input=document.createElement('input');
-    label.className='library-name-entry';label.textContent='새 삶의 이름';input.id='library-name-input';input.type='text';input.maxLength=20;input.autocomplete='off';input.value=draft.name||'';label.append(input);textPanel.append(label);
+    label.className='library-name-entry';input.setAttribute('aria-label','이름');input.id='library-name-input';input.type='text';input.maxLength=20;input.autocomplete='off';input.value=draft.name==='여행자'?'':draft.name||'';label.append(input);textPanel.append(label);
     const proceed=button('이 이름으로 기록한다.',()=>{const value=input.value.trim();if(!value){input.focus();return;}draft.name=value;libraryNameEntered=true;openLibraryScene(10);});
     input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();proceed.click();}});
     $('library-scene-choices').replaceChildren(proceed);heading.focus();window.scrollTo(0,0);alignLibraryPortrait();return;
