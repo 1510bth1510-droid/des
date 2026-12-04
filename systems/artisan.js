@@ -4,11 +4,11 @@ const ARTISAN_JOBS=['blacksmith','tailor','cook','baker','pastryChef','brewer','
 const SMITH_RECIPES=['armor_helmet','armor_greaves','armor_cuirass','armor_armoredGloves','armor_armoredBoots'];
 const CHURCH_COOLDOWN=240;
 const WORKSHOP_TIERS=[
-  {price:2500,rent:6,capacity:3,chance:.55,visits:.2,home:900},
-  {price:5000,rent:10,capacity:5,chance:.64,visits:.35,home:1600},
-  {price:9000,rent:16,capacity:8,chance:.73,visits:.5,home:2800},
-  {price:15000,rent:24,capacity:12,chance:.81,visits:.68,home:4500},
-  {price:24000,rent:36,capacity:16,chance:.88,visits:.85,home:7000}
+  {price:25000,rent:30,capacity:3,chance:.55,visits:.2,home:9000},
+  {price:50000,rent:50,capacity:5,chance:.64,visits:.35,home:16000},
+  {price:90000,rent:80,capacity:8,chance:.73,visits:.5,home:28000},
+  {price:150000,rent:120,capacity:12,chance:.81,visits:.68,home:45000},
+  {price:240000,rent:180,capacity:16,chance:.88,visits:.85,home:70000}
 ];
 const CUSTOMER_TIERS=[
   {name:'신입 모험가',fame:-1000,grades:[4,5]},
@@ -95,6 +95,8 @@ function forgeWorkshopItem(type,material,mode='normal') {
   const bag={...player.inventory,[quote.input]:player.inventory[quote.input]-quote.units};
   if (!canAddGood(quote.output,bag)) return notify('완성품을 받을 가방 공간이 필요합니다.');
   const result=smithRoll(shop,mode);
+  if(player.gold<quote.fee)return notify('연료와 작업 소모품 비용이 부족합니다.');
+  player.gold-=quote.fee;
   addGood(quote.input,-quote.units);
   smithNotice(result,quote.input,quote.units);
   let output;
@@ -151,8 +153,8 @@ function customerOrder(customer,region,day) {
   const supplied=Math.random()<.5;
   const input=materialInputId(chosen.material);
   const low=Math.max(50,Math.ceil(GOODS[chosen.id].price*.6));
-  const ratio=clamp(Math.floor(2+(GOODS[input]?.price || 0)*chosen.units/low),2,10);
-  return {...chosen,kind:'forge',customer:customer.name,personality:customer.personality,dialogue:customer.dialogue,supplied,input,reward:low*(supplied?1:ratio),due:(day+3+Math.floor(Math.random()*5))*24,region};
+  const materialCost=(GOODS[input]?.price||0)*chosen.units;
+  return {...chosen,kind:'forge',customer:customer.name,personality:customer.personality,dialogue:customer.dialogue,supplied,input,reward:low+(supplied?0:materialCost),due:(day+3+Math.floor(Math.random()*5))*24,region};
 }
 function advanceWorkshops() {
   const day=Math.floor(player.elapsedHours/24);

@@ -42,7 +42,7 @@ function buildRunedGood(baseId,runes){
  const base=GOODS[baseId];if(!base?.weaponType||!Array.isArray(runes)||runes.length>CONTENT_DATA.settings.runes.maxSlots||runes.some(id=>!CONTENT_DATA.tables.runes[id]))throw new Error('잘못된 각인 무기');
  const out=JSON.parse(JSON.stringify(base));out.baseId=baseId;out.runes=[...runes];out.bonuses={...base.bonuses};out.runeEffects={};out.runeBonuses={};
  for(const id of runes){const r=CONTENT_DATA.tables.runes[id];for(const [k,n]of Object.entries(r.bonuses||{})){out.bonuses[k]=(out.bonuses[k]||0)+n;out.runeBonuses[k]=(out.runeBonuses[k]||0)+n;}for(const [k,n]of Object.entries(r.effect||{}))out.runeEffects[k]=(out.runeEffects[k]||0)+n;}
- out.name=base.name+" \""+runes.map(id=>CONTENT_DATA.tables.runes[id].name).join(" / ")+"\"";out.price=base.price+runes.reduce((n,id)=>n+runePrice(id),0);return out;
+ out.name=base.name+" \""+runes.map(id=>CONTENT_DATA.tables.runes[id].name).join(" / ")+"\"";out.price=base.price+runes.reduce((n,id)=>n+runePrice(id,true)*1.5,0);return out;
 }
 function hydrateRunedGoods(owner){for(const [id,g]of Object.entries(owner?.customGoods||{})){if(!/^engraved_\d+$/.test(id))throw new Error('잘못된 각인 ID');GOODS[id]=buildRunedGood(g.baseId,g.runes);}}
 function engraveRune(weaponId,runeId,self=false,slot=0){

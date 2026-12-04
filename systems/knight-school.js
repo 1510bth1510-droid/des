@@ -1,6 +1,6 @@
 'use strict';
 
-const KNIGHT_TUITION=500;
+const KNIGHT_TUITION=3000;
 const KNIGHT_REQUIREMENTS={wis:8,str:8,dex:8,hp:120,sp:120,agi:8,def:5};
 const KNIGHT_SUBJECTS={
   wis:['역사 수업','수학 수업','문학 수업'],
@@ -17,7 +17,7 @@ const MAGIC_SUBJECTS={
   magicPower:["마나의 흐름 관찰 / 다른 학생의 관측값과 비교합니다.","역류를 막는 회로 실습 / \"잠깐, 수치를 한 번 더 읽어 주세요.\""]
 };
 function academyDefinition(magic=false) {
-  return magic ? {state:player.magicSchool,prefix:'magicSchool',name:'하리온 마법 학교',requirements:MAGIC_REQUIREMENTS,subjects:MAGIC_SUBJECTS,tuition:400}
+  return magic ? {state:player.magicSchool,prefix:'magicSchool',name:'하리온 마법 학교',requirements:MAGIC_REQUIREMENTS,subjects:MAGIC_SUBJECTS,tuition:8000}
     : {state:player.knightSchool,prefix:'knight',name:'푸클로 기사 학교',requirements:KNIGHT_REQUIREMENTS,subjects:KNIGHT_SUBJECTS,tuition:KNIGHT_TUITION};
 }
 function collectKnightTuition() {

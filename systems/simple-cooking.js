@@ -27,6 +27,7 @@ function simpleCook(id,selected){
  for(const {key,stored,carried}of taken){if(stored){site.pantry[key]-=stored;(site.pantryAges?.[key]||[]).splice(0,stored);if(!site.pantry[key]){delete site.pantry[key];delete site.pantryAges?.[key];}}if(carried)addGood(key,-carried);}
  if(toBag)addGood(id,batches);else{site.pantry[id]=(site.pantry[id]||0)+batches;site.pantryAges||={};(site.pantryAges[id]||=[]).push(...Array(batches).fill(player.elapsedHours));}
  const item=GOODS[id],complexity=Math.max(1,Object.keys(item.cookingIngredients).length),xp=item.ingredientProduct?0:cookingCompletionXP(complexity,item.price,batches);grantCareerXP('chef',xp);foodRecordCompletion(foodClass(item,{parts:[],steps:[],method:null}),xp);
+ spendMinutes(batches*(item.ingredientProduct?5:10));
  chefLog(item.name+' '+batches+"개 완성 / 경험치 +"+Math.round(xp*100)/100);return {id,count:batches,destination:toBag?'bag':'pantry',xp};
 }
 function simpleRecipeSelection(id){const dish=GOODS[id],selection={};if(!dish?.cookingIngredients)return null;for(const[required,n]of Object.entries(dish.cookingIngredients)){let count=n;for(const actual of simpleIngredients().filter(k=>simpleIngredientMatches(required,k)).sort((a,b)=>a===required?-1:b===required?1:a.localeCompare(b))){const take=Math.min(count,simpleIngredientCount(actual)-(selection[actual]||0));if(take>0){selection[actual]=(selection[actual]||0)+take;count-=take;}if(!count)break;}if(count)return null;}return selection;}

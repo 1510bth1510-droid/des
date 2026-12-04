@@ -9,10 +9,10 @@ function workWoodcutQuest(active) {
   if (active.templateId !== 'chopWood') return false;
   const strength = getStats().str;
   const [pay,text] = strength >= 18
-    ? [24,'도끼가 닿을 때마다 장작이 곧게 갈라집니다. 나무꾼이 장작더미를 보고 약속한 값보다 더 얹어 주겠다고 합니다.']
+    ? [120,'도끼가 닿을 때마다 장작이 곧게 갈라집니다. 나무꾼이 장작더미를 보고 약속한 값보다 더 얹어 주겠다고 합니다.']
     : strength >= 8
-      ? [16,'몇 토막은 두 번씩 내리쳐야 했지만, 해가 기울기 전에 장작을 모두 팼습니다.']
-      : [8,'도끼날이 매번 나무에 끼입니다. 나무꾼은 크기가 제각각인 장작을 보고도 한 일만큼은 쳐 주겠다고 합니다.'];
+      ? [90,'몇 토막은 두 번씩 내리쳐야 했지만, 해가 기울기 전에 장작을 모두 팼습니다.']
+      : [60,'도끼날이 매번 나무에 끼입니다. 나무꾼은 크기가 제각각인 장작을 보고도 한 일만큼은 쳐 주겠다고 합니다.'];
   active.quest.reward.gold = Math.ceil(pay*(active.rewardMultiplier||1));
   const result = text + '\n' + woodcutStrength() + " / 의뢰금 " + pay + '동화';
   if (Math.random() < .1 && arrive('woodcutContest',{keepLocation:true,keepChanges:true})) {

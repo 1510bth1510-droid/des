@@ -175,3 +175,5 @@ require('./title-calendar-interaction.test.cjs');
 require('./title-theater-alert.test.cjs');
 
 require('./title-discoveries.test.cjs');
+
+require('./economy-v2.test.cjs');

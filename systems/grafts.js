@@ -39,7 +39,7 @@ function donorPartItem(id) {
   const processed=form==='prepared';
   const species=race && donorSpecies(race);
   if (prefix!=='donor' || extra!==undefined || (form!==undefined && !processed) || !species || !Object.hasOwn(BODY_PARTS,part) || !GRAFT_SIZES.includes(size)) return null;
-  return {name:processed?'간을 한 육포':species.name+'의 '+BODY_PARTS[part],kind:'item',category:'신체 부위',grade:4,price:120,stackable:true,
+  return {name:processed?'간을 한 육포':species.name+'의 '+BODY_PARTS[part],kind:'item',category:'신체 부위',grade:4,price:300,stackable:true,
     description:processed?'말려서 가공한 식량입니다.':({small:'소형',medium:'중형',large:'대형',huge:'초대형'}[size])+' 신체 부위. '+(part==='head'?'머리는 이식할 수 없습니다.':'Dr. 슈타인의 이식 재료로 쓸 수 있습니다.'),donor:{race,part,size,processed}};
 }
 function installGraftTraits() {

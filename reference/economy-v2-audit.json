@@ -1,0 +1,1740 @@
+{
+  "version": 2,
+  "units": {
+    "version": 2,
+    "unit": "copper",
+    "copperWon": 1000,
+    "silverCopper": 100,
+    "goldCopper": 10000,
+    "goldWon": 10000000,
+    "silverWon": 100000,
+    "priceAnchor": "travelBread",
+    "priceAnchorCopper": 2,
+    "legacyGoldToCopper": 1,
+    "basis": "게임 설계 기준: 동화 1=1,000원. 식비·수작업 임금·재료 소모·마법의 희소성을 별도로 반영. 실제 중세 물가의 환산표가 아님.",
+    "physicalCoins": true,
+    "eastNyangMun": 1000,
+    "eastJeonMun": 100,
+    "copperMun": 2,
+    "exchangeFee": 0.001,
+    "monthlyStorageFee": 0.01,
+    "billFee": 0.001,
+    "baseInventory": 5,
+    "rates": {
+      "unskilledDay": 60,
+      "skilledDay": 120,
+      "mageDay": 500,
+      "forgeDay": 12,
+      "meal": 5,
+      "inn": 15
+    }
+  },
+  "itemCount": 2550,
+  "recipeCount": 701,
+  "categories": {
+    "material": 385,
+    "other": 66,
+    "magicBook": 64,
+    "equipment": 76,
+    "book": 128,
+    "martialBook": 235,
+    "magic": 245,
+    "food": 30,
+    "rune": 70,
+    "handmade": 171,
+    "luxury": 14,
+    "ingredient": 359,
+    "recipe": 701,
+    "currency": 6
+  },
+  "sourceReferences": [
+    {
+      "file": "systems/arena.js",
+      "line": 81
+    },
+    {
+      "file": "systems/arena.js",
+      "line": 83
+    },
+    {
+      "file": "systems/arena.js",
+      "line": 84
+    },
+    {
+      "file": "systems/arena.js",
+      "line": 89
+    },
+    {
+      "file": "systems/arena.js",
+      "line": 90
+    },
+    {
+      "file": "systems/artisan.js",
+      "line": 7
+    },
+    {
+      "file": "systems/artisan.js",
+      "line": 8
+    },
+    {
+      "file": "systems/artisan.js",
+      "line": 9
+    },
+    {
+      "file": "systems/artisan.js",
+      "line": 10
+    },
+    {
+      "file": "systems/artisan.js",
+      "line": 11
+    },
+    {
+      "file": "systems/artisan.js",
+      "line": 65
+    },
+    {
+      "file": "systems/artisan.js",
+      "line": 66
+    },
+    {
+      "file": "systems/artisan.js",
+      "line": 71
+    },
+    {
+      "file": "systems/artisan.js",
+      "line": 72
+    },
+    {
+      "file": "systems/artisan.js",
+      "line": 80
+    },
+    {
+      "file": "systems/artisan.js",
+      "line": 81
+    },
+    {
+      "file": "systems/artisan.js",
+      "line": 82
+    },
+    {
+      "file": "systems/artisan.js",
+      "line": 98
+    },
+    {
+      "file": "systems/artisan.js",
+      "line": 99
+    },
+    {
+      "file": "systems/artisan.js",
+      "line": 136
+    },
+    {
+      "file": "systems/artisan.js",
+      "line": 137
+    },
+    {
+      "file": "systems/artisan.js",
+      "line": 138
+    },
+    {
+      "file": "systems/artisan.js",
+      "line": 155
+    },
+    {
+      "file": "systems/artisan.js",
+      "line": 156
+    },
+    {
+      "file": "systems/artisan.js",
+      "line": 169
+    },
+    {
+      "file": "systems/artisan.js",
+      "line": 172
+    },
+    {
+      "file": "systems/artisan.js",
+      "line": 251
+    },
+    {
+      "file": "systems/artisan.js",
+      "line": 252
+    },
+    {
+      "file": "systems/artisan.js",
+      "line": 260
+    },
+    {
+      "file": "systems/artisan.js",
+      "line": 264
+    },
+    {
+      "file": "systems/artisan.js",
+      "line": 277
+    },
+    {
+      "file": "systems/artisan.js",
+      "line": 282
+    },
+    {
+      "file": "systems/artisan.js",
+      "line": 286
+    },
+    {
+      "file": "systems/artisan.js",
+      "line": 296
+    },
+    {
+      "file": "systems/artisan.js",
+      "line": 324
+    },
+    {
+      "file": "systems/artisan.js",
+      "line": 336
+    },
+    {
+      "file": "systems/artisan.js",
+      "line": 337
+    },
+    {
+      "file": "systems/artisan.js",
+      "line": 365
+    },
+    {
+      "file": "systems/artisan.js",
+      "line": 372
+    },
+    {
+      "file": "systems/artisan.js",
+      "line": 394
+    },
+    {
+      "file": "systems/artisan.js",
+      "line": 398
+    },
+    {
+      "file": "systems/banking.js",
+      "line": 42
+    },
+    {
+      "file": "systems/banking.js",
+      "line": 44
+    },
+    {
+      "file": "systems/banking.js",
+      "line": 48
+    },
+    {
+      "file": "systems/banking.js",
+      "line": 51
+    },
+    {
+      "file": "systems/banking.js",
+      "line": 56
+    },
+    {
+      "file": "systems/banking.js",
+      "line": 57
+    },
+    {
+      "file": "systems/banking.js",
+      "line": 60
+    },
+    {
+      "file": "systems/banking.js",
+      "line": 62
+    },
+    {
+      "file": "systems/banking.js",
+      "line": 64
+    },
+    {
+      "file": "systems/banking.js",
+      "line": 68
+    },
+    {
+      "file": "systems/banking.js",
+      "line": 102
+    },
+    {
+      "file": "systems/banking.js",
+      "line": 103
+    },
+    {
+      "file": "systems/banking.js",
+      "line": 105
+    },
+    {
+      "file": "systems/banking.js",
+      "line": 107
+    },
+    {
+      "file": "systems/banking.js",
+      "line": 109
+    },
+    {
+      "file": "systems/banking.js",
+      "line": 111
+    },
+    {
+      "file": "systems/banking.js",
+      "line": 114
+    },
+    {
+      "file": "systems/banking.js",
+      "line": 137
+    },
+    {
+      "file": "systems/banking.js",
+      "line": 139
+    },
+    {
+      "file": "systems/character.js",
+      "line": 156
+    },
+    {
+      "file": "systems/character.js",
+      "line": 179
+    },
+    {
+      "file": "systems/chef.js",
+      "line": 22
+    },
+    {
+      "file": "systems/chef.js",
+      "line": 26
+    },
+    {
+      "file": "systems/chef.js",
+      "line": 73
+    },
+    {
+      "file": "systems/chef.js",
+      "line": 74
+    },
+    {
+      "file": "systems/chef.js",
+      "line": 78
+    },
+    {
+      "file": "systems/chef.js",
+      "line": 114
+    },
+    {
+      "file": "systems/chef.js",
+      "line": 116
+    },
+    {
+      "file": "systems/chef.js",
+      "line": 117
+    },
+    {
+      "file": "systems/chef.js",
+      "line": 121
+    },
+    {
+      "file": "systems/chef.js",
+      "line": 122
+    },
+    {
+      "file": "systems/chef.js",
+      "line": 125
+    },
+    {
+      "file": "systems/chef.js",
+      "line": 126
+    },
+    {
+      "file": "systems/chef.js",
+      "line": 127
+    },
+    {
+      "file": "systems/chef.js",
+      "line": 159
+    },
+    {
+      "file": "systems/chef.js",
+      "line": 161
+    },
+    {
+      "file": "systems/chef.js",
+      "line": 172
+    },
+    {
+      "file": "systems/chef.js",
+      "line": 173
+    },
+    {
+      "file": "systems/chef.js",
+      "line": 194
+    },
+    {
+      "file": "systems/chef.js",
+      "line": 205
+    },
+    {
+      "file": "systems/chef.js",
+      "line": 224
+    },
+    {
+      "file": "systems/chef.js",
+      "line": 237
+    },
+    {
+      "file": "systems/chef.js",
+      "line": 265
+    },
+    {
+      "file": "systems/chef.js",
+      "line": 266
+    },
+    {
+      "file": "systems/chef.js",
+      "line": 268
+    },
+    {
+      "file": "systems/chef.js",
+      "line": 272
+    },
+    {
+      "file": "systems/chef.js",
+      "line": 274
+    },
+    {
+      "file": "systems/chef.js",
+      "line": 288
+    },
+    {
+      "file": "systems/clock.js",
+      "line": 37
+    },
+    {
+      "file": "systems/combat.js",
+      "line": 363
+    },
+    {
+      "file": "systems/combat.js",
+      "line": 378
+    },
+    {
+      "file": "systems/combat.js",
+      "line": 384
+    },
+    {
+      "file": "systems/combat.js",
+      "line": 385
+    },
+    {
+      "file": "systems/commerce.js",
+      "line": 125
+    },
+    {
+      "file": "systems/commerce.js",
+      "line": 127
+    },
+    {
+      "file": "systems/commerce.js",
+      "line": 213
+    },
+    {
+      "file": "systems/commerce.js",
+      "line": 214
+    },
+    {
+      "file": "systems/commerce.js",
+      "line": 252
+    },
+    {
+      "file": "systems/conditions.js",
+      "line": 49
+    },
+    {
+      "file": "systems/conditions.js",
+      "line": 79
+    },
+    {
+      "file": "systems/conditions.js",
+      "line": 94
+    },
+    {
+      "file": "systems/conditions.js",
+      "line": 95
+    },
+    {
+      "file": "systems/conditions.js",
+      "line": 97
+    },
+    {
+      "file": "systems/conditions.js",
+      "line": 181
+    },
+    {
+      "file": "systems/conditions.js",
+      "line": 185
+    },
+    {
+      "file": "systems/content-runtime.js",
+      "line": 286
+    },
+    {
+      "file": "systems/cooking-engine.js",
+      "line": 18
+    },
+    {
+      "file": "systems/cooking-engine.js",
+      "line": 21
+    },
+    {
+      "file": "systems/cooking-engine.js",
+      "line": 33
+    },
+    {
+      "file": "systems/cooking-engine.js",
+      "line": 89
+    },
+    {
+      "file": "systems/cooking-engine.js",
+      "line": 91
+    },
+    {
+      "file": "systems/cooking-engine.js",
+      "line": 93
+    },
+    {
+      "file": "systems/cooking-engine.js",
+      "line": 101
+    },
+    {
+      "file": "systems/cooking-engine.js",
+      "line": 184
+    },
+    {
+      "file": "systems/cooking-engine.js",
+      "line": 201
+    },
+    {
+      "file": "systems/cooking.js",
+      "line": 17
+    },
+    {
+      "file": "systems/cooking.js",
+      "line": 18
+    },
+    {
+      "file": "systems/cooking.js",
+      "line": 64
+    },
+    {
+      "file": "systems/cooking.js",
+      "line": 68
+    },
+    {
+      "file": "systems/cooking.js",
+      "line": 74
+    },
+    {
+      "file": "systems/crafting.js",
+      "line": 15
+    },
+    {
+      "file": "systems/crafting.js",
+      "line": 25
+    },
+    {
+      "file": "systems/crafting.js",
+      "line": 26
+    },
+    {
+      "file": "systems/crafting.js",
+      "line": 42
+    },
+    {
+      "file": "systems/developer-console.js",
+      "line": 318
+    },
+    {
+      "file": "systems/developer-console.js",
+      "line": 713
+    },
+    {
+      "file": "systems/developer-console.js",
+      "line": 799
+    },
+    {
+      "file": "systems/developer-console.js",
+      "line": 850
+    },
+    {
+      "file": "systems/developer-console.js",
+      "line": 925
+    },
+    {
+      "file": "systems/developer-console.js",
+      "line": 1240
+    },
+    {
+      "file": "systems/developer-console.js",
+      "line": 1329
+    },
+    {
+      "file": "systems/developer-console.js",
+      "line": 1339
+    },
+    {
+      "file": "systems/developer-console.js",
+      "line": 1541
+    },
+    {
+      "file": "systems/economy.js",
+      "line": 2
+    },
+    {
+      "file": "systems/economy.js",
+      "line": 4
+    },
+    {
+      "file": "systems/economy.js",
+      "line": 10
+    },
+    {
+      "file": "systems/economy.js",
+      "line": 11
+    },
+    {
+      "file": "systems/economy.js",
+      "line": 16
+    },
+    {
+      "file": "systems/economy.js",
+      "line": 17
+    },
+    {
+      "file": "systems/economy.js",
+      "line": 18
+    },
+    {
+      "file": "systems/economy.js",
+      "line": 19
+    },
+    {
+      "file": "systems/encounter-stories.js",
+      "line": 78
+    },
+    {
+      "file": "systems/encounter-stories.js",
+      "line": 88
+    },
+    {
+      "file": "systems/encounter-stories.js",
+      "line": 175
+    },
+    {
+      "file": "systems/encounter-stories.js",
+      "line": 176
+    },
+    {
+      "file": "systems/encounters.js",
+      "line": 35
+    },
+    {
+      "file": "systems/encounters.js",
+      "line": 38
+    },
+    {
+      "file": "systems/equipment.js",
+      "line": 61
+    },
+    {
+      "file": "systems/equipment.js",
+      "line": 110
+    },
+    {
+      "file": "systems/equipment.js",
+      "line": 111
+    },
+    {
+      "file": "systems/events.js",
+      "line": 85
+    },
+    {
+      "file": "systems/events.js",
+      "line": 211
+    },
+    {
+      "file": "systems/events.js",
+      "line": 241
+    },
+    {
+      "file": "systems/evolution.js",
+      "line": 9
+    },
+    {
+      "file": "systems/evolution.js",
+      "line": 13
+    },
+    {
+      "file": "systems/field-exploration.js",
+      "line": 40
+    },
+    {
+      "file": "systems/field-exploration.js",
+      "line": 84
+    },
+    {
+      "file": "systems/field-exploration.js",
+      "line": 85
+    },
+    {
+      "file": "systems/field-exploration.js",
+      "line": 87
+    },
+    {
+      "file": "systems/field-exploration.js",
+      "line": 89
+    },
+    {
+      "file": "systems/field-exploration.js",
+      "line": 100
+    },
+    {
+      "file": "systems/field-exploration.js",
+      "line": 101
+    },
+    {
+      "file": "systems/field-exploration.js",
+      "line": 102
+    },
+    {
+      "file": "systems/field-exploration.js",
+      "line": 175
+    },
+    {
+      "file": "systems/field-exploration.js",
+      "line": 176
+    },
+    {
+      "file": "systems/food-compat.js",
+      "line": 18
+    },
+    {
+      "file": "systems/food-life.js",
+      "line": 20
+    },
+    {
+      "file": "systems/food-life.js",
+      "line": 33
+    },
+    {
+      "file": "systems/food-life.js",
+      "line": 37
+    },
+    {
+      "file": "systems/food-life.js",
+      "line": 42
+    },
+    {
+      "file": "systems/food-life.js",
+      "line": 43
+    },
+    {
+      "file": "systems/food-life.js",
+      "line": 51
+    },
+    {
+      "file": "systems/food-life.js",
+      "line": 56
+    },
+    {
+      "file": "systems/grafts.js",
+      "line": 42
+    },
+    {
+      "file": "systems/grafts.js",
+      "line": 137
+    },
+    {
+      "file": "systems/grafts.js",
+      "line": 145
+    },
+    {
+      "file": "systems/grafts.js",
+      "line": 187
+    },
+    {
+      "file": "systems/grafts.js",
+      "line": 194
+    },
+    {
+      "file": "systems/grafts.js",
+      "line": 200
+    },
+    {
+      "file": "systems/guild.js",
+      "line": 43
+    },
+    {
+      "file": "systems/guild.js",
+      "line": 44
+    },
+    {
+      "file": "systems/guild.js",
+      "line": 48
+    },
+    {
+      "file": "systems/guild.js",
+      "line": 159
+    },
+    {
+      "file": "systems/guild.js",
+      "line": 172
+    },
+    {
+      "file": "systems/hunts.js",
+      "line": 129
+    },
+    {
+      "file": "systems/hunts.js",
+      "line": 131
+    },
+    {
+      "file": "systems/hunts.js",
+      "line": 135
+    },
+    {
+      "file": "systems/hunts.js",
+      "line": 136
+    },
+    {
+      "file": "systems/inventory.js",
+      "line": 26
+    },
+    {
+      "file": "systems/inventory.js",
+      "line": 27
+    },
+    {
+      "file": "systems/inventory.js",
+      "line": 33
+    },
+    {
+      "file": "systems/inventory.js",
+      "line": 34
+    },
+    {
+      "file": "systems/inventory.js",
+      "line": 51
+    },
+    {
+      "file": "systems/journal.js",
+      "line": 51
+    },
+    {
+      "file": "systems/knight-school.js",
+      "line": 20
+    },
+    {
+      "file": "systems/knight-school.js",
+      "line": 21
+    },
+    {
+      "file": "systems/knight-school.js",
+      "line": 25
+    },
+    {
+      "file": "systems/knight-school.js",
+      "line": 27
+    },
+    {
+      "file": "systems/knight-school.js",
+      "line": 35
+    },
+    {
+      "file": "systems/knight-school.js",
+      "line": 37
+    },
+    {
+      "file": "systems/knight-school.js",
+      "line": 42
+    },
+    {
+      "file": "systems/knight-school.js",
+      "line": 52
+    },
+    {
+      "file": "systems/knight-school.js",
+      "line": 53
+    },
+    {
+      "file": "systems/knight-school.js",
+      "line": 104
+    },
+    {
+      "file": "systems/knight-school.js",
+      "line": 148
+    },
+    {
+      "file": "systems/law.js",
+      "line": 59
+    },
+    {
+      "file": "systems/law.js",
+      "line": 61
+    },
+    {
+      "file": "systems/law.js",
+      "line": 62
+    },
+    {
+      "file": "systems/law.js",
+      "line": 64
+    },
+    {
+      "file": "systems/law.js",
+      "line": 69
+    },
+    {
+      "file": "systems/law.js",
+      "line": 77
+    },
+    {
+      "file": "systems/life-events.js",
+      "line": 9
+    },
+    {
+      "file": "systems/life-events.js",
+      "line": 32
+    },
+    {
+      "file": "systems/life-events.js",
+      "line": 47
+    },
+    {
+      "file": "systems/life-events.js",
+      "line": 58
+    },
+    {
+      "file": "systems/life-events.js",
+      "line": 64
+    },
+    {
+      "file": "systems/life-events.js",
+      "line": 77
+    },
+    {
+      "file": "systems/life-events.js",
+      "line": 78
+    },
+    {
+      "file": "systems/life-events.js",
+      "line": 79
+    },
+    {
+      "file": "systems/life-events.js",
+      "line": 95
+    },
+    {
+      "file": "systems/life-events.js",
+      "line": 96
+    },
+    {
+      "file": "systems/life-events.js",
+      "line": 97
+    },
+    {
+      "file": "systems/life-events.js",
+      "line": 98
+    },
+    {
+      "file": "systems/life-events.js",
+      "line": 99
+    },
+    {
+      "file": "systems/life-events.js",
+      "line": 101
+    },
+    {
+      "file": "systems/life-events.js",
+      "line": 103
+    },
+    {
+      "file": "systems/life-events.js",
+      "line": 104
+    },
+    {
+      "file": "systems/life-events.js",
+      "line": 105
+    },
+    {
+      "file": "systems/life-events.js",
+      "line": 106
+    },
+    {
+      "file": "systems/life-events.js",
+      "line": 109
+    },
+    {
+      "file": "systems/material-model.js",
+      "line": 36
+    },
+    {
+      "file": "systems/material-model.js",
+      "line": 41
+    },
+    {
+      "file": "systems/new-life.js",
+      "line": 19
+    },
+    {
+      "file": "systems/new-life.js",
+      "line": 20
+    },
+    {
+      "file": "systems/new-life.js",
+      "line": 21
+    },
+    {
+      "file": "systems/new-life.js",
+      "line": 40
+    },
+    {
+      "file": "systems/new-life.js",
+      "line": 41
+    },
+    {
+      "file": "systems/new-life.js",
+      "line": 53
+    },
+    {
+      "file": "systems/new-life.js",
+      "line": 112
+    },
+    {
+      "file": "systems/new-life.js",
+      "line": 158
+    },
+    {
+      "file": "systems/new-life.js",
+      "line": 177
+    },
+    {
+      "file": "systems/new-life.js",
+      "line": 185
+    },
+    {
+      "file": "systems/new-life.js",
+      "line": 186
+    },
+    {
+      "file": "systems/new-life.js",
+      "line": 201
+    },
+    {
+      "file": "systems/new-life.js",
+      "line": 205
+    },
+    {
+      "file": "systems/new-life.js",
+      "line": 210
+    },
+    {
+      "file": "systems/new-life.js",
+      "line": 211
+    },
+    {
+      "file": "systems/new-life.js",
+      "line": 278
+    },
+    {
+      "file": "systems/nutrition-language.js",
+      "line": 34
+    },
+    {
+      "file": "systems/party.js",
+      "line": 201
+    },
+    {
+      "file": "systems/phoenix-art.js",
+      "line": 19
+    },
+    {
+      "file": "systems/phoenix-art.js",
+      "line": 22
+    },
+    {
+      "file": "systems/progression.js",
+      "line": 11
+    },
+    {
+      "file": "systems/psyche.js",
+      "line": 57
+    },
+    {
+      "file": "systems/psyche.js",
+      "line": 182
+    },
+    {
+      "file": "systems/psyche.js",
+      "line": 184
+    },
+    {
+      "file": "systems/reputation.js",
+      "line": 26
+    },
+    {
+      "file": "systems/reputation.js",
+      "line": 27
+    },
+    {
+      "file": "systems/reputation.js",
+      "line": 28
+    },
+    {
+      "file": "systems/reputation.js",
+      "line": 30
+    },
+    {
+      "file": "systems/runes.js",
+      "line": 45
+    },
+    {
+      "file": "systems/runes.js",
+      "line": 51
+    },
+    {
+      "file": "systems/runes.js",
+      "line": 53
+    },
+    {
+      "file": "systems/shop-theft-traits.js",
+      "line": 69
+    },
+    {
+      "file": "systems/simple-cooking.js",
+      "line": 6
+    },
+    {
+      "file": "systems/simple-cooking.js",
+      "line": 8
+    },
+    {
+      "file": "systems/simple-cooking.js",
+      "line": 29
+    },
+    {
+      "file": "systems/smithing.js",
+      "line": 9
+    },
+    {
+      "file": "systems/smithing.js",
+      "line": 10
+    },
+    {
+      "file": "systems/smithing.js",
+      "line": 11
+    },
+    {
+      "file": "systems/smithing.js",
+      "line": 46
+    },
+    {
+      "file": "systems/smithing.js",
+      "line": 101
+    },
+    {
+      "file": "systems/smithing.js",
+      "line": 103
+    },
+    {
+      "file": "systems/smithing.js",
+      "line": 124
+    },
+    {
+      "file": "systems/smithing.js",
+      "line": 196
+    },
+    {
+      "file": "systems/smithing.js",
+      "line": 197
+    },
+    {
+      "file": "systems/smithing.js",
+      "line": 283
+    },
+    {
+      "file": "systems/smithing.js",
+      "line": 284
+    },
+    {
+      "file": "systems/smithing.js",
+      "line": 286
+    },
+    {
+      "file": "systems/smithing.js",
+      "line": 314
+    },
+    {
+      "file": "systems/smithing.js",
+      "line": 316
+    },
+    {
+      "file": "systems/smithing.js",
+      "line": 337
+    },
+    {
+      "file": "systems/smithing.js",
+      "line": 338
+    },
+    {
+      "file": "systems/smithing.js",
+      "line": 340
+    },
+    {
+      "file": "systems/smithing.js",
+      "line": 353
+    },
+    {
+      "file": "systems/smithing.js",
+      "line": 355
+    },
+    {
+      "file": "systems/smithing.js",
+      "line": 357
+    },
+    {
+      "file": "systems/smithing.js",
+      "line": 358
+    },
+    {
+      "file": "systems/smithing.js",
+      "line": 359
+    },
+    {
+      "file": "systems/smithing.js",
+      "line": 360
+    },
+    {
+      "file": "systems/smithing.js",
+      "line": 362
+    },
+    {
+      "file": "systems/smithing.js",
+      "line": 373
+    },
+    {
+      "file": "systems/smithing.js",
+      "line": 374
+    },
+    {
+      "file": "systems/smithing.js",
+      "line": 375
+    },
+    {
+      "file": "systems/smithing.js",
+      "line": 376
+    },
+    {
+      "file": "systems/smithing.js",
+      "line": 378
+    },
+    {
+      "file": "systems/smithing.js",
+      "line": 393
+    },
+    {
+      "file": "systems/smithing.js",
+      "line": 397
+    },
+    {
+      "file": "systems/smithing.js",
+      "line": 400
+    },
+    {
+      "file": "systems/smithing.js",
+      "line": 492
+    },
+    {
+      "file": "systems/smithing.js",
+      "line": 493
+    },
+    {
+      "file": "systems/smithing.js",
+      "line": 495
+    },
+    {
+      "file": "systems/smithing.js",
+      "line": 531
+    },
+    {
+      "file": "systems/smithing.js",
+      "line": 535
+    },
+    {
+      "file": "systems/smithing.js",
+      "line": 536
+    },
+    {
+      "file": "systems/smithing.js",
+      "line": 550
+    },
+    {
+      "file": "systems/smithing.js",
+      "line": 551
+    },
+    {
+      "file": "systems/starting-possessions.js",
+      "line": 8
+    },
+    {
+      "file": "systems/starting-possessions.js",
+      "line": 41
+    },
+    {
+      "file": "systems/starting-possessions.js",
+      "line": 64
+    },
+    {
+      "file": "systems/starting-possessions.js",
+      "line": 71
+    },
+    {
+      "file": "systems/starting-possessions.js",
+      "line": 72
+    },
+    {
+      "file": "systems/starting-possessions.js",
+      "line": 73
+    },
+    {
+      "file": "systems/starting-possessions.js",
+      "line": 74
+    },
+    {
+      "file": "systems/starting-possessions.js",
+      "line": 79
+    },
+    {
+      "file": "systems/starting-possessions.js",
+      "line": 80
+    },
+    {
+      "file": "systems/starting-possessions.js",
+      "line": 81
+    },
+    {
+      "file": "systems/teaching.js",
+      "line": 91
+    },
+    {
+      "file": "systems/teaching.js",
+      "line": 93
+    },
+    {
+      "file": "systems/teaching.js",
+      "line": 94
+    },
+    {
+      "file": "systems/teaching.js",
+      "line": 181
+    },
+    {
+      "file": "systems/teaching.js",
+      "line": 182
+    },
+    {
+      "file": "systems/teaching.js",
+      "line": 188
+    },
+    {
+      "file": "systems/teaching.js",
+      "line": 193
+    },
+    {
+      "file": "systems/tower.js",
+      "line": 25
+    },
+    {
+      "file": "systems/tower.js",
+      "line": 32
+    },
+    {
+      "file": "systems/tower.js",
+      "line": 33
+    },
+    {
+      "file": "systems/travel.js",
+      "line": 286
+    },
+    {
+      "file": "systems/travel.js",
+      "line": 287
+    },
+    {
+      "file": "systems/underground-life.js",
+      "line": 51
+    },
+    {
+      "file": "systems/underground-life.js",
+      "line": 52
+    },
+    {
+      "file": "systems/underground-life.js",
+      "line": 76
+    },
+    {
+      "file": "systems/underground-life.js",
+      "line": 77
+    },
+    {
+      "file": "systems/underground-life.js",
+      "line": 82
+    },
+    {
+      "file": "systems/underworld.js",
+      "line": 59
+    },
+    {
+      "file": "systems/underworld.js",
+      "line": 65
+    },
+    {
+      "file": "systems/underworld.js",
+      "line": 66
+    },
+    {
+      "file": "systems/underworld.js",
+      "line": 87
+    },
+    {
+      "file": "systems/underworld.js",
+      "line": 88
+    },
+    {
+      "file": "systems/underworld.js",
+      "line": 126
+    },
+    {
+      "file": "systems/underworld.js",
+      "line": 127
+    },
+    {
+      "file": "systems/underworld.js",
+      "line": 128
+    },
+    {
+      "file": "systems/underworld.js",
+      "line": 134
+    },
+    {
+      "file": "systems/underworld.js",
+      "line": 141
+    },
+    {
+      "file": "systems/woodcut.js",
+      "line": 16
+    },
+    {
+      "file": "systems/woodcut.js",
+      "line": 17
+    },
+    {
+      "file": "shared/cooking-core.js",
+      "line": 73
+    },
+    {
+      "file": "shared/cooking-core.js",
+      "line": 74
+    },
+    {
+      "file": "shared/economy-model.js",
+      "line": 8
+    },
+    {
+      "file": "shared/economy-model.js",
+      "line": 10
+    },
+    {
+      "file": "shared/economy-model.js",
+      "line": 12
+    },
+    {
+      "file": "shared/economy-model.js",
+      "line": 30
+    },
+    {
+      "file": "shared/economy-model.js",
+      "line": 49
+    },
+    {
+      "file": "shared/economy-model.js",
+      "line": 50
+    },
+    {
+      "file": "shared/economy-model.js",
+      "line": 51
+    },
+    {
+      "file": "shared/economy-model.js",
+      "line": 52
+    },
+    {
+      "file": "shared/economy-model.js",
+      "line": 53
+    },
+    {
+      "file": "shared/economy-model.js",
+      "line": 56
+    },
+    {
+      "file": "shared/economy-model.js",
+      "line": 58
+    },
+    {
+      "file": "shared/economy-model.js",
+      "line": 62
+    },
+    {
+      "file": "shared/economy-model.js",
+      "line": 65
+    },
+    {
+      "file": "shared/economy-model.js",
+      "line": 67
+    },
+    {
+      "file": "shared/economy-model.js",
+      "line": 68
+    },
+    {
+      "file": "shared/economy-model.js",
+      "line": 69
+    },
+    {
+      "file": "shared/economy-model.js",
+      "line": 72
+    },
+    {
+      "file": "shared/economy-model.js",
+      "line": 78
+    },
+    {
+      "file": "shared/economy-model.js",
+      "line": 80
+    },
+    {
+      "file": "shared/economy-model.js",
+      "line": 83
+    },
+    {
+      "file": "shared/economy-model.js",
+      "line": 84
+    },
+    {
+      "file": "shared/economy-model.js",
+      "line": 85
+    },
+    {
+      "file": "shared/item-spec.js",
+      "line": 18
+    },
+    {
+      "file": "shared/item-spec.js",
+      "line": 19
+    },
+    {
+      "file": "shared/item-spec.js",
+      "line": 69
+    },
+    {
+      "file": "shared/item-spec.js",
+      "line": 72
+    },
+    {
+      "file": "shared/item-spec.js",
+      "line": 84
+    },
+    {
+      "file": "shared/item-spec.js",
+      "line": 85
+    },
+    {
+      "file": "shared/shop-tags.js",
+      "line": 4
+    },
+    {
+      "file": "ui/chef.js",
+      "line": 15
+    },
+    {
+      "file": "ui/chef.js",
+      "line": 25
+    },
+    {
+      "file": "ui/chef.js",
+      "line": 45
+    },
+    {
+      "file": "ui/chef.js",
+      "line": 46
+    },
+    {
+      "file": "ui/chef.js",
+      "line": 47
+    },
+    {
+      "file": "ui/chef.js",
+      "line": 49
+    },
+    {
+      "file": "ui/chef.js",
+      "line": 56
+    },
+    {
+      "file": "ui/chef.js",
+      "line": 57
+    },
+    {
+      "file": "ui/chef.js",
+      "line": 65
+    },
+    {
+      "file": "ui/chef.js",
+      "line": 72
+    },
+    {
+      "file": "ui/chef.js",
+      "line": 92
+    },
+    {
+      "file": "ui/components.js",
+      "line": 210
+    },
+    {
+      "file": "ui/components.js",
+      "line": 257
+    },
+    {
+      "file": "ui/components.js",
+      "line": 258
+    },
+    {
+      "file": "ui/cooking-engine.js",
+      "line": 61
+    },
+    {
+      "file": "ui/events.js",
+      "line": 143
+    },
+    {
+      "file": "ui/events.js",
+      "line": 144
+    },
+    {
+      "file": "ui/events.js",
+      "line": 153
+    },
+    {
+      "file": "ui/events.js",
+      "line": 155
+    },
+    {
+      "file": "ui/food-life.js",
+      "line": 10
+    },
+    {
+      "file": "ui/food-life.js",
+      "line": 11
+    },
+    {
+      "file": "ui/food-life.js",
+      "line": 14
+    },
+    {
+      "file": "ui/game.js",
+      "line": 232
+    },
+    {
+      "file": "ui/game.js",
+      "line": 234
+    },
+    {
+      "file": "ui/game.js",
+      "line": 239
+    },
+    {
+      "file": "ui/game.js",
+      "line": 240
+    },
+    {
+      "file": "ui/game.js",
+      "line": 251
+    },
+    {
+      "file": "ui/game.js",
+      "line": 252
+    },
+    {
+      "file": "ui/guild.js",
+      "line": 7
+    },
+    {
+      "file": "ui/guild.js",
+      "line": 12
+    },
+    {
+      "file": "ui/guild.js",
+      "line": 26
+    },
+    {
+      "file": "ui/new-life.js",
+      "line": 10
+    },
+    {
+      "file": "ui/new-life.js",
+      "line": 11
+    },
+    {
+      "file": "ui/new-life.js",
+      "line": 25
+    },
+    {
+      "file": "ui/new-life.js",
+      "line": 33
+    },
+    {
+      "file": "ui/new-life.js",
+      "line": 61
+    },
+    {
+      "file": "data/goods.js",
+      "line": 15
+    }
+  ],
+  "excludedNumericFields": [
+    "MP/SP/AP cost",
+    "특성/출신 배경 인과 포인트",
+    "경험치",
+    "시간",
+    "전투력",
+    "수량",
+    "확률 및 배율"
+  ],
+  "runtimeProducers": [
+    "ItemSpecRules.applyMaterial",
+    "buildHarvestMaterial",
+    "monsterTrophy",
+    "buildRunedGood",
+    "smithVariant",
+    "simpleCook",
+    "CookingCore.evaluate (legacy)",
+    "chefMealGood",
+    "goldenEggGood",
+    "bankNoteGood",
+    "antiqueGood",
+    "donorPartItem"
+  ],
+  "notes": [
+    "v1 콘텐츠를 게임·편집기 시작 시 한번만 v2로 변환한다. 편집기 내보내기는 v2 실제 가격을 저장한다.",
+    "원화는 게임 설계 기준이며 실제 중세 물가 또는 귀금속 시세를 환산한 값이 아니다.",
+    "보존되는 고정 사례금·기부금·벌금·등록비도 동화 단위로 해석한다. 확률·통행 시간·스탯 비용은 돈으로 환산하지 않는다."
+  ]
+}

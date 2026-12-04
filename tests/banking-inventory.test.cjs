@@ -5,24 +5,24 @@ assert.equal(data.tables.goods.material_orichalcum.price>data.tables.goods.mater
 create().run(`
 draft=newTestDraft();commitCharacter();showGame();
 assert.equal(limits().inventory,5);player.inventory={};player.gold=100;
-assert.equal(player.gold,100);assert.equal(player.inventory.coin_silver,10);
+assert.equal(player.gold,100);assert.equal(player.inventory.coin_silver,1);
 addGood('smallHealingPotion',12);addGood('weapon_dagger',2);
 assert.equal(inventoryCount(),4);assert.equal(isStackableGood('weapon_throwingKnife'),false);
 player.inventory={coin_gold:1};
 currentEvent='shop_general';encounterShop={id:'general',stock:['travelBread'],cash:2,buybackLimit:20,soldCount:0};bindShopCoins(encounterShop);
 const prior=JSON.stringify(player.inventory);buy('travelBread');assert(encounterShop.changeWarning);assert.equal(JSON.stringify(player.inventory),prior);assert(encounterShop.stock.includes('travelBread'));
-buy('travelBread',true);assert.equal(player.inventory.travelBread,1);assert.equal(player.gold,2);assert.equal(encounterShop.cash,500);assert(!encounterShop.changeWarning);
+buy('travelBread',true);assert.equal(player.inventory.travelBread,1);assert.equal(player.gold,2);assert.equal(encounterShop.cash,10000);assert(!encounterShop.changeWarning);
 player.inventory={coin_gold:4};encounterShop=null;enterFacility('bank');assert.equal(currentEvent,'bankHall');
-const a=player.region;bankDeposit(1000);assert.equal(bankAccount().ticks,2000);assert.equal(player.gold,1000);
+const a=player.region;bankDeposit(1000);assert.equal(bankAccount().ticks,2000);assert.equal(player.gold,39000);
 player.elapsedHours+=HOURS_PER_MONTH;chargeBankFees();assert.equal(bankAccount().ticks,1980);
 issueBankNote(100);const id=Object.keys(player.banking.notes)[0];assert(player.inventory[id]===1);assert(!player.banking.notes[id].used);
 redeemBankNote(id);assert(player.inventory[id]===1);
 const b=Object.keys(REGIONS).find(k=>k!==a&&REGIONS[k].continent==='west'&&REGIONS[k].areas.bank);movePlayerToRegion(b);enterFacility('bank');assert.equal(bankAccount().ticks,0);const carried=player.gold;bankWithdraw(1);assert.equal(player.gold,carried);
 redeemBankNote(id);assert(!player.inventory[id]);assert(player.banking.notes[id].used);
 const once=player.gold;redeemBankNote(id);assert.equal(player.gold,once);
-player.inventory={coin_gold:1};exchangeCoins('coin_gold',1,'coin_mun');assert.equal(player.inventory.coin_mun,999);assert.equal(player.gold,499.5);
-const saved=JSON.stringify(createGameSave());loadGameSave(saved);assert.equal(player.gold,499.5);assert(player.banking.notes[id].used);assert.equal(player.banking.accounts[a].ticks,1980);
-player.inventory={coin_mun:1000};const east=Object.keys(REGIONS).find(k=>REGIONS[k].continent==='east'&&REGIONS[k].areas.bank);movePlayerToRegion(east);enterFacility('bank');assert.equal(bankName(),'금원전장');assert.equal(formatMoney(500),'1냥');exchangeCoins('coin_mun',1000,'coin_silver');assert.equal(player.inventory.coin_silver,49);assert.equal(player.inventory.coin_mun,19);
+player.inventory={coin_gold:1};exchangeCoins('coin_gold',1,'coin_mun');assert.equal(player.inventory.coin_mun,19980);assert.equal(player.gold,9990);
+const saved=JSON.stringify(createGameSave());loadGameSave(saved);assert.equal(player.gold,9990);assert(player.banking.notes[id].used);assert.equal(player.banking.accounts[a].ticks,1980);
+player.inventory={coin_mun:1000};const east=Object.keys(REGIONS).find(k=>REGIONS[k].continent==='east'&&REGIONS[k].areas.bank);movePlayerToRegion(east);enterFacility('bank');assert.equal(bankName(),'금원전장');assert.equal(formatMoney(500),'1냥');exchangeCoins('coin_mun',1000,'coin_silver');assert.equal(player.inventory.coin_silver,4);assert.equal(player.inventory.coin_jeon,1);assert.equal(player.inventory.coin_mun,99);
 `);
 create().run(`
 draft=newTestDraft();commitCharacter();showGame();player.stats.up=30;arrestPlayer();if(player.prison?.escort){const randomBefore=Math.random;Math.random=()=>.6;while(player.prison?.escort)advancePrisonEscort();Math.random=randomBefore;}renderEvent();assert(!$('choices').textContent.includes('훈련'));assert($('choices').textContent.includes('자기'));const strength=player.stats.str;trainAtLodging('str',4);assert.equal(player.stats.str,strength);
@@ -62,8 +62,8 @@ ENEMIES.chantDummy={...copy(ENEMIES.goblin),stats:{...BASE_STATS,hp:10000},arts:
 `);
 console.log('PASS: no remote overflow wallet, fractional storage fees, previous-run point floor and actual instant spell action');
 create().run(`
-draft=newTestDraft();commitCharacter();showGame();player.inventory={weapon_dagger:4,coin_copper:1};currentEvent='shop_general';encounterShop={id:'general',stock:['travelBread'],cash:2,soldCount:0};buy('travelBread');assert.equal(player.inventory.travelBread,1);assert.equal(inventoryCount(),5);assert.equal(player.gold,0);
-player.inventory={coin_gold:1};enterFacility('bank');exchangeCoins('coin_gold',1,'coin_silver');assert.equal(player.gold,499.5);
+draft=newTestDraft();commitCharacter();showGame();player.inventory={weapon_dagger:4,coin_copper:2};currentEvent='shop_general';encounterShop={id:'general',stock:['travelBread'],cash:2,soldCount:0};buy('travelBread');assert.equal(player.inventory.travelBread,1);assert.equal(inventoryCount(),5);assert.equal(player.gold,0);
+player.inventory={coin_gold:1};enterFacility('bank');exchangeCoins('coin_gold',1,'coin_silver');assert.equal(player.gold,9990);
 const before=JSON.stringify(player);const bad=createGameSave();bad.state.player.banking.accounts[player.region].ticks=-1;assert.throws(()=>loadGameSave(JSON.stringify(bad)));assert.equal(JSON.stringify(player),before);
 `);
 console.log('PASS: payment frees its occupied slot, denomination fee and invalid financial saves leave live state intact');

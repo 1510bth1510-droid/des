@@ -27,7 +27,7 @@ function shopPurchasePrice(item) {
   if (encounterShop?.id === 'usedBooks' && Number.isFinite(price)) return Math.ceil(price*.55*(encounterShop.bargained?.95:1));
   if (!Number.isFinite(price)) return Infinity;
   const special=encounterShop?.foreignPrice||1;
-  return Math.max(price>0?1:0,Math.round(price*special*(1-(encounterShop?.discount||0))*(encounterShop?.bargained?.95:1)));
+  return Math.max(price>0?.5:0,Math.round(price*special*(1-(encounterShop?.discount||0))*(encounterShop?.bargained?.95:1)*2)/2);
 }
 function bountyForCrime(karma) {
   const fameFactor=1+Math.max(0,player.fame)/500;

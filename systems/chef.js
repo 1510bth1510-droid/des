@@ -19,7 +19,7 @@ function chefMealGood(id){
  const base=CONTENT_DATA.tables.goods[match[1]],q=Number(match[2]);
  if(!base||!isChefSaleable(base)||q<50||q>200||!Number.isInteger(q))return;
  const adjective=q>=140?'일품 ':q>=115?'정성 들인 ':q<85?'서툴게 만든 ':'';
- return {...base,name:adjective+base.name,mealBase:match[1],mealQuality:q/100,price:Math.max(1,Math.round(base.price*q/100)),description:base.description+'\n음식 품질 '+q+'%입니다.'};
+ return {...base,name:adjective+base.name,mealBase:match[1],mealQuality:q/100,price:Math.max(0,Math.round(base.price*q/100*2)/2),description:base.description+'\n음식 품질 '+q+'%입니다.'};
 }
 function isChefSaleable(item){return item&&(item.category==='음식'||item.plant?.edible||item.abv!==undefined||item.cookingIngredients);}
 function chefBase(id){return GOODS[id]?.mealBase||id;}
@@ -111,7 +111,7 @@ function nextChefEmployment(first=false){
 }
 function chefPrepare(){
  if(!chefBusy()||!chefIsEmployed()||battle||player.dead)return;
- const wage=Math.max(5,Math.floor((8+getStats().dex*.3)*.8));chefState().shift.remaining--;
+ const wage=Math.max(20,Math.floor(30+getStats().dex*.5));chefState().shift.remaining--;
  spendTime(chefConfig().prepHours,3);if(player.dead)return;
  player.gold+=wage;
  chefLog('재료 손질을 마치고 '+wage+'동화를 받았습니다.');

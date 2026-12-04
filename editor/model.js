@@ -1693,6 +1693,7 @@ rightShoulder:'오른어깨',
       }));
       delete tier.stock;
     }
+    if(data.settings?.economy?.version<2){const economy=typeof EconomyModel!=='undefined'?EconomyModel:require('../shared/economy-model.js');economy.rebalance(data);}
     return data;
   }
   function catalogueEntries(data,view="all"){return Object.entries(data.tables.goods).filter(([,v])=>view==="all"?true:view==="plants"?!!v.plant:v.category==="음식"||v.category==="식재료"||!!v.cookingIngredients||!!v.plant?.edible);}

@@ -15,7 +15,7 @@ assert(!changeJob('unemployed'));
 player.elapsedHours+=240;
 assert(churchReady());
 
-testSetMoney(100000);player.stats.inventorySlots=100;
+testSetMoney(1000000);player.stats.inventorySlots=100;
 player.location='guild';arrive('guildHall',{keepLocation:true});
 buyProperty('home');
 assert(player.homes.includes(player.region));

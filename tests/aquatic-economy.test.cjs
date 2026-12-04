@@ -1,13 +1,13 @@
 const {create,assert}=require('./harness.cjs');
-const d=require('../data/content.json');
+const d=require('../shared/economy-model.js').rebalance(JSON.parse(JSON.stringify(require('../data/content.json'))));
 assert(!d.settings.astronomy.bodies);
-assert.equal(d.settings.economy.goldCopper,500);
-assert.equal(d.settings.economy.silverCopper,10);
-assert.equal(d.tables.goods.travelBread.price,1);
+assert.equal(d.settings.economy.goldCopper,10000);
+assert.equal(d.settings.economy.silverCopper,100);
+assert.equal(d.tables.goods.travelBread.price,2);
 create().run(`
 draft=newTestDraft();commitCharacter();showGame();
-assert.equal(formatMoney(1234),'2금화 23은화 4동화');
-assert.equal(formatMoney(500),'1금화');assert.equal(formatMoney(10),'1은화');
+assert.equal(formatMoney(1234),'12은화 34동화');
+assert.equal(formatMoney(500),'5은화');assert.equal(formatMoney(10),'10동화');
 assert.equal(currencyText('비용 120동화'),'비용 동화 120개');
 player.gold=1234;const before=player.gold;loadGameSave(JSON.stringify(createGameSave()));assert.equal(player.gold,before);
 for(const [id,plan]of [['bestiary_59','cephalopod'],['bestiary_60','whale'],['bestiary_62','merfolk'],['bestiary_120','crustacean']]){

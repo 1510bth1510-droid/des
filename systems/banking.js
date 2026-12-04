@@ -1,6 +1,6 @@
 'use strict';
 // One tick is one mun (half a copper). Physical coins are the sole carried balance.
-const COIN_TICKS={coin_gold:1000,coin_silver:20,coin_copper:2,coin_nyang:1000,coin_jeon:100,coin_mun:1};
+const COIN_TICKS={coin_gold:20000,coin_silver:200,coin_copper:2,coin_nyang:1000,coin_jeon:100,coin_mun:1};
 function isStackableGood(id){return !!GOODS[id]&&GOODS[id].kind!=='equipment';}
 function moneyTicks(amount){return Math.max(0,Math.round(amount*2));}
 function coinValue(bag){return Object.entries(COIN_TICKS).reduce((n,[id,v])=>n+Math.max(0,bag?.[id]||0)*v,0);}
@@ -12,7 +12,14 @@ function exactCoins(bag,ticks,ids=Object.keys(COIN_TICKS)){
 }
 function tenderCoins(bag,ticks,ids=Object.keys(COIN_TICKS)){
  const total=ids.reduce((n,id)=>n+(bag[id]||0)*COIN_TICKS[id],0);if(total<ticks)return null;
- for(let value=ticks;value<=Math.min(total,ticks+999);value++){const coins=exactCoins(bag,value,ids);if(coins)return {coins,value};}return null;
+ // Denominations form a divisibility chain. Check each rounding-up pivot once.
+ let remaining=ticks,paid=0,best=null;
+ for(const id of [...ids].sort((a,b)=>COIN_TICKS[b]-COIN_TICKS[a])){
+  const unit=COIN_TICKS[id],count=Math.max(0,bag[id]||0),take=Math.min(count,Math.floor(remaining/unit));
+  if(count>take){const value=paid+(take+1)*unit;if(value>=ticks&&(!best||value<best.value)){const coins=exactCoins(bag,value,ids);if(coins)best={coins,value};}}
+  paid+=take*unit;remaining-=take*unit;
+ }
+ return remaining===0?{coins:exactCoins(bag,ticks,ids),value:ticks}:best;
 }
 function partialCoins(bag,ticks){const out={};for(const id of Object.keys(COIN_TICKS).sort((a,b)=>COIN_TICKS[b]-COIN_TICKS[a])){const n=Math.min(bag[id]||0,Math.floor(ticks/COIN_TICKS[id]));if(n)out[id]=n;ticks-=n*COIN_TICKS[id];}return out;}
 function giveCoins(coins){
@@ -24,7 +31,14 @@ function setCarriedMoney(amount){
  if(delta>0)giveCoins(coinBundle(delta));
  if(delta<0){const tender=tenderCoins(player.inventory,-delta);if(!tender)return;changeBag(player.inventory,tender.coins,-1);giveCoins(coinBundle(tender.value+delta));}
 }
+function migrateCurrencyRecords(snapshot){
+ const owner=snapshot.player&&typeof snapshot.player==='object'?snapshot.player:snapshot;if(owner.currencyVersion>=2)return;
+ const old={coin_gold:1000,coin_silver:20,coin_copper:2};
+ const visit=x=>{if(!x||typeof x!=='object')return;let ticks=0,found=false;for(const[id,value]of Object.entries(old))if(Object.hasOwn(x,id)&&Number.isFinite(x[id])){found=true;ticks+=x[id]*value;delete x[id];}if(found)for(const[id,n]of Object.entries(coinBundle(ticks,'central_town')))x[id]=(x[id]||0)+n;for(const v of Object.values(x))if(v&&typeof v==='object')visit(v);};
+ visit(snapshot);owner.currencyVersion=2;
+}
 function bindPhysicalMoney(owner=player){
+ migrateCurrencyRecords(owner);
  const old=Number.isFinite(owner.gold)?owner.gold:0,physical=owner.currencyPhysical;
  owner.droppedCoins||={};owner.currencyPhysical=true;
  Object.defineProperty(owner,'gold',{enumerable:true,configurable:true,get(){return coinValue(owner.inventory)/2;},set(value){if(!Number.isFinite(value)||value<0)return;if(owner===player)setCarriedMoney(value);}});

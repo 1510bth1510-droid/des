@@ -17,7 +17,7 @@ function foodClass(recipe,tool){
 function foodCareerReady(id){const r=foodCareer(id);if(!r)return true;const f=foodLife();return !r.unlock||id==='restaurateur'?(!r.unlock||f.sales>=r.unlock):(f.made[id]||0)>=r.unlock;}
 function foodCompletion(result,recipe,tool,intermediate){
  const field=foodClass(recipe,tool),active=foodCareer(),focus=active?.focus?.includes(field),factor=active?(focus?active.quality:active.otherQuality):1;
- if(!intermediate&&!recipe?.ingredientProduct){const proficiency=1+Math.log1p(foodCareerLevel(field))/200;result.quality=clamp(result.quality*factor*proficiency,.05,2);result.fairPrice*=factor*proficiency;result.price=Math.max(1,Math.round(result.price*factor*proficiency));}
+ if(!intermediate&&!recipe?.ingredientProduct){const proficiency=1+Math.log1p(foodCareerLevel(field))/200;result.quality=clamp(result.quality*factor*proficiency,.05,2);result.fairPrice*=factor*proficiency;result.price=Math.max(0,Math.round(result.price*factor*proficiency*2)/2);}
  return field;
 }
 function foodRecordCompletion(field,xp){if(!(xp>0))return;const f=foodLife();f.made[field]=(f.made[field]||0)+1;if(field!=='cook')f.xp[field]=Math.min(levelTotal(LEVEL_CAP),Math.max(0,f.xp[field]||0)+xp);lastJobProgress='';}

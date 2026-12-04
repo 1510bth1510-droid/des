@@ -16,7 +16,7 @@ var ItemSpecRules = (() => {
     const profile=spec&&cfg.species[spec.species],enemy=spec&&(data.tables.enemies[spec.species]||cfg.creatures?.[spec.species]),cut=spec&&cfg.cuts[spec.cut];
     if(!profile||!enemy||!cut||!Number.isFinite(profile.priceFactor)||profile.priceFactor<=0||!Number.isFinite(cut.priceFactor)||cut.priceFactor<=0)return;
     const base=data.tables.goods[cfg.baseItem],price=Math.max(1,Math.round(base.price*profile.priceFactor*cut.priceFactor));
-    return {...base,regionalIngredient:true,category:profile.category||base.category,...(profile.hpFactor?{effects:{...base.effects,restore:{...base.effects.restore,hp:Math.round(base.effects.restore.hp*profile.hpFactor)}}}:{}),name:enemy.name+' '+cut.name,price,grade:profile.grade||base.grade,meatSpecies:spec.species,meatCut:spec.cut,sourceCreature:spec.species,derivedFrom:cfg.baseItem,foodTags:profile.foodTags,regionalSupply:{secondary:profile.regions||[]},description:enemy.name+'에서 얻은 '+cut.name+'입니다.'+(profile.description?'\n'+profile.description:''),...(profile.saleFactor?{monsterSaleValue:Math.floor(price*profile.saleFactor)}:{})};
+    return {...base,regionalIngredient:true,category:profile.category||base.category,...(profile.hpFactor?{effects:{...base.effects,restore:{...base.effects.restore,hp:Math.round(base.effects.restore.hp*profile.hpFactor)}}}:{}),name:enemy.name+' '+cut.name,price,grade:profile.grade||base.grade,meatSpecies:spec.species,meatCut:spec.cut,sourceCreature:spec.species,derivedFrom:cfg.baseItem,foodTags:profile.foodTags,regionalSupply:{secondary:profile.regions||[]},description:enemy.name+'에서 얻은 '+cut.name+'입니다.'+(profile.description?'\n'+profile.description:''),...(profile.saleFactor?{monsterSaleValue:Math.floor(price*Math.min(.5,profile.saleFactor))}:{})};
   }
   function normalize(value) {
     return typeof value === "string" ? { id: value } : value && typeof value === "object" && !Array.isArray(value) ? { ...value } : {};
@@ -82,7 +82,7 @@ var ItemSpecRules = (() => {
     out.innateStatuses = [...(base.innateStatuses || []), ...(material.innateStatuses || [])];
     out.materialProfile = { ...material }; out.resist = { ...base.resist, ...material.resist };
     const priceFactor = (base.weaponType ? material.weaponPriceFactor : undefined) ?? (material.price ?? 15) / 15;
-    out.price = Math.ceil((base.price || 1) * priceFactor);
+    out.price = base.economyProduction ? (typeof EconomyModel!=='undefined'?EconomyModel:require('./economy-model.js')).equipmentPrice(base,material) : Math.ceil((base.price || 1) * priceFactor);
     out.grade = material.grade ?? base.grade; out.rarity = Math.min(1, (base.rarity ?? 1) * (material.rarity ?? 1));
     out.description = (base.description || "") + "\n소재: " + material.name + " / 위력 계수 " + power + " / " + (material.description || "");
     return out;

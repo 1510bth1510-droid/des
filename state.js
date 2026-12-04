@@ -75,7 +75,7 @@ function createPlayerState() {
     background: 'common',
     "gold": 0,
     "currencyUnit": "copper",
-    currencyPhysical:false, droppedCoins:{}, overflowGoods:{}, banking:{accounts:{},notes:{},serial:0},
+    currencyVersion:2,currencyPhysical:false, droppedCoins:{}, overflowGoods:{}, banking:{accounts:{},notes:{},serial:0},
     "fame": 0,
     "xp": 0,
     "statPoints": 5,

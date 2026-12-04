@@ -1,6 +1,6 @@
 "use strict";
 
-const KITCHEN_RENT = 15;
+const KITCHEN_RENT = 8;
 function readCookbook(item) {
   if (battle || player.dead || !genuineCount(item)) return;
   const grade = GOODS[item].cookingGrade;

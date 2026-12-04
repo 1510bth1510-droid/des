@@ -87,7 +87,7 @@ function teacherPayroll() {
   const school=player.teaching;
   if(!school || school.salaryAt>player.elapsedHours)return;
   const months=1+Math.floor((player.elapsedHours-school.salaryAt)/HOURS_PER_MONTH);
-  const monthly=school.permanent?450+Math.max(0,school.reputation)*4:150;
+  const monthly=school.permanent?6000+Math.max(0,school.reputation)*20:3000;
   const wage=Math.floor(monthly*Math.min(months*10,school.workCredit)/10);
   school.workCredit=Math.max(0,school.workCredit-months*10);
   player.gold+=wage;school.salaryAt+=months*HOURS_PER_MONTH;

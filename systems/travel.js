@@ -280,7 +280,7 @@ function openInn() {
   });
   render();
 }
-const INN_STAY_PRICE=2, INN_STAY_HOURS=8;
+const INN_STAY_PRICE=15, INN_STAY_HOURS=8;
 function sleepAtInn() {
   if(player.fatigue<=20)return notify('수면: 피로도 20 초과 필요.');
   if (battle || player.dead || currentEvent !== 'inn' || encounterShop?.refused || player.gold < INN_STAY_PRICE) return notify('여관에서 숙박료 '+INN_STAY_PRICE+'동화가 필요합니다.');

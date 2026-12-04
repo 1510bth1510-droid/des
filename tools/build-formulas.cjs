@@ -1,6 +1,8 @@
 // 계산식 안내를 실제 게임 함수 소스에서 재생성합니다. 프로젝트 폴더에서 node tools/build-formulas.cjs 실행.
 const fs=require('fs'),path=require('path');const root=path.resolve(__dirname,'..');
 const formulas=[
+ ['화폐와 가격 기준','systems/economy.js','formatMoney','1동화=1,000원, 1은화=100동화, 1금화=10,000동화. 동방 화폐는 1문=0.5동화, 1냥=500동화를 유지합니다.'],
+ ['제작 견적','systems/crafting.js','craftQuote','소재 수량×단가 + 일수×연료12동화 + 재료비2% 소모품. 의뢰는 일수×숙련 일당120동화×특수 소재 작업 배율을 추가합니다.'],
  ['허기와 영양','systems/nutrition-language.js','nutritionHour','하루 필요 열량 /24를 매시간 허기에 더합니다. 1200 이상이면 최소12시간 간격으로 식사 이벤트가 가능합니다. 하루 총섭취량이 필요량의70% 미만 또는130% 초과로7일 연속이면 마름·비만이 생기고, 적정섭취7일이면 회복합니다.'],
  ['언어 습득','systems/nutrition-language.js','knowsLanguage','출발 지역의 언어는 기본 사용. 각 언어의 서로 다른 책5권, 언어 재능이 있으면3권을 읽으면 습득합니다.'],
  ['장수','systems/nutrition-language.js','lifespanForDraft','종족·혼혈 평균 수명에 장수 특성의1.5배를 곱합니다.'],
@@ -24,7 +26,7 @@ const formulas=[
  ['상태이상 스탯 효과','systems/status-effects.js','modifyStatusStats','가감 보정×스택 수를 더한 후, 배율을 스택 수만큼 거듭제곱해 곱하고 내림합니다.'],
  ['새 전투 상태 효과','systems/status-effects.js','tickCustomBattleStatuses','매 턴 damagePerTurn×스택만큼 부위 피해, resourcePerTurn×스택만큼 자원 증감.'],
  ['새 일반 상태의 주기 효과','systems/status-effects.js','tickCustomWorldStatuses','periodHours마다 statPerPeriod·resourcePerPeriod·damagePerPeriod·randomStatLoss를 스택 수만큼 적용합니다.']
- ,['룬 각인 비용','systems/runes.js','runePrice','NPC 의뢰: 2000×(6−등급)²G. 직접 각인: 100×(6−등급)²G. 설정에서 비용 변경 가능.']
+ ,['룬 각인 비용','systems/runes.js','runePrice','NPC 의뢰: 600×(6−등급)²동화. 직접 각인: 200×(6−등급)²동화. 설정에서 비용 변경 가능.']
  ,['상점 희귀도·수요','systems/runes.js','shopSupplyChance','제공 확률×희귀도 배율÷수요 배율. 세계 유일 물품은 소유·예약 기록을 추가 확인합니다.']
 ,['소재별 장비 계산','systems/material-model.js','materialEquipment','기준 장비의 위력·방어·패링·보너스에 공통 소재 계수를 적용합니다. 흑요석은 고정 위력을 사용합니다.']
 ,['생물 소재 품질','systems/material-model.js','buildHarvestMaterial','처치 개체의 힘·방어·체력과 지능·마나·마력, 특성·면역·저항으로 품질과 특수 효과를 계산합니다.']

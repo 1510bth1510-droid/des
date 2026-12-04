@@ -12,7 +12,7 @@ function craftQuote(type,material,mode='self'){
  const recipe=allCraftRecipes()[type],mat=craftingMaterial(material);if(!recipe||!mat||!smithCraftMaterials(type).includes(material))return null;
  const out=ensureMaterialOutput(type,material);if(!out)return null;
  const units=recipe.units,days=Math.ceil(recipe.days*mat.days*(mode==='self'?.6:1));
- return {type,material,mode,output:out.id,descriptor:out.descriptor,units,days,input:materialInputId(material),fee:Math.ceil(units*(mode==='self'?20:250)*(1+mat.price/50)),canSelf:player.smithKnowledge&&(player.knownRecipes||[]).includes(type)&&(player.knownRefining||[]).includes(mat.harvestKind||material)};
+ return {type,material,mode,output:out.id,descriptor:out.descriptor,units,days,input:materialInputId(material),fee:EconomyModel.craftCosts(units,days,mat,mode==='self').fee,canSelf:player.smithKnowledge&&(player.knownRecipes||[]).includes(type)&&(player.knownRefining||[]).includes(mat.harvestKind||material)};
 }
 
 function atForge(){return !battle&&!player.dead&&!choiceResult&&!hasBattleAftermath()&&EVENTS[currentEvent]?.shop==='forge'&&!encounterShop?.refused&&encounterShop?.id==='forge'&&areaAt(player.region,player.location)?.shopId==='forge';}

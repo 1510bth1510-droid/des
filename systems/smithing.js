@@ -190,9 +190,11 @@ function processApprentice(shop,region,day) {
 function giveWorkToApprentice(type,material,mode) {
   const shop=workshopState();
   if (!canUseWorkshop() || !shop.apprentice || shop.apprentice.work || !SMITH_MODES[mode] || !hasSmithFacility(shop,material)) return;
-  const quote=craftQuote(type,material);
+  const quote=craftQuote(type,material,'self');
   if (!quote || !player.knownRecipes.includes(type) || !player.knownRefining.includes(material) || genuineCount(quote.input)<quote.units) return;
   if (quote.descriptor) player.craftedGoods[quote.output]=quote.descriptor;
+  if(player.gold<quote.fee)return notify('연료와 작업 소모품 비용이 부족합니다.');
+  player.gold-=quote.fee;
   addGood(quote.input,-quote.units);
   shop.apprentice.work={output:quote.output,input:quote.input,units:quote.units,mode,due:player.elapsedHours+24};
   render();
@@ -348,7 +350,7 @@ function guildMaterialClaim(index) {
   render();
 }
 function renderGuildMaterials(root) {
-  const options=[['phoenixBrightFeather',22000,15],['guildWyvernScale',650,4],['guildSerpentScale',1400,7]];
+  const options=[['phoenixBrightFeather',GOODS.phoenixBrightFeather.price*1.4,15],['guildWyvernScale',GOODS.guildWyvernScale.price*1.4,4],['guildSerpentScale',GOODS.guildSerpentScale.price*1.4,7]];
   root.append(paragraph('몬스터 소재 구매와 토벌 의뢰'));
   for (const [id,price,days] of options) {
     const order=player.guildMaterialOrders.find(entry=>entry.id===id);

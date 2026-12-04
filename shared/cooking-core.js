@@ -69,8 +69,9 @@ var CookingCore=(()=>{
   const unsafe=tool.parts.some(p=>(p.risk||0)>.5&&p.progress<.8)||tool.parts.some(p=>(p.risk||0)>=2&&rank(level)>1);
   const value=tool.parts.reduce((n,p)=>n+p.value,0)*(1+.06*new Set(tool.steps).size+.12*(!!tool.method));
   const servings=Math.max(1,Math.floor((grams+tool.water)/300));
-  const price=Math.max(1,Math.round(value*quality*1.35/servings));
-  return {match,quality,unsafe,servings,grams:grams+tool.water,fairPrice:value*quality*1.35/servings,price,complexity:1+new Set([...tool.steps,...tool.parts.flatMap(p=>p.methods||[])]).size,states:tool.parts.map(p=>({name:p.name,state:cooked?state(p):null}))};
+  const fairPrice=(value*quality+2)*1.25/servings;
+  const price=Math.max(0,Math.round(fairPrice*2)/2);
+  return {match,quality,unsafe,servings,grams:grams+tool.water,fairPrice,price,complexity:1+new Set([...tool.steps,...tool.parts.flatMap(p=>p.methods||[])]).size,states:tool.parts.map(p=>({name:p.name,state:cooked?state(p):null}))};
  }
  return {create,methods,direct,rank,mass,state,target,describe,advanceTool,split,action,family,recognize,evaluate,clone};
 })();

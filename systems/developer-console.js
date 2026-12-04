@@ -868,6 +868,7 @@ function restoreGameSnapshot(input, {display=true, migrate=true}={}) {
   const incoming = ItemSpecRules.mergeMagicStats(migrateCraftedEquipmentIds(migrateEquipmentSizes(migrateMeatState(migrate ? migrateWeaponIds(migrateContentIds(input)) : input))));
   if(incoming?.player&&incoming.currentEvent==='companion'){incoming.currentEvent='road';delete incoming.eventText;incoming.player.eventStory=null;}
   if (incoming?.format !== 'eldria-dev-state-v1' || !incoming.player || !EVENTS[incoming.currentEvent]) throw Error('저장 데이터의 형식이나 이벤트가 올바르지 않습니다.');
+  migrateCurrencyRecords(incoming);
   migrateProgression(incoming.player);
   incoming.player.social = normalizedSocial(incoming.player.social, incoming.player.background);
   if (!JOBS[incoming.player.job]) {
