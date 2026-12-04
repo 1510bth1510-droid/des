@@ -17,6 +17,7 @@ const g=create();g.run(`
  draft=newTestDraft();commitCharacter();showGame();player.stats.inventorySlots=50;
  assert.equal(formatMoney(10101),'1금화 1은화 1동화');assert.equal(formatMoney(100),'1은화');assert.equal(formatMoney(10000),'1금화');
  const east=Object.keys(REGIONS).find(k=>REGIONS[k].continent==='east');assert.equal(currencyText('금화 1개',{region:east}),'20냥');
+ assert.equal(monsterRewardItem({templateId:'cockatrice',reward:CONTENT_DATA.tables.enemies.cockatrice.reward}),meatAcquisitionId('cockatriceBreast'));
  player.inventory={coin_gold:1};assert.equal(player.gold,10000);
  assert.equal(tenderCoins(player.inventory,3,['coin_gold','coin_silver','coin_copper']).value,20000);
  encounterShop=null;for(const item of Object.values(GOODS))assert.equal(shopPurchasePrice(item),item.price,item.name);

@@ -67,7 +67,7 @@ function monsterRewardItem(actor) {
   const template = CONTENT_DATA.tables.enemies[actor.templateId];
   const value = actor.reward?.gold || 0;
   if (!template || actor.namedId || !(template.monsterSpoils || !template.race && template.harvestProfile)) return null;
-  if (actor.templateId === 'cockatrice' && value === GOODS.cockatriceBreast.monsterSaleValue) return meatAcquisitionId('cockatriceBreast');
+  if (actor.templateId === 'cockatrice' && value > 0) return meatAcquisitionId('cockatriceBreast');
   return Number.isSafeInteger(value) && value > 0 ? 'trophy|'+actor.templateId+'|'+value : null;
 }
 function itemSalePrice(item) {
