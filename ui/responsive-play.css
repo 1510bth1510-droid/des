@@ -25,7 +25,7 @@ body #creator-layout .creator-book-workspace #trait-summary :is(h3,p,span,strong
  body main {width:100%;min-width:0;}
  body button,body a,body [role=button] {touch-action:manipulation;}
  body :is(input,select,textarea) {font-size:16px!important;box-sizing:border-box;max-width:100%;}
- body :is(button,.button,.small-button) {min-height:44px;}
+ body :is(button,.button,.small-button):not(.body-part) {min-height:44px;}
  body #creator-layout:has(> #creator-screen:not([hidden])) {width:calc(100% - 16px);max-width:none;}
  body #creator-layout > #creator-screen:not([hidden]) {max-width:100%!important;min-width:0;}
  body #creator-screen[data-book=true] .creation-book-toolbar {gap:6px;margin-top:0;}
