@@ -42,3 +42,8 @@ body #creator-screen #library-fall::before {content:none!important;}
   margin:1rem 0 1rem max(0px,calc(50% - var(--creator-paper-width,1152px) / 2));top:auto;
  }
 }
+
+/* Narrative surfaces do not carry separator rules; the name underline remains explicit. */
+body #creator-screen :is(#library-story,#library-fall,#library-scene-text,#library-dialogue,.library-paragraph,.library-speaker-name){border:0!important;box-shadow:none!important;}
+body #creator-screen :is(#library-story,#library-fall) hr{display:none!important;}
+body #displayed-level-select{max-width:100%;font:inherit;color:inherit;min-height:36px;}

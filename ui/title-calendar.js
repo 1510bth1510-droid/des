@@ -17,7 +17,7 @@ const TitleCalendar=(()=>{
  function asset(n){return images[n];}
  function setBackground(name){numbersHidden=name!=='library';background=name;discovered.add(name);const file=(name==='ruins'?'theater_ruins':name)+'.png';if(backdrop){backdrop.src=TITLE_CALENDAR_IMAGES[file];backdrop.dataset.file=file;}document.body.dataset.titleEra=name;saveScene();refreshPicker();}
  function titleName(value=year){return classify(value)==='theater'?'페르페투아':classify(value)==='ruins'?'?':'디스토르티오';}
- function syncTitle(){const name=titleName(committedYear);const title=document.getElementById('game-title');if(title)title.textContent=name;if(!document.getElementById('title-screen').hidden)document.title=name+" / 잊혀진 왕관";}
+ function syncTitle(){const name=titleName(committedYear);const title=document.getElementById('game-title');if(title)title.textContent=name;if(!document.getElementById('title-screen').hidden)document.title=name;}
  function layout(){if(!hit)return;const s=Math.min(window.innerWidth/240,window.innerHeight/135),x=(window.innerWidth-240*s)/2,y=(window.innerHeight-135*s)/2;Object.assign(hit.style,{left:(x+190*s)+'px',top:(y+73*s)+'px',width:29*s+'px',height:26*s+'px'});}
  function calendarLayers(){if(numbersHidden)return [];const n=Math.abs(year).toString().padStart(4,'0');return ['library_calender.png',...(year<0?['library_calender_minus.png']:[]),...Array.from(n,(v,i)=>`library_calender_${v}_${i+1}.png`).filter(name=>TITLE_CALENDAR_IMAGES[name])];}
  function render(){if(!art)return;art.replaceChildren();for(const name of calendarLayers()){const img=document.createElement('img');img.src=TITLE_CALENDAR_IMAGES[name];img.alt='';art.append(img);}hit.setAttribute('aria-valuenow',String(year));hit.setAttribute('aria-valuetext',year+'년');layout();}

@@ -61,7 +61,7 @@ function showTitle(e) {
   $("creator-screen").hidden = true;
   $("title-screen").hidden = false;
   document.body.classList.remove("game-active");
-  document.title = "디스토르티오 / 잊혀진 왕관";
+  document.title = "디스토르티오";
   if(typeof TitleCalendar!=='undefined')TitleCalendar.syncTitle();
   $("start-button").textContent = hasRun && !player.dead ? "모험 계속" : "시작";
   $("start-button").focus();

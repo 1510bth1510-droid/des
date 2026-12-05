@@ -59,8 +59,10 @@ function renderCharacter() {
   $('stat-points').textContent = player.statPoints;
   const levelFields=['adventure','smith','chef','baker','pastryChef','brewer','preserver','restaurateur'],field=levelFields.includes(player.displayedLevel)?player.displayedLevel:'adventure';
   const smith=field==='smith',cook=field==='chef',trade=foodCareer(field),xp=smith?player.smithXP:cook?chefState().xp:trade?foodLife().xp[field]||0:player.xp,progress=levelProgress(xp,smith||field==='adventure'?1:0);
-  const levelName=smith?'대장장이':cook?'요리':trade?trade.name:'모험';
-  $('fame-text').replaceChildren(button(levelName+' 레벨 '+progress.level+((cook||trade)?" / "+foodRank(progress.level)+'급':''),()=>{player.displayedLevel=levelFields[(levelFields.indexOf(field)+1)%levelFields.length];renderCharacter();}),document.createTextNode(" / 경험치 "+progress.current+'/'+progress.next+" / "+((cook||trade)?'요리사 명성 '+chefState().fame:smith?'대장장이 명성 '+player.smithFame:'명성 '+player.fame)));
+  const levelSelect=document.createElement('select');levelSelect.id='displayed-level-select';levelSelect.setAttribute('aria-label','표시할 레벨');
+  for(const id of levelFields){const option=document.createElement('option');option.value=id;option.textContent=({adventure:'모험가',smith:'대장장이',chef:'요리',baker:'제빵',pastryChef:'제과',brewer:'양조',preserver:'식품 가공',restaurateur:'식당 경영'})[id];levelSelect.append(option);}
+  levelSelect.value=field;levelSelect.addEventListener('change',()=>{player.displayedLevel=levelSelect.value;renderCharacter();});
+  $('fame-text').replaceChildren(levelSelect,document.createTextNode(' 레벨 '+progress.level+((cook||trade)?" / "+foodRank(progress.level)+'급':'')+" / 경험치 "+progress.current+'/'+progress.next+" / "+((cook||trade)?'요리사 명성 '+chefState().fame:smith?'대장장이 명성 '+player.smithFame:'명성 '+player.fame)));
   $('power-text').textContent = `전투력 ${combatPower()}`;
   const capacity = limits();
   $('capacity-text').textContent = `물품 ${inventoryCount()}/${capacity.inventory} / 마법 ${player.activeMagic.length}/${capacity.magic} / 전투술 ${player.activeArts.length}/${capacity.art}`;
