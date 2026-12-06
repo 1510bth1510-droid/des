@@ -18,9 +18,8 @@ g.run(`
  document.querySelectorAll=selector=>selector.startsWith('#creator-screen')?[creator,story]:[choice];
  PixelPanels.update();PixelPanels.update();
  assert.equal(creator.style['--paper-size'],'1152px');assert.equal(story.style['--paper-size'],'448px');
- assert.equal(choice.style['--choice-height'],'104px');assert.equal(choice.children.filter(n=>n.className==='pixel-button-art').length,1);
+ assert.equal(choice.style['--choice-height'],'104px');assert.equal(choice.children.filter(n=>n.className==='pixel-button-art').length,0);
  assert.equal(choice.textContent,'선택지를 고른다.');
- assert.equal(choice.children.at(-1).children.length,3);
  assert.equal(creator.style['background-color'],'transparent');
  assert.equal(creator.style['background-image'],'none');
  assert.equal(layout.style['--creator-paper-width'],'1152px');
@@ -31,15 +30,9 @@ g.run(`
  layout.clientWidth=900;PixelPanels.update();assert.equal(creator.style['--paper-size'],'896px');
 
 `);
-g.run(`
- const calls=[],ctx={save(){},restore(){},beginPath(){},rect(){},clip(){},drawImage(...a){calls.push(a);}};
- const images=Object.fromEntries(['left','middle','right'].map(k=>['title_option_'+k+'.png',{complete:true,naturalWidth:18,id:k}]));
- PixelPanels.paintButton(ctx,{left:0,top:0,right:200,width:200,height:80},images);
- const right=calls.filter(a=>a[0].id==='right');assert(right.length>0);assert.equal(Math.min(...right.map(a=>a[5])),164);
-`);
 const css=fs.readFileSync(__dirname+'/../theme-parchment.css','utf8');
 const block=css.slice(css.indexOf('/* Scale complete'));
 assert(block.includes('body #game-screen .story-panel'));assert(block.includes('background-repeat:repeat-y!important'));
 assert(!block.includes('border-image:url("assets/background_'));
 assert(block.includes('background-size:var(--paper-size) var(--paper-size)'));
-console.log('PASS: integer paper scaling, vertical-only body tiling, main narrative target, fixed 2x/4x button pixels, multiline heights and nonduplicated art preserving labels');
+console.log('PASS: integer paper scaling, vertical-only body tiling, main narrative target, multiline button dimensions preserved without generating legacy button art');
