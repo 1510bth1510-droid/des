@@ -61,7 +61,7 @@ const GuideHUD=(()=>{
   set('logo',$('home-link').textContent.trim());set('name',player.name);set('power','전투력 '+combatPower());set('level',(levelLabels[field]||'모험가')+' '+level.level);set('fame','명성 '+((cook||trade)?chefState().fame:smith?player.smithFame:player.fame));pixelBar('xp',level.current,level.next,48,0);
   slots.xp.setAttribute('aria-label','경험치');slots.points.dataset.available=String(player.statPoints>0);set('points','인과 '+player.statPoints);
   for(const [key,def]of Object.entries(STAT_DEFS))if(slots[key]){set(key,def.label+' '+stats[key]);slots[key].disabled=!!battle||player.dead||player.statPoints<=0;}
-  const figure=$('resources').firstElementChild;if(figure)slots.body.replaceChildren(figure);slots.body.title='체력 '+player.current.hp+' / '+stats.hp;slots.body.dataset.hp=traitOn('painInsensitivity')?'':player.current.hp+' / '+stats.hp;
+  const figure=$('resources').querySelector('.body-figure');if(figure)slots.body.replaceChildren(figure);slots.body.title='체력 '+player.current.hp+' / '+stats.hp;slots.body.dataset.hp=traitOn('painInsensitivity')?'':player.current.hp+' / '+stats.hp;
   for(const [key,value,max,row]of [['sp',player.current.sp,stats.sp,2],['mp',player.current.mp,stats.mp,3],['sanity',player.current.sanity,stats.sanity,4],['fatigue',player.fatigue,100,5]]){set(key+'Text',Math.round(value*100)/100+' / '+max);pixelBar(key+'Bar',value,max,40,row);slots[key+'Bar'].setAttribute('aria-label',key);}
   for(const id of ['sanityText','sanityBar','sanityIcon'])slots[id].hidden=traitOn('psychopath');
   localCoinIds().forEach((id,i)=>{set('coin'+(i+1),String(player.inventory[id]||0));slots['coin'+(i+1)+'Image'].replaceChildren(coinImage(id));});
