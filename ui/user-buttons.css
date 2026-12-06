@@ -43,3 +43,13 @@
 :root body [data-user-button=background-switch]>.user-button-art{background-size:contain!important;background-position:center!important;}
 :root body [data-user-button=card]>.user-button-art{border:0!important;background-image:var(--user-button-image)!important;background-size:100% 100%!important;background-repeat:no-repeat!important;}
 :root body [data-user-button=card],:root body #creator-book-grid [data-user-button=card],:root body [data-user-button=card] :is(h3,h4,p,span,label),:root body #creator-book-grid [data-user-button=card] :is(h3,h4,p,span,label){color:#111!important;}
+/* Intro choices share the parchment's integer pixel grid, including all states. */
+:root body #creator-layout #creator-screen :is(#library-scene-choices button,#library-open-book)[data-intro-pixel-choice=true]{padding:calc(var(--intro-choice-pixel,1px) * 2) calc(var(--intro-choice-pixel,1px) * 8)!important;font-size:clamp(18px,calc(var(--intro-choice-pixel,1px) * 3),32px)!important;line-height:1.5!important;box-sizing:border-box!important;}
+:root body #creator-layout #creator-screen :is(#library-scene-choices button,#library-open-book)[data-intro-pixel-choice=true] :is(span,strong,em,b,i,small){font-size:inherit!important;line-height:inherit!important;}
+:root body [data-intro-pixel-choice=true]>.user-button-art{border:0!important;background:none!important;}
+:root body [data-intro-pixel-choice=true]>.user-button-art>canvas{position:absolute!important;top:0!important;max-width:none!important;max-height:none!important;display:none!important;image-rendering:pixelated!important;pointer-events:none!important;}
+:root body [data-intro-pixel-choice=true]>.user-button-art>canvas[data-state=normal]{display:block!important;}
+:root body [data-intro-pixel-choice=true]:hover:enabled>.user-button-art>canvas[data-state=normal]{display:none!important;}
+:root body [data-intro-pixel-choice=true]:hover:enabled>.user-button-art>canvas[data-state=hover]{display:block!important;}
+:root body [data-intro-pixel-choice=true]:active:enabled>.user-button-art>canvas{display:none!important;}
+:root body [data-intro-pixel-choice=true]:active:enabled>.user-button-art>canvas[data-state=active]{display:block!important;}

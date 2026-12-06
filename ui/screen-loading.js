@@ -38,7 +38,7 @@ const ScreenLoading=(()=>{
  }
  async function settle(){
   if(typeof UserButtons!=='undefined')await UserButtons.ready();
-  if(typeof PixelPanels!=='undefined'){PixelPanels.update();await PixelPanels.ready?.();PixelPanels.update();}
+  if(typeof PixelPanels!=='undefined'){PixelPanels.update();await PixelPanels.ready?.();PixelPanels.update();if(typeof UserButtons!=='undefined')UserButtons.updateIntro();}
   const seen=new Set();
   for(let pass=0;pass<3;pass++){
    await paint();const fresh=[...visibleAssets()].filter(url=>!seen.has(url));

@@ -2,7 +2,7 @@ const {create,assert,fs}=require('./harness.cjs');
 const g=create();
 for(const width of [192,320,450,767,1024,1152]){
  const m=g.run(`PixelPanels.paperMetrics(${width})`);
- assert.equal(m.size%64,0);assert(m.size<=width);assert.equal(m.size/64,m.scale);assert.equal(m.cap,8*m.scale);
+ assert(Number.isInteger(m.pixelScale));assert.equal(m.size%m.pixelScale,0);assert(m.size<=width);assert(width-m.size<m.pixelScale);assert.equal(m.scale,m.pixelScale*2);assert.equal(m.cap,16*m.pixelScale);
 }
 for(const width of [144,256,320,900])for(const h of [32,56,64,101,320]){
  const m=g.run(`PixelPanels.choiceMetrics(${h},${width})`);

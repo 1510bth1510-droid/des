@@ -4,7 +4,7 @@ const PixelPanels=(()=>{
  const papers='#creator-screen, #game-screen .story-panel';
  const choices='#title-screen .menu button, #title-background-switch, #title-background-picker button, #choices button, #library-scene-choices button, #library-open-book';
  let queued=false;
- function paperMetrics(available){const scale=Math.max(1,Math.floor(available/64));return {scale,size:scale*64,cap:scale*8,pixelScale:scale/2};}
+ function paperMetrics(available){const pixelScale=Math.max(1,Math.ceil(available/128)),size=Math.floor(available/pixelScale)*pixelScale;return {scale:pixelScale*2,size,cap:pixelScale*16,pixelScale};}
  function choiceMetrics(height,width=Infinity){const scale=width<384?2:4;return {scale,height:Math.max(16*scale,Math.ceil(height/scale)*scale),tile:18*scale};}
  function visible(el){return el.getClientRects().length>0;}
  function update(){
