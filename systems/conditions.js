@@ -27,16 +27,16 @@ function choiceAllowed(c) {
     updateAffinityMilestones();
     if (affinity(c.effects.joinNamed)<NAMED_AFFINITY.recruit) return false;
   }
-  if (player.allies.length >= 4 && [c.effects,...(c.outcomes||[]).map(o=>o.effects)].some(e=>e && (e.ally||e.joinNamed))) return false;
+  if (player.allies.length >= MAX_COMPANIONS && [c.effects,...(c.outcomes||[]).map(o=>o.effects)].some(e=>e && (e.ally||e.joinNamed))) return false;
   if (developer.enabled && developer.forceChoice) return true;
   if (c.nextEvent==='counterAmbush' && c.conditions?.traits?.includes('unnoticed') && stealthBonus()>0) return true;
   return branchConditionsMet(c);
 }
 function canPay(e = {}) {
-  if ((e.ally || e.joinNamed) && player.allies.length >= 4) return false;
+  if ((e.ally || e.joinNamed) && player.allies.length >= MAX_COMPANIONS) return false;
   if ((e.ally || e.joinNamed) && playerFlag('loneWalker', false)) return false;
   const recruit = e.joinNamed || (e.ally?.startsWith('named:') ? e.ally.slice(6) : null);
-  if (recruit && (!NAMED[recruit] || namedDead(recruit) && !(e.resurrectNamed || []).includes(recruit) || namedJoined(recruit) || player.allies.length >= 4)) return false;
+  if (recruit && (!NAMED[recruit] || namedDead(recruit) && !(e.resurrectNamed || []).includes(recruit) || namedJoined(recruit) || player.allies.length >= MAX_COMPANIONS)) return false;
   if ((e.cureCongenital || []).some(part => !congenitalParts(player).has(part) || !canRestoreLimb(heroBody(), part, true))) return false;
   const inv = {
     ...player.inventory
@@ -133,7 +133,7 @@ function applyEffects(e = {}) {
   }
   player.knownMagic = [...new Set([...player.knownMagic, ...(e.learnMagic || []).filter(id => MAGIC[id] && hasElementTalent(heroBody(), MAGIC[id].element))])];
   player.knownArts = [...new Set([...player.knownArts, ...(e.learnArts || [])])];
-  if (e.ally?.startsWith('named:')) joinNamed(e.ally.slice(6));else if (e.ally && !playerFlag('loneWalker', false) && ALLIES[e.ally] && player.allies.length < 4) player.allies.push(e.ally);
+  if (e.ally?.startsWith('named:')) joinNamed(e.ally.slice(6));else if (e.ally && !playerFlag('loneWalker', false) && ALLIES[e.ally] && player.allies.length < MAX_COMPANIONS) player.allies.push(e.ally);
   for (const id of e.discoverAreas || []) if (!player.visitedServices.includes(id)) player.visitedServices.push(id);
   checkDeath();
   clampResources();

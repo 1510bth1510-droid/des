@@ -1,5 +1,7 @@
 "use strict";
 
+const MAX_COMPANIONS = 5;
+
 // 가변 실행 상태는 이 파일에서만 선언합니다. 저장/초기화 기본값도 이곳에서 바꿉니다.
 const $ = id => document.getElementById(id);
 const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
@@ -129,7 +131,7 @@ function createPlayerState() {
     "openContinents": [],
     "travel": null,
     "allyData": {},
-    "positions": ["front", "front", "front", "front", "front"],
+    "positions": Array(MAX_COMPANIONS+1).fill('front'),
     "accessorySlots": {},
     "guild": {
       "registered": false,

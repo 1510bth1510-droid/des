@@ -9,10 +9,11 @@ function openQuestLetter() {
   $('quest-letter-dialog').showModal();
 }
 function renderJournal() {
+  if(journalTab==='enemies')journalTab='creatures';
   if(journalTab==='notes'&&!genuineCount('blankNotebook'))journalTab='records';
   const tabs=$('journal-tabs');
   tabs.replaceChildren();
-  for (const [id,label] of [['records','모험 기록'],['lore','세계 기록'],['plants','식물 도감'],['creatures','생물 도감'],['items','아이템 도감'],['enemies','적 도감'],['named','네임드 NPC 도감'],['notes','자유 메모'],['achievements','도전과제']]) {
+  for (const [id,label] of [['records','모험 기록'],['lore','세계 기록'],['plants','식물 도감'],['creatures','생물 도감'],['items','아이템 도감'],['named','네임드 NPC 도감'],['notes','자유 메모'],['achievements','도전과제']]) {
     if(id==='notes'&&!genuineCount('blankNotebook'))continue;
     const control=button(label,()=>{journalTab=id;renderJournal();});
     control.setAttribute('aria-pressed',String(journalTab===id));

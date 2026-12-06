@@ -34,7 +34,7 @@ function renderLukantaEvent(root) {
         if (!joinNamed('lukanta')) return;
         appendEventStory('response',"루칸타가 지팡이를 발끝으로 밀어 돌계단에서 일어납니다. \"어디로 가는지만 말씀해 주십시오. 걸음은 맞출 수 있습니다.\"");
         render();
-      }, player.allies.length>=4 || playerFlag('loneWalker',false)));
+      }, player.allies.length>=MAX_COMPANIONS || playerFlag('loneWalker',false)));
     }
     root.append(button('광장으로 돌아간다', () => {arrive('camp');render();}));
     return true;

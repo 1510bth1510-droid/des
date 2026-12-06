@@ -21,7 +21,7 @@ function storyEventAllowed(event) {
   return true;
 }
 function acceptLostChild() {
-  if (currentEvent!=='lostChild' || player.childEscort || player.allies.length>=4 || player.dead || battle) return;
+  if (currentEvent!=='lostChild' || player.childEscort || player.allies.length>=MAX_COMPANIONS || player.dead || battle) return;
   player.allies.push('lostChild');
   player.positions[player.allies.length]='back';
   player.childEscort={started:player.eventCount,due:player.eventCount+10,dead:false,ribbon:false};
@@ -186,7 +186,7 @@ function renderEncounterStories(root) {
     root.append(button("다른 곳을 둘러보기 / 5분",refreshMaruStock),button('상회를 떠나기',()=>{arrive('camp');render();}),button('습격하기',attackEncounter));return true;
   }
   if(currentEvent==='lostChild'){
-    root.append(button('잠시 보호하며 부모를 찾아주기',acceptLostChild,player.allies.length>=4),button('그냥 지나가기',()=>{arrive('camp');render();}));return true;
+    root.append(button('잠시 보호하며 부모를 찾아주기',acceptLostChild,player.allies.length>=MAX_COMPANIONS),button('그냥 지나가기',()=>{arrive('camp');render();}));return true;
   }
   if(currentEvent==='childAftermath'){
     root.append(button('머리끈 줍기',()=>takeChildRibbon(true)),button('그대로 떠나기',()=>takeChildRibbon(false)));return true;

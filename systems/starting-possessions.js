@@ -13,7 +13,7 @@ function startingCapacity(d=draft){return Math.max(1,5+(draftStats(d).inventoryS
 function validStartingPossessions(d=draft){return !!d&&(!d.startingRegion||!!REGIONS[d.startingRegion])&&Object.entries(d.startItems||{}).every(([id,on])=>Object.hasOwn(originConfig().items,id)&&typeof on==='boolean')&&inventoryCount(startingBag(d))<=startingCapacity(d);}
 function renderStartingRegion(){
  const root=$('starting-region');root.replaceChildren();
- root.append(fieldSelect('시작 지역',draft.startingRegion||'', [['','종족에 따른 지역'],...Object.entries(REGIONS).map(([id,r])=>[id,CONTINENTS[r.continent].name+" / "+r.name+" / 난이도 "+r.difficulty])],id=>{draft.startingRegion=id||null;renderCreator();}));
+ root.append(fieldSelect('시작 지역',draft.startingRegion||'', [['','종족에 따른 지역'],...Object.entries(REGIONS).map(([id,r])=>[id,CONTINENTS[r.continent].name+" / "+r.name+(developer.enabled?" / 난이도 "+r.difficulty:"")])],id=>{draft.startingRegion=id||null;renderCreator();}));
 }
 function startingItemSelection(id,d=draft){
  if(!d||!Object.hasOwn(originConfig().items,id))return {allowed:false,reason:'선택할 수 없는 물품입니다.'};

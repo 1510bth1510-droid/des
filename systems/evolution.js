@@ -72,15 +72,37 @@ function evolutionJournalKnownIds(){
  return [...known];
 }
 function renderEvolutionBestiary(root){
- const profiles=CONTENT_DATA.settings.evolution.profiles;
- const ids=evolutionJournalKnownIds().sort((a,b)=>profiles[a].name.localeCompare(profiles[b].name,'ko'));
- for(const id of ids){
-  const r=profiles[id],x=r.discovery,card=document.createElement('details'),summary=document.createElement('summary');
-  card.className='item-card';summary.textContent=r.name;card.append(summary,
-   paragraph("인공어 이름 / "+r.conlangName),paragraph("표기 / "+x.script),paragraph("발음 / /"+x.ipa+'/'),
-   paragraph("최초 기록지 / "+x.place),paragraph(r.description));root.append(card);
+ const section=title=>{const box=document.createElement('details'),summary=document.createElement('summary');box.className='item-card';summary.textContent=title;box.append(summary);root.append(box);return box;};
+ const races=section('종족');
+ for(const [id,r] of Object.entries(RACES)){
+  const card=document.createElement('details'),summary=document.createElement('summary');summary.textContent=r.name;card.className='item-card';
+  card.append(summary,paragraph('기본 수명 / '+r.life+'년'));
+  if(r.description)card.append(paragraph(r.description));
+  races.append(card);
  }
- if(!ids.length)root.append(paragraph('아직 기록이 없습니다.'));
+ races.append(paragraph('개인의 수명은 혼혈과 특성에 따라 달라질 수 있습니다.'));
+ const creatures=section('생물과 조우 기록'),profiles=CONTENT_DATA.settings.evolution.profiles;
+ const encounters=player.journal.enemies;
+ const ids=[...new Set([...evolutionJournalKnownIds(),...Object.keys(encounters).filter(id=>!id.startsWith('named:'))])];
+ const name=id=>ENEMIES[id]?.name||profiles[id]?.name||encounters[id]?.name||id;
+ ids.sort((a,b)=>name(a).localeCompare(name(b),'ko'));
+ for(const id of ids){
+  const r=profiles[id],entry=encounters[id],enemy=id!=='socialEncounter'?ENEMIES[id]:null;
+  const card=document.createElement('details'),summary=document.createElement('summary');card.className='item-card';summary.textContent=name(id);card.append(summary);
+  if(r){const x=r.discovery;card.append(paragraph('인공어 이름 / '+r.conlangName),paragraph('표기 / '+x.script),paragraph('발음 / /'+x.ipa+'/'),paragraph('최초 기록지 / '+x.place),paragraph(r.description));}
+  if(entry){
+   card.append(paragraph(entry.day+'일째 / '+(REGIONS[entry.region]?.name||'')+'에서 처음 기록'));
+   if(entry.detail)card.append(paragraph(entry.detail));
+   const description=enemy?.description||entry.description;if(description&&description!==r?.description)card.append(paragraph(description));
+  }
+  if(id==='phoenix'){
+   const holder=document.createElement('div');holder.className='journal-portrait-frame';
+   const portrait=document.createElement('img');portrait.src='assets/phoenix/portrait.png';portrait.alt='피닉스';portrait.className='phoenix-portrait';
+   const frame=document.createElement('img');frame.src='assets/phoenix/frame.png';frame.alt='';frame.className='journal-portrait-border';holder.append(portrait,frame);card.append(holder);
+  }
+  creatures.append(card);
+ }
+ if(!ids.length)creatures.append(paragraph('아직 기록이 없습니다.'));
 }
 const EVOLUTION_COMMON_LABELS=Object.fromEntries(Object.values(CONTENT_DATA.settings.evolution.profiles).map(r=>[r.conlangName,r.name]));
 const EVOLUTION_OLD_LABEL_PATTERN=new RegExp(Object.keys(EVOLUTION_COMMON_LABELS).sort((a,b)=>b.length-a.length).map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');

@@ -19,7 +19,7 @@ function lifeEventAvailable(event) {
   const mature=available && player.lily.donated>=50 && lilyAge()>=17;
   if (event===EVENTS.lilyBeg) return available && lilyAge()<17;
   if (event===EVENTS.lilyBreadShop) return mature;
-  if (event===EVENTS.lilyRecruit) return mature && player.lily.purchased>=30 && player.allies.length<4 && !traitOn('loneWalker');
+  if (event===EVENTS.lilyRecruit) return mature && player.lily.purchased>=30 && player.allies.length<MAX_COMPANIONS && !traitOn('loneWalker');
   if (event===EVENTS.bountyAmbush) return bountyEncounterAllowed();
   if (event===EVENTS.borderNegotiation) return !!borderPartner();
   if (event===EVENTS.arenaVisit) return !!arenaVenue() && !player.arena;
@@ -110,7 +110,7 @@ function renderLifeEvent(root) {
   } else if (currentEvent==='lilyRecruit') {
     root.append(button('릴리와 함께 가기',()=>{
       if (affinity('lily')>=NAMED_AFFINITY.recruit && joinNamed('lily')) {arrive('camp');render();}
-    },player.allies.length>=4 || traitOn('loneWalker')));
+    },player.allies.length>=MAX_COMPANIONS || traitOn('loneWalker')));
   } else if (currentEvent==='borderNegotiation') root.append(button('거래를 중재하기',mediateBorder));
   else return false;
   root.append(button('그대로 지나가기',()=>{arrive('camp');render();}));

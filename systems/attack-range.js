@@ -20,7 +20,7 @@ function changeBattleFormation(actor,position) {
   if(position==='front'&&!phoenixCanAdvance(actor))return false;
   if(isPhoenix(actor)&&position==='back'&&!['leftWing','rightWing'].every(p=>phoenixHas(actor,p)))return false;
   actor.position=position;
-  if(actor.side==='ally'){const index=actor.player?0:Number(actor.id.replace('ally-',''))+1;if(Number.isInteger(index)&&index>=0&&index<5)player.positions[index]=position;}
+  if(actor.side==='ally'){const index=actor.player?0:Number(actor.id.replace('ally-',''))+1;if(Number.isInteger(index)&&index>=0&&index<=MAX_COMPANIONS)player.positions[index]=position;}
   actor.ap-=100;
   actor.waitedRound=battle.round;
   actor.guarding=false;

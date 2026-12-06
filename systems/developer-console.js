@@ -252,7 +252,7 @@ function devSetPart(part, value, target = devTarget) {
 function devAddCompanion(id, count = 1, revive = false) {
   if (playerFlag('loneWalker', false)) return false;
   if (!developerReady() || battle || !ALLIES[id] || !Number.isInteger(count) || count < 1) return false;
-  if (player.allies.length >= 4) return false;
+  if (player.allies.length >= MAX_COMPANIONS) return false;
   if (id.startsWith('named:')) {
     const named = id.slice(6);
     if (revive && namedDead(named)) resurrectNamed(named);
@@ -260,7 +260,7 @@ function devAddCompanion(id, count = 1, revive = false) {
     companionActor(player.allies.length - 1);
     return true;
   }
-  const n = Math.min(count, 4 - player.allies.length);
+  const n = Math.min(count, MAX_COMPANIONS - player.allies.length);
   if (n < 1) return false;
   for (let i = 0; i < n; i++) {
     player.allies.push(id);
@@ -285,7 +285,7 @@ function devRemoveCompanion(index, kill = false) {
   for (let i = 0; i < player.allies.length; i++) states[i] = player.allyData[i < index ? i : i + 1];
   player.allyData = states;
   player.positions.splice(index + 1, 1);
-  while (player.positions.length < 5) player.positions.push('front');
+  while (player.positions.length < MAX_COMPANIONS+1) player.positions.push('front');
   if (devTarget === 'ally:' + index) devTarget = 'hero';
   return true;
 }
@@ -795,7 +795,7 @@ function devValidateSnapshot(s) {
   body(p.body);
   bag(p.inventory);
   if (!p.current || !number(p.current.sp) || !number(p.current.mp) || p.current.sp < 0 || p.current.mp < 0) fail('자원');
-  if (!REGIONS[p.region] || !REGIONS[p.region].areas[p.location] && p.location !== 'quest' || !JOBS[p.job] || !SOCIALS[p.social] || !GOALS[p.goal] || !list(p.sideGoals, SIDE_GOALS) || !list(p.traits, TRAITS) || !list(p.knownMagic, MAGIC) || !list(p.activeMagic, MAGIC) || !list(p.knownArts, ARTS) || !list(p.activeArts, ARTS) || !list(p.equipped, GOODS) || p.equipped.some(id => GOODS[id]?.kind !== 'equipment') || !list(p.states, WORLD_STATUSES) || !list(p.allies, ALLIES) || p.allies.length > 4 || !p.appearance?.races?.length || !list(p.appearance.races, RACES)) fail('캐릭터 참조');
+  if (!REGIONS[p.region] || !REGIONS[p.region].areas[p.location] && p.location !== 'quest' || !JOBS[p.job] || !SOCIALS[p.social] || !GOALS[p.goal] || !list(p.sideGoals, SIDE_GOALS) || !list(p.traits, TRAITS) || !list(p.knownMagic, MAGIC) || !list(p.activeMagic, MAGIC) || !list(p.knownArts, ARTS) || !list(p.activeArts, ARTS) || !list(p.equipped, GOODS) || p.equipped.some(id => GOODS[id]?.kind !== 'equipment') || !list(p.states, WORLD_STATUSES) || !list(p.allies, ALLIES) || p.allies.length > MAX_COMPANIONS || !p.appearance?.races?.length || !list(p.appearance.races, RACES)) fail('캐릭터 참조');
   if (!p.runId || typeof p.runId !== 'string' || typeof p.name !== 'string' || p.name.length > 100 || typeof p.dead !== 'boolean' || !number(p.gold) || p.gold < 0 || !number(p.elapsedHours) || p.elapsedHours < 0 || !number(p.fatigue) || p.fatigue < 0 || p.fatigue > 100) fail('캐릭터 값');
   if (!p.guild || typeof p.guild.registered !== 'boolean' || !number(p.guild.merit) || p.guild.merit < 0 || !number(p.guild.serial) || p.guild.serial < 0 || !Array.isArray(p.positions) || !Array.isArray(p.visited) || !Array.isArray(p.visitedServices) || !Array.isArray(p.openContinents) || !Array.isArray(p.completedGoals) || !Array.isArray(p.completedSides)) fail('진행 정보');
   if (!p.chronicHours || !p.chronicDebt || ['disease', 'curse'].some(id => !number(p.chronicHours[id]) || p.chronicHours[id] < 0 || !number(p.chronicDebt[id]) || p.chronicDebt[id] < 0) || !p.worldStatusHours || !p.worldStatusStacks || Object.values(p.worldStatusHours).some(n => !number(n) || n < 0) || Object.values(p.worldStatusStacks).some(n => !number(n) || n < 0)) fail('상태 주기');
@@ -1068,7 +1068,7 @@ function devSearch(options, selected) {
 function renderDeveloperConsole(root) {
   const summary = document.createElement('div');
   summary.className = 'developer-summary';
-  summary.append(paragraph("개발 도구 / 현재 실행 상태만 수정합니다. 콘텐츠 파일은 변경하지 않습니다."), paragraph(hasRun ? `${player.name} / ${player.dead ? '사망' : '생존'} / 동료 ${player.allies.length}/4 / ${battle ? '전투 중' : '비전투'}` : '캐릭터를 만든 뒤 테스트 도구를 사용할 수 있습니다.'));
+  summary.append(paragraph("개발 도구 / 현재 실행 상태만 수정합니다. 콘텐츠 파일은 변경하지 않습니다."), paragraph(hasRun ? `${player.name} / ${player.dead ? '사망' : '생존'} / 동료 ${player.allies.length}/${MAX_COMPANIONS} / ${battle ? '전투 중' : '비전투'}` : '캐릭터를 만든 뒤 테스트 도구를 사용할 수 있습니다.'));
   summary.append(button('직전 조작 되돌리기 / 재적용', () => {
     try {
       devUndo();
@@ -1122,7 +1122,7 @@ function renderDeveloperConsole(root) {
 function renderDevParty(root) {
   const group = developerSection(root, '동료 강제 추가');
   const ordinary = devSearch(Object.entries(ALLIES).map(([id, a]) => [id, a.name])),
-    count = developerInput(1, 1, 4);
+    count = developerInput(1, 1, MAX_COMPANIONS);
   group.append(ordinary.wrap);
   devRow(group, '추가 인원', count, devButton('일반 동료 강제 추가', () => devAddCompanion(ordinary.select.value, Math.floor(Number(count.value))), !!battle || player.dead));
   const named = devSearch(Object.entries(NAMED).map(([id, n]) => [id, `${n.name} / ${namedDead(id) ? '사망' : namedJoined(id) ? '합류 중' : '생존'}`]));

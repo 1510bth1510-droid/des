@@ -150,7 +150,7 @@ function namedJoined(id) {
 }
 function joinNamed(id) {
   if (playerFlag('loneWalker', false)) return false;
-  if (!NAMED[id] || namedDead(id) || namedJoined(id) || player.allies.length >= 4) return false;
+  if (!NAMED[id] || namedDead(id) || namedJoined(id) || player.allies.length >= MAX_COMPANIONS) return false;
   namedRecord(id).affinity=id==='lukanta' ? NAMED_AFFINITY.recruit : Math.max(NAMED_AFFINITY.recruit,affinity(id));
   player.allies.push('named:' + id);
   namedRecord(id).joined = true;

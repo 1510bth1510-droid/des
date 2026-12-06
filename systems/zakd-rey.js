@@ -100,7 +100,7 @@ function startRecruitmentFight(event,enemy,count) {
   render();
 }
 function namedRescueCapacity() {
-  return player.allies.length>=4 || playerFlag('loneWalker',false);
+  return player.allies.length>=MAX_COMPANIONS || playerFlag('loneWalker',false);
 }
 function leaveRecruitmentScene() {
   arrive('camp');render();

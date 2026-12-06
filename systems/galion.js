@@ -177,7 +177,7 @@ function renderSabra(root) {
   root.append(paragraph('사브라가 열린 감방 문가에서 당신의 대답을 기다립니다.'));
   root.append(button('사브라를 동료로 받아들이기',()=>{
     if (joinNamed('sabra')) {appendEventStory('response','사브라는 경비 책상에서 연구 노트를 챙겨 당신을 따라 나섭니다.');render();}
-  },player.allies.length>=4 || playerFlag('loneWalker',false)));
+  },player.allies.length>=MAX_COMPANIONS || playerFlag('loneWalker',false)));
   root.append(button('사브라만 풀어 주고 떠나기',()=>galionGo('galionHall')));
 }
 function renderGalionStore(root) {

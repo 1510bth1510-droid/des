@@ -180,7 +180,7 @@ function renderStein(root) {
   updateAffinityMilestones();
   if (steinRecruitReady()) {
     root.append(paragraph("\"머리 빼고 전부 바꾸고도 그렇게 태연하다니. 평소에는 어떻게 사는지 궁금해 미치겠군. 나도 동행해도 되겠나?\""));
-    root.append(button('슈타인을 동료로 받아들이기',()=>{if (affinity('stein')>=NAMED_AFFINITY.recruit && joinNamed('stein')) {player.steinOfferResolved=true;arrive('camp');render();}},player.allies.length>=4 || traitOn('loneWalker')),
+    root.append(button('슈타인을 동료로 받아들이기',()=>{if (affinity('stein')>=NAMED_AFFINITY.recruit && joinNamed('stein')) {player.steinOfferResolved=true;arrive('camp');render();}},player.allies.length>=MAX_COMPANIONS || traitOn('loneWalker')),
       button('동행 제안을 거절하기',()=>{player.steinOfferResolved=true;render();}));
   }
   const options=Object.keys(player.inventory).filter(eligibleDonor);

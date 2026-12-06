@@ -52,7 +52,7 @@ function renderCharacter() {
   $('job-name').replaceChildren(identity,jobLabel,origin);
   $('time-text').textContent = `${time.calendarYear}년 ${time.month}월 ${time.monthDay}일 / ${String(time.hour).padStart(2, '0')}:${String(time.minute).padStart(2,'0')} / ${time.period}`;
   $('weather-text').textContent=weatherText();$('weather-details').textContent=weatherDetailsText()+'\n'+thermalComfortText();
-  $('elapsed-text').textContent = `여행 ${Math.floor(player.elapsedHours / 24)}일 ${player.elapsedHours % 24}시간 / 수명 ${player.lifespan}년`;
+  $('elapsed-text').textContent = `여행 ${Math.floor(player.elapsedHours / 24)}일 ${player.elapsedHours % 24}시간`;
   const states = player.states.map(id => STATE_LABELS[id] + (id === 'disease' ? ` ${player.diseaseStacks}스택` : id==='lingeringBleed' ? " / "+Object.keys(player.bleedingWounds).map(part=>BODY_PARTS[part]+' '+Math.ceil((player.bleedingWounds[part]-player.elapsedHours)/24)+'일').join(', ') : '')).join(', ') || '정상';
   $('state-text').textContent = '상태: ' + (player.dead ? '사망' : states) + ([...missingParts()].length ? ' / 결손 ' + [...missingParts()].map(id => BODY_PARTS[id] + (congenitalParts(player).has(id) ? '(선천)' : '')).join(', ') : '');
   renderPurse();
@@ -270,7 +270,7 @@ function renderCharacterNotes() {
 }
 function renderWorld() {
   const region = currentRegion();
-  $('region-text').textContent = `${CONTINENTS[region.continent].name} / ${region.name} / ${serviceName(player.location)} / 난이도 ${region.difficulty}`;
+  $('region-text').textContent = `${CONTINENTS[region.continent].name} / ${region.name} / ${serviceName(player.location)}${developer.enabled ? " / 난이도 "+region.difficulty : ""}`;
   const trip = player.travel;
   const destination=$('clock-destination');
   destination.hidden=!trip;

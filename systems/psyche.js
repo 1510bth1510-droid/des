@@ -53,7 +53,7 @@ function loseSanity() {
   for (const id of Object.keys(player.namedState)) player.namedState[id].joined=false;
   player.allies=[];
   player.allyData={};
-  player.positions=['front','front','front','front','front'];
+  player.positions=Array(MAX_COMPANIONS+1).fill('front');
   player.gold=0;
   player.current.sanity=Math.max(1,getStats().sanity*.35);
   recordJourney('기억이 흐린 동안 당신은 보호 시설에서 식사와 잠자리를 제공받았습니다.');

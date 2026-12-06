@@ -53,7 +53,7 @@ function renderThomasEvent(root) {
         if (!joinNamed('thomas')) return;
         appendEventStory('response',"토머스는 방패를 들어 올립니다. \"걷다가 제가 멈추면, 잠깐 기다려 주시겠습니까?\"");
         render();
-      },player.allies.length>=4 || playerFlag('loneWalker',false)));
+      },player.allies.length>=MAX_COMPANIONS || playerFlag('loneWalker',false)));
       root.append(button('작별하고 길을 떠난다',leave));
     }
   } else if (currentEvent==='thomasAftermath') root.append(button('증서를 가지런히 놓고 떠난다',leave));
@@ -202,7 +202,7 @@ function dismissThomas(index) {
   }
   delete player.allyData[player.allies.length];
   player.positions.splice(index+1,1);
-  while (player.positions.length<5) player.positions.push('front');
+  while (player.positions.length<MAX_COMPANIONS+1) player.positions.push('front');
   scheduleThomasDeparture();
   recordJourney("토머스 / 일행을 떠남");
   $('companion-dialog').close();

@@ -27,13 +27,13 @@ function guildRecruitActor(record){
  return actor;
 }
 function guildRecruit(slot){
- if(currentEvent!=='guildHall'||areaAt(player.region,player.location)?.kind!=='guild'||!player.guild.registered||battle||player.dead||player.allies.length>=4||playerFlag('loneWalker',false))return;
+ if(currentEvent!=='guildHall'||areaAt(player.region,player.location)?.kind!=='guild'||!player.guild.registered||battle||player.dead||player.allies.length>=MAX_COMPANIONS||playerFlag('loneWalker',false))return;
  const record=guildRecruitRecords()[slot];if(!record||record.used)return;const actor=guildRecruitActor(record),index=player.allies.length;player.allies.push(record.type);saveCompanion(index,actor);record.used=true;notify(actor.name+'이 동료로 합류했습니다.');render();
 }
 function renderGuildRecruits(root){
  if(!player.guild.registered){root.append(paragraph('모험가 등록 필요.'));return;}
  const box=document.createElement('details'),summary=document.createElement('summary');summary.textContent='동료 모집';box.append(summary,paragraph("지원자 / 매일 갱신"));
- guildRecruitRecords().forEach((record,slot)=>{const actor=guildRecruitActor(record);box.append(paragraph(actor.name+" / 전투력 "+combatPower(actorEquippedStats(actor),actor)),paragraph(Object.entries(actor.stats).filter(([k])=>['hp','sp','mp','str','dex','agi','def','magicPower'].includes(k)).map(([k,n])=>(STAT_DEFS[k]?.label||k)+' '+n).join(" / ")),button(record.used?'이미 합류한 지원자':'동료로 모집하기',()=>guildRecruit(slot),record.used||player.allies.length>=4||playerFlag('loneWalker',false)));});root.append(box);
+ guildRecruitRecords().forEach((record,slot)=>{const actor=guildRecruitActor(record);box.append(paragraph(actor.name+" / 전투력 "+combatPower(actorEquippedStats(actor),actor)),paragraph(Object.entries(actor.stats).filter(([k])=>['hp','sp','mp','str','dex','agi','def','magicPower'].includes(k)).map(([k,n])=>(STAT_DEFS[k]?.label||k)+' '+n).join(" / ")),button(record.used?'이미 합류한 지원자':'동료로 모집하기',()=>guildRecruit(slot),record.used||player.allies.length>=MAX_COMPANIONS||playerFlag('loneWalker',false)));});root.append(box);
 }
 function validateEscortRecruitment(p){
  if(p.prison?.sentenceHours!==undefined&&(!Number.isFinite(p.prison.sentenceHours)||p.prison.sentenceHours<0))throw Error('호송 형기 오류');

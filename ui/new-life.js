@@ -10,7 +10,7 @@ function renderNewLife(root){
    const amount=moneyField('팁',Math.min(5,player.gold),player.gold);
    root.append(amount.wrap,button('팁 주기',()=>tipBard(amount.get()),player.gold<1),button('팁 없이 박수 보내기',()=>tipBard(0)));
   }
-  if(!bardInParty())root.append(button('파티에 권유하기',recruitBard,player.allies.length>=4||state.bardAttempt===player.eventCount));
+  if(!bardInParty())root.append(button('파티에 권유하기',recruitBard,player.allies.length>=MAX_COMPANIONS||state.bardAttempt===player.eventCount));
   root.append(button('길을 나서기',go));return true;
  }
  if(currentEvent==='passingJoy'){root.append(button('노래 흥얼거리기',joyfulHum),button('좋은 기분으로 걷기',go));return true;}
@@ -33,7 +33,7 @@ function renderNewLife(root){
     root.append(button('20동화로 치료받기',()=>acceptDoctorTreatment('gold'),player.gold<20));
    }
   }
-  if(player.fame>=70&&state.doctorTreated&&!doctorInParty())root.append(paragraph("\"당신과 함께 다니고 싶습니다.\""),button('함께 다니기',recruitDoctor,player.allies.length>=4),button('동행을 사양하기',go));
+  if(player.fame>=70&&state.doctorTreated&&!doctorInParty())root.append(paragraph("\"당신과 함께 다니고 싶습니다.\""),button('함께 다니기',recruitDoctor,player.allies.length>=MAX_COMPANIONS),button('동행을 사양하기',go));
   root.append(button('감사하고 길을 나서기',go));return true;
  }
  if(currentEvent==='plantEncounter'){
@@ -50,7 +50,7 @@ function renderNewLife(root){
   root.append(button('그냥 지나가기',go));return true;
  }
  if(currentEvent==='saddledHorse'){root.append(button('말 차지하기',()=>horseChoice(true)),button('주인 찾아주기',()=>horseChoice(false)),button('말을 그냥 보내기',go));return true;}
- if(currentEvent==='pilgrimRequest'){root.append(button('이디아까지 동행하기',acceptPilgrim,state.pilgrim||player.allies.length>=4),button('사양하기',go));return true;}
+ if(currentEvent==='pilgrimRequest'){root.append(button('이디아까지 동행하기',acceptPilgrim,state.pilgrim||player.allies.length>=MAX_COMPANIONS),button('사양하기',go));return true;}
  if(currentEvent==='beastsFighting'){
   root.append(button('시체에서 소재 채취하기',lootBeast));
   if(traitOn('calm')&&!isIntoxicated())root.append(button('상처 입은 승자 공격하기',attackWinningBeast));

@@ -68,7 +68,7 @@ function renderMap() {
     const type = SETTLEMENT_LABELS[region.settlementType];
     const distance = travelCost(player.region,id,player.location,'gate',routeMode);
     const cost = Number.isFinite(distance) ? displayedSteps(distance) + '이벤트' : '경로 없음';
-    card.append(paragraph([region.name, country, type, '난이도 ' + region.difficulty].filter(Boolean).join(" / ")),
+    card.append(paragraph([region.name, country, type, developer.enabled ? '난이도 ' + region.difficulty : ''].filter(Boolean).join(" / ")),
       paragraph('지역 입구까지 ' + cost, 'map-distance'),
       button(ship ? '배로 이동' : '지역 목적지', () => setDestination(id, null, ship ? 'ship' : null), !!battle || player.caravanSelecting && ship || !Number.isFinite(distance)));
     if (!transport && !ship && directShipRoute(player.region,id)) {

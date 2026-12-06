@@ -78,7 +78,7 @@ function renderEventContent() {
   renderEventApproaches(root);
   const associate=sceneCompanion();
   renderRomance(root,associate);
-  if(associate && currentEvent!=='lukantaBeggar' && currentEvent!=='lilyBeg' && currentEvent!=='lilyRecruit' && !namedDead(associate) && !namedJoined(associate)) root.append(paragraph(NAMED[associate].name+" / 호감도 "+affinity(associate)),button('동료로 권유하기',()=>affinityRecruit(associate),affinity(associate)<NAMED_AFFINITY.recruit || player.allies.length>=4));
+  if(associate && currentEvent!=='lukantaBeggar' && currentEvent!=='lilyBeg' && currentEvent!=='lilyRecruit' && !namedDead(associate) && !namedJoined(associate)) root.append(paragraph(NAMED[associate].name+" / 호감도 "+affinity(associate)),button('동료로 권유하기',()=>affinityRecruit(associate),affinity(associate)<NAMED_AFFINITY.recruit || player.allies.length>=MAX_COMPANIONS));
   if(canBargain())root.append(button(encounterShop.bargained?'흥정한 가격 적용 중':'주인과 이야기하며 흥정하기',bargainShop,encounterShop.bargainTried));
   renderOriginThomas(root);
   if(renderOriginEvent(root)){disableWorldActions();return;}
@@ -147,7 +147,7 @@ function renderEventContent() {
   const inspired=inspiredChoices();
   sceneChoices.forEach((choice, i) => {
     if (!fieldChoice(currentEvent,i)) return;
-    if(player.allies.length>=4 && [choice.effects,...(choice.outcomes||[]).map(o=>o.effects)].some(e=>e&&(e.ally||e.joinNamed))){if(moneyIndependentChoice(choice))root.append(button(choice.text+" / 동료 정원 4명",()=>{},true));return;}
+    if(player.allies.length>=MAX_COMPANIONS && [choice.effects,...(choice.outcomes||[]).map(o=>o.effects)].some(e=>e&&(e.ally||e.joinNamed))){if(moneyIndependentChoice(choice))root.append(button(choice.text+" / 동료 정원 5명",()=>{},true));return;}
     if (moneyIndependentChoice(choice) && canPay({
       ...choice.effects,
       gold: 0

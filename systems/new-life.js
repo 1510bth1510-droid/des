@@ -21,7 +21,7 @@ function tipBard(amount){
  appendEventStory('response',amount?'악기 옆에 '+amount+'동화를 놓습니다. 음유시인이 고개를 숙입니다.':'박수를 보내고 주머니는 열지 않습니다.');render();
 }
 function recruitBard(){
- if(currentEvent!=='bardPerformance'||battle||player.dead||namedDead('bard')||bardInParty()||player.allies.length>=4||playerFlag('loneWalker',false))return;
+ if(currentEvent!=='bardPerformance'||battle||player.dead||namedDead('bard')||bardInParty()||player.allies.length>=MAX_COMPANIONS||playerFlag('loneWalker',false))return;
  if(player.newLife.bardAttempt===player.eventCount)return;
  player.newLife.bardAttempt=player.eventCount;
  if(bardChance()>0&&Math.random()<bardChance()){
@@ -177,7 +177,7 @@ function horseChoice(take){
  else{player.gold+=40;player.stats.up=Math.max(0,player.stats.up-3);lifeFinish('이름을 부르며 달려온 주인에게 고삐를 건넵니다. 사례금 40동화를 받았습니다.');}
 }
 function acceptPilgrim(){
- if(currentEvent!=='pilgrimRequest'||player.newLife.pilgrim||player.allies.length>=4)return;
+ if(currentEvent!=='pilgrimRequest'||player.newLife.pilgrim||player.allies.length>=MAX_COMPANIONS)return;
  player.newLife.pilgrim=true;lifeFinish('순례자가 당신 곁에 섭니다. 이디아까지 함께 가기로 합니다.');
 }
 function pilgrimArrival(){

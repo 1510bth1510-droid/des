@@ -145,7 +145,7 @@ function tickEnvironmentHour(){
 function weatherDetailsText(){
  const w=weatherAt(),c=REGIONS[player.region].climate||REGIONS.central_town.climate,dir=['북','북동','동','남동','남','남서','서','북서'][Math.round(w.windDirection/45)%8];
  const clock=n=>String(Math.floor(n)).padStart(2,'0')+':'+String(Math.floor(n%1*60)).padStart(2,'0');
- return w.season+" / "+w.weather+" / "+w.temperature.toFixed(1)+"도 / 습도 "+Math.round(w.humidity)+"% / "+Math.round(w.pressure)+"hPa / "+dir+'풍 '+w.windSpeed.toFixed(1)+"m/s / 구름 "+Math.round(w.cloud*100)+"% / 일사 "+Math.round(w.radiation)+"W/m² / 일조 "+Math.round(w.sunshine*100)+"% / 일출 "+clock(w.sunrise)+' / 일몰 '+clock(w.sunset)+" / 낮 길이 "+w.daylight.toFixed(1)+"시간 / "+c.seasonCount+'계절';
+ return w.season+" / "+w.weather+" / "+w.temperature.toFixed(2)+"도 / 습도 "+weatherNumber(w.humidity)+"% / "+weatherNumber(w.pressure)+"hPa / "+dir+'풍 '+w.windSpeed.toFixed(2)+"m/s / 구름 "+weatherNumber(w.cloud*100)+"% / 일사 "+weatherNumber(w.radiation)+"W/m² / 일조 "+weatherNumber(w.sunshine*100)+"% / 일출 "+clock(w.sunrise)+' / 일몰 '+clock(w.sunset)+" / 낮 길이 "+w.daylight.toFixed(2)+"시간 / "+c.seasonCount+'계절';
 }
 function validateEnvironment(owner,encounter=null){
  const actors=[...Object.values(owner.allyData||{}),...Object.values(owner.namedState||{}).map(r=>r?.snapshot).filter(Boolean),...(encounter?.actors||[])];
@@ -156,5 +156,6 @@ function validateEnvironment(owner,encounter=null){
  const exposures=[owner.thermalExposure,...actors.map(a=>a?.thermalExposure)].filter(Boolean);for(const e of exposures)if(['cold','hot','humidity'].some(k=>!Number.isSafeInteger(e[k])||e[k]<0)||!Number.isSafeInteger(e.hour)||e.hour< -1)throw Error('온도 노출 저장 오류');
 }
 
-function weatherText(){const w=weatherAt();return w.season+" / "+w.weather+" / "+w.temperature.toFixed(1)+"도";}
-function thermalComfortText(actor=player){const c=thermalCondition(actor),p=thermalRaceProfile(actor);return '체감 '+c.felt.toFixed(1)+"도 / 장비 적용 적정 "+c.min.toFixed(1)+'~'+c.max.toFixed(1)+"도 / 적정 습도 "+p.minHumidity+'~'+p.maxHumidity+'%'+(c.humidityDiscomfort?" / 습도가 불편합니다.":'')+" / 옷 젖음 "+Math.round(Math.max(0,...equippedItems(actor).map(id=>clothingWetness(actor,id)))*100)+'%';}
+function weatherNumber(n){return Number(n.toFixed(2));}
+function weatherText(){const w=weatherAt();return w.season+" / "+w.weather+" / "+w.temperature.toFixed(2)+"도";}
+function thermalComfortText(actor=player){const c=thermalCondition(actor),p=thermalRaceProfile(actor);return '체감 '+c.felt.toFixed(2)+"도 / 장비 적용 적정 "+c.min.toFixed(2)+'~'+c.max.toFixed(2)+"도 / 적정 습도 "+weatherNumber(p.minHumidity)+'~'+weatherNumber(p.maxHumidity)+'%'+(c.humidityDiscomfort?" / 습도가 불편합니다.":'')+" / 옷 젖음 "+weatherNumber(Math.max(0,...equippedItems(actor).map(id=>clothingWetness(actor,id)))*100)+'%';}

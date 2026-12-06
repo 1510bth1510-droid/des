@@ -59,6 +59,8 @@ function renderSettings() {
   root.append(button(`개발자 모드: ${developer.enabled ? '켜짐' : '꺼짐'}`, () => {
     developer.enabled = !developer.enabled;
     $('developer-character').hidden = !developer.enabled;
+    if(hasRun){renderWorld();renderMap();}
+    if(draft&&!$('creator-screen').hidden)renderCreator();
     renderSettings();
   }));
   if (!developer.enabled) return;

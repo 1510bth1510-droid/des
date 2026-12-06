@@ -180,7 +180,7 @@ function finishCompanions(actors) {
   player.allies = ids;
   player.allyData = saved;
   player.positions = positions;
-  while (player.positions.length < 5) player.positions.push('front');
+  while (player.positions.length < MAX_COMPANIONS+1) player.positions.push('front');
   return recovered;
 }
 function offerLoot(items) {
