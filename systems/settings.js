@@ -40,12 +40,21 @@ function closeSettings() {
   settingsFallScroll=null;
   if (battle && !battle.waiting) pumpBattle();
 }
+const settingsLoadButton=$('load-button'),settingsSaveButton=$('save-button');
+const TEXT_SPEED_KEY='distortio-text-speed';
+let textSpeed=24;
+try{const n=Number(localStorage.getItem(TEXT_SPEED_KEY));if(localStorage.getItem(TEXT_SPEED_KEY)!==null&&[0,6,12,24,48,80].includes(n))textSpeed=n;}catch{}
+function setTextSpeed(n){if(![0,6,12,24,48,80].includes(n))return;textSpeed=n;try{localStorage.setItem(TEXT_SPEED_KEY,String(n));}catch{}if(typeTimer!==null)finishTypewriter();}
 const ATTACK_FORMULA_KEY='eldria-preview-formulas';
 let showAttackFormula=false;
 try { showAttackFormula=localStorage.getItem(ATTACK_FORMULA_KEY)==='on'; } catch {}
 function renderSettings() {
   const root = $('settings-content');
   root.replaceChildren();
+  if(settingsLoadButton)root.append(settingsLoadButton);
+  if(settingsSaveButton){settingsSaveButton.hidden=!hasRun;root.append(settingsSaveButton);}
+  const speedControl=fieldSelect('텍스트 출력 속도',String(textSpeed),[['80','아주 느림'],['48','느림'],['24','보통'],['12','빠름'],['6','아주 빠름'],['0','즉시 표시']],value=>setTextSpeed(Number(value)));
+  speedControl.querySelector('select')?.setAttribute('aria-label','텍스트 출력 속도');root.append(speedControl);
   if(typeof InterfaceLayout!=='undefined')InterfaceLayout.renderSettingsButton(root);
   renderMusicSettings(root);
   if(typeof TitleCalendar!=='undefined')TitleCalendar.renderSettings(root);

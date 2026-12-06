@@ -124,7 +124,7 @@ function renderLibraryCreatorStage() {
   $('library-storyteller').hidden=!showSono;
   $('trait-summary-dock').hidden=!!scene||falling;
   $('creator-screen').dataset.stage=configuring?'configure':staged?'intro':'free';
-  $('library-skip-controls').hidden=!staged||configuring;
+  $('library-skip-controls').hidden=!staged||configuring||libraryScene===LIBRARY_NAME_SCENE;
   $('creator-title').textContent=libraryScene===10?'새 삶':'도서관';
   $('library-scene-title').hidden=configuring;
   $('library-fall').hidden=!falling;

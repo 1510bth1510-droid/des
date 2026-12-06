@@ -57,33 +57,28 @@ const PixelPanels=(()=>{
   }
   return '<defs>'+defs.join('')+'</defs>'+rects.join('');
  }
- const paperFiles=[['top_left','top_middle','top_right'],['middle_right','middle_middle','middle_left'],['bottom_left','bottom_middle','bottom_right']];
  const paperImages=new Map();let paperReady=null;
  function ready(){
-  if(paperReady)return paperReady;
-  if(typeof Image==='undefined')return Promise.resolve();
-  paperReady=Promise.all(paperFiles.flat().map(name=>new Promise(resolve=>{
-   const img=new Image();paperImages.set(name,img);let finished=false;
+  if(paperReady)return paperReady;if(typeof Image==='undefined')return Promise.resolve();
+  paperReady=new Promise(resolve=>{const img=new Image();paperImages.set('sheet',img);let finished=false;
    const finish=()=>{if(finished)return;finished=true;clearTimeout(timer);resolve();schedule();};
-   const timer=setTimeout(finish,8000);img.onload=finish;img.onerror=finish;img.src='assets/background_'+name+'.png';
-  })));return paperReady;
+   const timer=setTimeout(finish,8000);img.onload=finish;img.onerror=finish;img.src='assets/guide/parchment.png';
+  });return paperReady;
  }
  function paintPaper(ctx,width,height){
-  const xs=[0,19,width-19],ys=[0,64,height-64],ws=[19,width-38,19],hs=[64,height-128,64],sx=[0,19,45],sw=[19,26,19];
   ctx.clearRect(0,0,width,height);ctx.imageSmoothingEnabled=false;
-  for(let row=0;row<3;row++)for(let col=0;col<3;col++){
-   const img=paperImages.get(paperFiles[row][col]);if(!img?.complete||!img.naturalWidth)continue;
-   for(let y=0;y<hs[row];y+=64)for(let x=0;x<ws[col];x+=sw[col]){
-    const w=Math.min(sw[col],ws[col]-x),h=Math.min(64,hs[row]-y);
-    ctx.drawImage(img,sx[col],0,w,h,xs[col]+x,ys[row]+y,w,h);
-   }
+  const img=paperImages.get('sheet');if(!img?.complete||!img.naturalWidth)return;
+  const source=[0,16,48],sizes=[16,32,16],xs=[0,16,width-16],ys=[0,16,height-16],ws=[16,width-32,16],hs=[16,height-32,16];
+  for(let row=0;row<3;row++)for(let col=0;col<3;col++)for(let y=0;y<hs[row];y+=sizes[row])for(let x=0;x<ws[col];x+=sizes[col]){
+   const w=Math.min(sizes[col],ws[col]-x),h=Math.min(sizes[row],hs[row]-y);
+   ctx.drawImage(img,source[col],source[row],w,h,xs[col]+x,ys[row]+y,w,h);
   }
  }
  function renderPaperArt(el,m){
   if(typeof document.createElementNS!=='function')return;
   ready();
   const loaded=[...paperImages.values()].filter(img=>img.complete&&img.naturalWidth).length;
-  const height=el.getBoundingClientRect().height,nativeWidth=Math.round(m.size/m.pixelScale),nativeHeight=Math.max(128,Math.ceil(height/m.pixelScale));
+  const height=el.getBoundingClientRect().height,nativeWidth=Math.round(m.size/m.pixelScale),nativeHeight=Math.max(32,Math.ceil(height/m.pixelScale));
   const signature=[nativeWidth,nativeHeight,loaded].join(':');let canvas=el.querySelector(':scope > .pixel-paper-art');
   if(canvas?.dataset.signature===signature)return;
   if(canvas?.tagName!=='CANVAS'){canvas?.remove();canvas=document.createElement('canvas');canvas.classList.add('pixel-paper-art');canvas.setAttribute('aria-hidden','true');el.prepend(canvas);}

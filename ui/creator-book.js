@@ -44,8 +44,8 @@ const CreatorBook=(()=>{
   $('creator-book-marks').replaceChildren(...labels.map((label,i)=>{
    const n=button(label,()=>{state.mark=i;state.turn++;draw();});
    n.className='creator-book-mark';n.setAttribute('aria-label',label);n.title=label;n.dataset.mark=String(i+1);n.textContent='';
-   const rect=markRect(i),img=document.createElement('img');img.src='assets/bock_mark'+(i+1)+'.png';img.alt='';
-   n.style.left='calc(var(--book-scale) * '+rect.x+'px)';n.style.top='calc(var(--book-scale) * '+(rect.y-30)+'px)';
+   const rect=markRect(i),img=document.createElement('img');img.src='assets/guide/mark'+(i+1)+'.png';img.alt='';
+   n.style.left='calc(var(--book-scale) * '+rect.x+'px)';n.style.top='calc(var(--book-scale) * '+(rect.y-38)+'px)';
    n.style.width='calc(var(--book-scale) * '+rect.width+'px)';n.style.height='calc(var(--book-scale) * '+rect.height+'px)';
    img.style.left='calc(var(--book-scale) * -'+rect.x+'px)';img.style.top='calc(var(--book-scale) * -'+rect.y+'px)';n.append(img);return n;
   }));
@@ -53,8 +53,8 @@ const CreatorBook=(()=>{
   $('creator-book-detail-close').addEventListener('click',()=>$('creator-book-detail').close());
   window.addEventListener('resize',()=>{if(state.capacity&&state.capacity!==pageCapacity()&&$('creator-screen').dataset.book==='true'){state.pages.fill(0);renderCreator();}else resize();});
  }
- function markRect(i){return {x:22+i*5,y:31,width:i===6?6:5,height:7};}
- function bookScale(width,height){return Math.max(2,Math.floor(Math.min(width/128,Math.max(196,height-42)/98)));}
+ function markRect(i){const x=[0,15,32,48,64,81,96,112];return {x:x[i],y:31,width:x[i+1]-x[i],height:7};}
+ function bookScale(width,height){return Math.max(2,Math.floor(Math.min(width/128,Math.max(196,height-42)/90)));}
  function resize(){
   if(typeof window.innerWidth!=='number')return;
   const holder=$('creator-book').parentElement,workspace=holder.parentElement;const available=workspace?.clientWidth?(window.innerWidth>1100?workspace.clientWidth-384:workspace.clientWidth):holder.clientWidth;

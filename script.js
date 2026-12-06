@@ -79,7 +79,7 @@ $("previous-autosave-button").addEventListener("click",()=>continueLocalJourney(
 $("load-button").addEventListener("click", ()=>$("load-file").click());
 $("load-file").addEventListener("change", () => loadPickedGame($("load-file")));
 $("settings-back").addEventListener("click", closeSettings);
-$("event-text").addEventListener("click", finishTypewriter);
+document.querySelector?.('#game-screen .story-panel')?.addEventListener('click',e=>{if(typeTimer!==null&&!e.target.closest('button,a,input,select,textarea'))finishTypewriter();});
 $("map-dialog").addEventListener("close",()=>{player.caravanSelecting=false;});
 $("map-button").addEventListener("click", () => {
   renderMap();

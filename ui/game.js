@@ -42,6 +42,7 @@ function render() {
   flushJourneyAutosave();
   syncPlayerPortrait();
   syncMusic();
+  if(typeof GuideHUD!=='undefined')GuideHUD.sync();
 }
 function renderCharacter() {
   const stats = getStats(),
@@ -52,16 +53,19 @@ function renderCharacter() {
   $('job-name').replaceChildren(identity,jobLabel,origin);
   $('time-text').textContent = `${time.calendarYear}년 ${time.month}월 ${time.monthDay}일 / ${String(time.hour).padStart(2, '0')}:${String(time.minute).padStart(2,'0')} / ${time.period}`;
   $('weather-text').textContent=weatherText();$('weather-details').textContent=weatherDetailsText()+'\n'+thermalComfortText();
+  $('time-text').title=`여행 ${Math.floor(player.elapsedHours/24)}일 ${player.elapsedHours%24}시간`;
+  $('elapsed-text').hidden=true;
   $('elapsed-text').textContent = `여행 ${Math.floor(player.elapsedHours / 24)}일 ${player.elapsedHours % 24}시간`;
   const states = player.states.map(id => STATE_LABELS[id] + (id === 'disease' ? ` ${player.diseaseStacks}스택` : id==='lingeringBleed' ? " / "+Object.keys(player.bleedingWounds).map(part=>BODY_PARTS[part]+' '+Math.ceil((player.bleedingWounds[part]-player.elapsedHours)/24)+'일').join(', ') : '')).join(', ') || '정상';
   $('state-text').textContent = '상태: ' + (player.dead ? '사망' : states) + ([...missingParts()].length ? ' / 결손 ' + [...missingParts()].map(id => BODY_PARTS[id] + (congenitalParts(player).has(id) ? '(선천)' : '')).join(', ') : '');
   renderPurse();
   $('stat-points').textContent = player.statPoints;
+  $('stat-points').dataset.available=String(player.statPoints>0);
   const levelFields=['adventure','smith','chef','baker','pastryChef','brewer','preserver','restaurateur'],field=levelFields.includes(player.displayedLevel)?player.displayedLevel:'adventure';
   const smith=field==='smith',cook=field==='chef',trade=foodCareer(field),xp=smith?player.smithXP:cook?chefState().xp:trade?foodLife().xp[field]||0:player.xp,progress=levelProgress(xp,smith||field==='adventure'?1:0);
   const levelSelect=document.createElement('select');levelSelect.id='displayed-level-select';levelSelect.setAttribute('aria-label','표시할 레벨');
   for(const id of levelFields){const option=document.createElement('option');option.value=id;option.textContent=({adventure:'모험가',smith:'대장장이',chef:'요리',baker:'제빵',pastryChef:'제과',brewer:'양조',preserver:'식품 가공',restaurateur:'식당 경영'})[id];levelSelect.append(option);}
-  levelSelect.value=field;levelSelect.addEventListener('change',()=>{player.displayedLevel=levelSelect.value;renderCharacter();});
+  levelSelect.value=field;levelSelect.addEventListener('change',()=>{player.displayedLevel=levelSelect.value;renderCharacter();if(typeof GuideHUD!=='undefined')GuideHUD.sync();});
   $('fame-text').replaceChildren(levelSelect,document.createTextNode(' 레벨 '+progress.level+((cook||trade)?" / "+foodRank(progress.level)+'급':'')+" / 경험치 "+progress.current+'/'+progress.next+" / "+((cook||trade)?'요리사 명성 '+chefState().fame:smith?'대장장이 명성 '+player.smithFame:'명성 '+player.fame)));
   $('power-text').textContent = `전투력 ${combatPower()}`;
   const capacity = limits();
@@ -70,13 +74,9 @@ function renderCharacter() {
   root.replaceChildren();
   for (const [key, definition] of Object.entries(STAT_DEFS)) {
     if(key==='sanity' && traitOn('psychopath')) continue;
-    const row = document.createElement('div'),
-      label = document.createElement('span');
-    row.className = 'stat-row';
-    label.textContent = `${definition.label} ${stats[key]}`;
-    const add = button('+' + gainAmount(definition.step), () => raiseStat(key), !!battle || player.dead || player.statPoints <= 0);
-    add.setAttribute('aria-label', definition.label + ' 증가');
-    row.append(label, add);
+    const row=button(`${definition.label} ${stats[key]}`,()=>raiseStat(key),!!battle||player.dead||player.statPoints<=0);
+    row.className='stat-row';row.dataset.stat=key;
+    row.setAttribute('aria-label',definition.label+' '+stats[key]+' / 클릭하여 증가');
     root.append(row);
   }
 }

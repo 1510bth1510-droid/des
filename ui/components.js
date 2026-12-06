@@ -36,8 +36,11 @@ function resourceBar(label, value, max, css = "") {
   amount.textContent = `${value} / ${max}`;
   line.append(text, amount);
   const bar = document.createElement("progress");
-  bar.max = Math.max(1, max);
-  bar.value = value;
+  bar.max = 40;
+  bar.value = Math.max(0,Math.min(40,Math.round(value/Math.max(1,max)*40)));
+  bar.dataset.steps='40';
+  bar.title=value+' / '+max;
+  bar.setAttribute('aria-valuetext',value+' / '+max);
   bar.setAttribute("aria-label", label);
   wrap.append(line, bar);
   return wrap;

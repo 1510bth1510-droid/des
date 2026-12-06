@@ -14,7 +14,8 @@ function advancePrisonEscort(){
  if(player.dead||player.prison!==p)return;
  arrive('prisonEscort',{keepLocation:true});const story=ensureEventStory();story.entries=[{kind:'narrative',text}];story.revision++;render();
 }
-function renderPrisonEscort(root){const e=player.prison.escort;root.append(paragraph(REGIONS[player.prison.town].name+' 감옥까지 '+e.remaining+'구간'),button(e.remaining?'걷기':'감옥에 들어간다',advancePrisonEscort,false,{forcedProgress:true}));}
+function skipPrisonEscort(){const escort=player.prison?.escort;if(!escort||currentEvent!=='prisonEscort'||battle||player.dead)return;let budget=escort.remaining+1;while(budget-->0&&player.prison?.escort===escort&&currentEvent==='prisonEscort'&&!battle&&!player.dead)advancePrisonEscort();}
+function renderPrisonEscort(root){const e=player.prison.escort;root.append(paragraph(REGIONS[player.prison.town].name+' 감옥까지 '+e.remaining+'구간'),button(e.remaining?'걷기':'감옥에 들어간다',advancePrisonEscort,false,{forcedProgress:true}),button('호송 건너뛰기',skipPrisonEscort,!e.remaining,{forcedProgress:true}));}
 function guildRecruitRecords(){
  const guild=player.guild;if(!guild.registered)return [];
  const rank=adventurerRank(),day=timeInfo().day,book=guild.recruits||={},key=player.region+':'+player.location;

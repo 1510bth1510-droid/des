@@ -5,10 +5,11 @@ const environmentCache=new Map();
 const THERMAL_STATES=['chilly','overheated','hypothermia','heatstroke'];
 function environmentHash(text){let n=2166136261;for(const c of String(text)){n^=c.charCodeAt(0);n=Math.imul(n,16777619);}return (n>>>0)/4294967296;}
 function environmentSeed(){return player.environment?.seed??environmentHash(player.runId||'distortio');}
+function climateLatitude(region){const r=REGIONS[region],c=r.climate;return c.inferred&&['west','east'].includes(r.continent)?Math.abs(c.latitude):c.latitude;}
 function solarInfo(region=player.region,hours=player.elapsedHours,minute=player.clockMinutes||0){
  const c=REGIONS[region]?.climate||CONTENT_DATA.tables.regions.central_town.climate,rad=Math.PI/180;
  const absolute=8+hours+minute/60,day=Math.floor(absolute/24),hour=((absolute%24)+24)%24;
- const decl=CONTENT_DATA.settings.environment.obliquity*rad*Math.sin(2*Math.PI*(day%120-30)/120),lat=c.latitude*rad;
+ const decl=CONTENT_DATA.settings.environment.obliquity*rad*Math.sin(2*Math.PI*(day%120-30)/120),lat=climateLatitude(region)*rad;
  const limit=clamp(-Math.tan(lat)*Math.tan(decl),-1,1),daylight=24*Math.acos(limit)/Math.PI;
  const sunrise=12-daylight/2,sunset=12+daylight/2;
  const altitude=Math.asin(clamp(Math.sin(lat)*Math.sin(decl)+Math.cos(lat)*Math.cos(decl)*Math.cos((hour-12)*Math.PI/12),-1,1))/rad;
@@ -17,12 +18,12 @@ function solarInfo(region=player.region,hours=player.elapsedHours,minute=player.
 function climateSeason(region,hours=player.elapsedHours){
  const c=REGIONS[region].climate,day=(Math.floor((8+hours)/24)%120+120)%120;
  // Local summer follows the hemisphere; tropical wet/dry follows the same rain cycle.
- const phase=2*Math.PI*(day-60)/120+(c.latitude<0?Math.PI:0),heat=Math.cos(phase);
+ const phase=2*Math.PI*(day-60)/120+(climateLatitude(region)<0?Math.PI:0),heat=Math.cos(phase);
  const index=c.seasonCount===1?0:c.seasonCount===2?(heat>=0?0:1):heat>.5?1:heat<-.5?3:Math.sin(phase)<0?0:2;
  let offset;
  if(c.seasonCount===1)offset=c.seasons[0].temperatureOffset||0;
  else if(c.seasonCount===2){const warm=c.seasons[0].temperatureOffset??c.seasonAmplitude,cool=c.seasons[1].temperatureOffset??-c.seasonAmplitude;offset=(warm+cool)/2+(warm-cool)/2*heat;}
- else {const position=(((day/120-.25+(c.latitude<0?.5:0))%1+1)%1)*4,left=Math.floor(position),fraction=position-left,blend=(1-Math.cos(fraction*Math.PI))/2;offset=(c.seasons[left].temperatureOffset??0)*(1-blend)+(c.seasons[(left+1)%4].temperatureOffset??0)*blend;}
+ else {const position=(((day/120-.25+(climateLatitude(region)<0?.5:0))%1+1)%1)*4,left=Math.floor(position),fraction=position-left,blend=(1-Math.cos(fraction*Math.PI))/2;offset=(c.seasons[left].temperatureOffset??0)*(1-blend)+(c.seasons[(left+1)%4].temperatureOffset??0)*blend;}
  return {name:c.seasons[index].name,offset,heat,index};
 }
 function weatherPosition(region){const p=CONTENT_DATA.settings.worldAtlas.regions[region]||{};return {x:Number.isFinite(p.x)?p.x:environmentHash(region)*100,y:Number.isFinite(p.y)?p.y:90-REGIONS[region].climate.latitude};}
@@ -55,7 +56,7 @@ function weatherAt(region=player.region,hours=player.elapsedHours){
   temperature=clamp(temperature+(heatTarget-temperature)*(c.coastal?.12:.22)+(supply-vapour)*.008,-70,65);
   const position=weatherPosition(region);let gx=0,gy=0;
   for(const id of neighbors){const np=weatherPosition(id),dx=np.x-position.x,dy=np.y-position.y,d2=Math.max(1,dx*dx+dy*dy),dp=pressureField(id,t)-pressure;gx+=dp*dx/d2;gy+=dp*dy/d2;}
-  const direction=((Math.atan2(gx,gy)*180/Math.PI)+(c.latitude>=0?35:-35)+(c.coastal?Math.sin((sun.hour-6)*Math.PI/12)*25:0)+720)%360;
+  const direction=((Math.atan2(gx,gy)*180/Math.PI)+(climateLatitude(region)>=0?35:-35)+(c.coastal?Math.sin((sun.hour-6)*Math.PI/12)*25:0)+720)%360;
   const stationPressure=pressure*Math.exp(-c.elevation/8434);
   const kind=rain>.05?(temperature<=1?'눈':rain>3?'폭우':'비'):cloud>.85?'흐림':humidity>94&&sun.altitude<10&&wind<4?'안개':cloud>.4?'구름 많음':'맑음';
   result={region,hour:h,temperature,humidity,pressure:stationPressure,seaLevelPressure:pressure,pressureTrend:trend,windDirection:direction,windSpeed:wind,cloud,precipitation:rain,radiation,sunshine:radiation/Math.max(1,sun.clearRadiation),weather:kind,season:season.name,...sun};

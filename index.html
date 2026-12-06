@@ -54,7 +54,7 @@
     </script>
     <script src="systems/developer-tools.js?v=economy-v2-20261204" defer></script>
     <script src="systems/developer-console.js?v=world-journal-20261206" defer></script>
-    <script src="systems/settings.js?v=world-journal-20261206" defer>
+    <script src="systems/settings.js?v=guide-ui-20261206" defer>
     </script>
     <script src="systems/party.js?v=world-journal-20261206" defer>
     </script>
@@ -126,10 +126,10 @@
     <script src="systems/food-compat.js?v=economy-v2-20261204" defer></script>
     <script src="systems/food-life.js?v=economy-v2-20261204" defer></script>
     <script src="systems/world-coherence.js?v=economy-v2-20261204" defer></script>
-    <script src="systems/phoenix-art.js?v=economy-v2-20261204" defer></script>
-    <script src="systems/guild-escort.js?v=world-journal-20261206" defer></script>
+    <script src="systems/phoenix-art.js?v=guide-ui-20261206" defer></script>
+    <script src="systems/guild-escort.js?v=guide-ui-20261206" defer></script>
   <script src="systems/food-recovery.js?v=economy-v2-20261204" defer></script>
-  <script src="systems/environment.js?v=world-journal-20261206" defer></script>
+  <script src="systems/environment.js?v=guide-ui-20261206" defer></script>
   <script src="systems/clothing-weather.js?v=economy-v2-20261204" defer></script>
   <script src="systems/food-climate.js?v=economy-v2-20261204" defer></script>
   <script src="systems/super-regeneration.js?v=economy-v2-20261204" defer></script>
@@ -149,10 +149,10 @@
     </script>
     <script src="systems/guild.js?v=economy-v2-20261204" defer>
     </script>
-    <script src="ui/components.js?v=economy-v2-20261204" defer>
+    <script src="ui/components.js?v=guide-ui-20261206" defer>
     </script>
     <script src="ui/status-message.js?v=economy-v2-20261204" defer></script>
-    <script src="ui/library-intro.js?v=economy-v2-20261204" defer></script>
+    <script src="ui/library-intro.js?v=guide-ui-20261206" defer></script>
     <script src="systems/creation-preset.js?v=economy-v2-20261204" defer></script>
     <script src="ui/creation.js?v=economy-v2-20261204" defer>
     </script>
@@ -160,7 +160,7 @@
     </script>
     <script src="ui/party.js?v=economy-v2-20261204" defer>
     </script>
-    <script src="ui/narration.js?v=display-cleanup-20261205" defer>
+    <script src="ui/narration.js?v=guide-ui-20261206" defer>
     </script>
     <script src="ui/map.js?v=world-journal-20261206" defer>
     </script>
@@ -174,7 +174,7 @@
     </script>
     <script src="ui/battle.js?v=economy-v2-20261204" defer>
     </script>
-    <script src="ui/game.js?v=world-journal-20261206" defer>
+    <script src="ui/game.js?v=guide-ui-20261206" defer>
     </script>
     <script src="shared/face-rig.js?v=economy-v2-20261204" defer></script>
     <script src="systems/nutrition-language.js?v=economy-v2-20261204" defer></script>
@@ -187,13 +187,16 @@
     <script src="assets/ui-png-images.js?v=economy-v2-20261204" defer></script>
     <script src="ui/title-calendar.js?v=display-cleanup-20261205" defer></script>
     <script src="systems/evolution.js?v=world-journal-20261206" defer></script>
-    <script src="ui/pixel-panels.js?v=display-cleanup-20261205" defer></script>
+    <script src="ui/pixel-panels.js?v=guide-ui-20261206" defer></script>
     <script src="ui/creator-customization.js?v=economy-v2-20261204" defer></script>
-    <script src="ui/creator-book.js?v=economy-v2-20261204" defer></script>
+    <script src="ui/creator-book.js?v=guide-ui-20261206" defer></script>
 <script src="ui/screen-loading.js?v=display-cleanup-20261205" defer></script>
-<script src="ui/interface-layout.js?v=economy-v2-20261204" defer></script>
+<script src="ui/guide-layout.js?v=guide-ui-20261206" defer></script>
+<script src="ui/interface-layout.js?v=guide-ui-20261206" defer></script>
 <link rel="stylesheet" href="ui/interface-layout.css?v=async-layout-20261204">
-<script src="script.js?v=economy-v2-20261204" defer>
+<link rel="stylesheet" href="ui/guide-hud.css?v=guide-ui-20261206">
+<script src="ui/guide-hud.js?v=guide-ui-20261206" defer></script>
+<script src="script.js?v=guide-ui-20261206" defer>
     </script>
   <link rel="stylesheet" href="theme-parchment.css?v=async-layout-20261204">
   <link rel="stylesheet" href="ui/simple-cooking.css?v=async-layout-20261204">
@@ -238,9 +241,6 @@
           </button>
           <button id="continue-button" class="button button-primary" type="button" disabled>최근 플레이 계속하기</button>
           <button id="previous-autosave-button" class="button button-secondary" type="button" hidden>이전 자동 저장 불러오기</button>
-          <button id="load-button" class="button button-secondary" type="button">
-            불러오기
-          </button>
         </nav>
         <input id="load-file" type="file" accept=".json,application/json" hidden>
         <p id="load-message" class="menu-note" role="status"></p>
@@ -339,7 +339,7 @@
           <div><span id="creation-warning" role="status"></span><button id="create-button" type="button">시작</button></div>
         </div>
         <div class="creator-book-workspace"><aside id="creator-mirror" aria-label="외형 거울"><div id="creator-mirror-reset"></div><div id="creator-mirror-expression"></div><div class="creator-mirror-surface"><img class="creator-mirror-frame" src="assets/mirror.png" alt=""><div id="creator-book-portrait" class="player-face" aria-label="외모 미리보기"></div></div><div id="creator-custom-portrait"></div></aside><div class="creator-book-holder"><div id="creator-book" aria-label="캐릭터 설정 책"><strong id="creator-points"></strong>
-          <img class="creator-book-art" src="assets/bock.png" alt="">
+          <img class="creator-book-art" src="assets/guide/book.png" alt="">
           <svg class="book-alpha-filter" width="0" height="0" aria-hidden="true"><defs><filter id="book-opaque-alpha" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncA type="linear" slope="255"/></feComponentTransfer></filter></defs></svg>
           <nav id="creator-book-marks" aria-label="책갈피"></nav>
           <div class="creator-book-page"><h2 id="creator-book-title"></h2><p id="creator-book-note"></p><div id="creator-book-grid"></div></div>
@@ -740,6 +740,9 @@
         </p>
         <p><a href="editor/index.html" target="_blank" rel="noopener">요리 데이터 편집</a></p>
         <div id="settings-content">
+          <button id="load-button" class="button button-secondary" type="button">
+            불러오기
+          </button>
         </div>
       </section>
     </main>

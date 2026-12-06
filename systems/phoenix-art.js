@@ -17,7 +17,7 @@ function drawPhoenixPart(button,id,p){
  if(p.hp<=0){button.classList.add('phoenix-missing');button.tabIndex=-1;}
 }
 const COIN_ART={coin_gold:'gold',coin_silver:'silver',coin_copper:'bronze',coin_nyang:'nyang',coin_jeon:'jeon',coin_mun:'mun'};
-function coinImage(id){const image=document.createElement('img');image.src='assets/coins/'+COIN_ART[id]+'.png';image.alt=GOODS[id].name;image.className='coin-art';return image;}
+function coinImage(id){const image=document.createElement('img');image.src='assets/guide/coin-'+(COIN_ART[id]==='bronze'?'copper':COIN_ART[id])+'.png';image.alt=GOODS[id].name;image.className='coin-art';return image;}
 function renderPurse(){
  const root=$('gold');root.replaceChildren();
  for(const id of localCoinIds()){

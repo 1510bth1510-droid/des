@@ -21,7 +21,7 @@ function typeText(token, text, preservePrefix=false) {
   target.textContent = prefix;
   const chars = Array.from(text);
   let i = Array.from(prefix).length;
-  if (devFlag('fastText') || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+  if (textSpeed===0 || devFlag('fastText') || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
     RichText.set(target,text);
     $("choices").hidden = false;
     return;
@@ -33,7 +33,7 @@ function typeText(token, text, preservePrefix=false) {
   typeTimer = setInterval(() => {
     target.textContent += chars[i++];
     if (i >= chars.length) finishTypewriter();
-  }, 24);
+  }, textSpeed);
 }
 function finishTypewriter() {
   stopTypewriter();
@@ -42,6 +42,7 @@ function finishTypewriter() {
 }
 function showGame() {
   if(typeof ScreenLoading!=="undefined"&&!ScreenLoading.active)return ScreenLoading.run(showGame);
+  if(settingsOpen){settingsOpen=false;$("settings-screen").hidden=true;}
   $("creator-screen").hidden = true;
   $("title-screen").hidden = true;
   $("game-screen").hidden = false;
