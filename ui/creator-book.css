@@ -135,3 +135,6 @@ body #creator-book-grid .appearance-group-card fieldset {overflow:visible;max-he
 @media(max-width:1050px){body .creator-book-workspace{grid-template-columns:1fr 1fr;}body .creator-book-holder{grid-column:1 / -1;grid-row:1;}body #creator-mirror{grid-column:1;grid-row:2;position:relative;top:auto;margin-top:3rem;}body #creator-layout .creator-book-workspace > #trait-summary-dock{grid-column:2!important;grid-row:2!important;position:relative!important;top:auto;margin-top:3rem!important;}}
 
 body #creator-book-grid .cyoa-card .cyoa-card-image {object-fit:contain;background-color:#15110f!important;}
+/* A sheet image must never escape its bookmark's seven-pixel viewport. */
+body #creator-book-marks .creator-book-mark {overflow:hidden!important;}
+body #creator-book .creator-book-art {clip-path:inset(29.6875% 0 0);}

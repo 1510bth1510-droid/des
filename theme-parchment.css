@@ -521,7 +521,7 @@ body #creator-layout #creator-screen #library-dialogue:not([hidden]) {display:bl
 body #choices button,
 body #library-scene-choices button,
 body #library-open-book {
- background:transparent url('assets/title_option.png') center / 100% 100% no-repeat !important;
+ background:none !important;
  border:0 !important;
  border-radius:0 !important;
  color:#f4dfb2 !important;
@@ -551,14 +551,14 @@ body:has(#creator-screen:not([hidden])) .landscape::after {display:none!importan
 .custom-portrait-controls input {max-width:100%;min-width:0;}
 .player-face > img[data-custom-portrait] {object-fit:contain;image-rendering:auto;}
 
-/* Scale complete 64-pixel-wide paper images uniformly; only the middle repeats vertically. */
+/* Paper geometry; the original sheet is rendered by PixelPanels on one canvas. */
 body:has(#creator-screen:not([hidden])) #creator-layout > #creator-screen[data-stage],
 body #game-screen .story-panel {
  --paper-scale:8;--paper-size:512px;--paper-cap:128px;
  position:relative;isolation:isolate;box-sizing:border-box;
  border:0!important;border-image:none!important;border-radius:0!important;
- background-color:#e6d9b6!important;
- background-image:url("assets/background_middle.png")!important;
+ background-color:transparent!important;
+ background-image:none!important;
  background-size:var(--paper-size) var(--paper-size)!important;
  background-position:center var(--paper-cap)!important;
  background-repeat:repeat-y!important;
@@ -567,20 +567,6 @@ body #game-screen .story-panel {
  min-height:calc(var(--paper-size) / 2)!important;
  padding:calc(var(--paper-scale) * 12px) calc(var(--paper-scale) * 8px)!important;
  margin-left:auto!important;margin-right:auto!important;
-}
-body #creator-layout > #creator-screen::before,body #creator-layout > #creator-screen::after,
-body #game-screen .story-panel::before,body #game-screen .story-panel::after {
- content:"";position:absolute;left:0;right:0;height:var(--paper-cap);
- border:0!important;border-image:none!important;pointer-events:none;
- z-index:0;image-rendering:pixelated;
- background-size:var(--paper-size) var(--paper-size)!important;
- background-repeat:no-repeat!important;
-}
-body #creator-layout > #creator-screen::before,body #game-screen .story-panel::before {
- top:0;background-image:url("assets/background_top.png")!important;background-position:center top!important;
-}
-body #creator-layout > #creator-screen::after,body #game-screen .story-panel::after {
- bottom:0;background-image:url("assets/background_bottom.png")!important;background-position:center bottom!important;
 }
 body #creator-layout > #creator-screen > *,body #game-screen .story-panel > * {position:relative;z-index:1;}
 

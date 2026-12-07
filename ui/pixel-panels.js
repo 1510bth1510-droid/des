@@ -39,25 +39,12 @@ const PixelPanels=(()=>{
   }
   if(typeof alignLibraryPortrait==='function')alignLibraryPortrait();
  }
- function paperMarkup(width,height,scale){
-  const edge=19*scale,cap=64*scale,base=64*scale,mid=26*scale;
-  const xs=[0,edge,width-edge],ys=[0,cap,height-cap],ws=[edge,width-2*edge,edge],hs=[cap,height-2*cap,cap];
-  // The supplied middle-left and middle-right files contain the opposite side.
-  const files=[['top_left','top_middle','top_right'],['middle_right','middle_middle','middle_left'],['bottom_left','bottom_middle','bottom_right']];
-  const sx=[0,19,45],defs=[],rects=[];
-  for(let row=0;row<3;row++)for(let col=0;col<3;col++){
-   const id='paper-'+row+'-'+col,tw=col===1?mid:edge,th=row===1?base:cap,sourceY=0;
-   defs.push('<pattern id="'+id+'" patternUnits="userSpaceOnUse" x="'+xs[col]+'" y="'+ys[row]+'" width="'+tw+'" height="'+th+'" viewBox="0 0 '+tw+' '+th+'"><image href="assets/background_'+files[row][col]+'.png" x="'+(-sx[col]*scale)+'" y="'+(-sourceY*scale)+'" width="'+base+'" height="'+base+'" style="image-rendering:pixelated"/></pattern>');
-   rects.push('<rect x="'+xs[col]+'" y="'+ys[row]+'" width="'+Math.max(0,ws[col])+'" height="'+Math.max(0,hs[row])+'" fill="url(#'+id+')" stroke="none" shape-rendering="crispEdges"/>');
-  }
-  return '<defs>'+defs.join('')+'</defs>'+rects.join('');
- }
  const paperImages=new Map();let paperReady=null;
  function ready(){
-  if(paperReady)return paperReady;if(typeof Image==='undefined')return Promise.resolve();
+  if(paperReady)return paperReady;if(typeof SpriteSheets!=='undefined'){paperReady=SpriteSheets.load('parchment').then(image=>{if(image)paperImages.set('sheet',image);schedule();});return paperReady;}if(typeof Image==='undefined')return Promise.resolve();
   paperReady=new Promise(resolve=>{const img=new Image();paperImages.set('sheet',img);let finished=false;
    const finish=()=>{if(finished)return;finished=true;clearTimeout(timer);resolve();schedule();};
-   const timer=setTimeout(finish,8000);img.onload=finish;img.onerror=finish;img.src='assets/guide/parchment.png';
+   const timer=setTimeout(finish,8000);img.onload=finish;img.onerror=finish;img.src='assets/sheets/parchment.webp';
   });return paperReady;
  }
  function paintPaper(ctx,width,height){
@@ -91,5 +78,5 @@ const PixelPanels=(()=>{
   document.fonts?.ready.then(schedule);schedule();
  }
  if(typeof document.addEventListener==='function')document.addEventListener('DOMContentLoaded',init);
- return {paperMetrics,paperMarkup,choiceMetrics,update,paintPaper,ready};
+ return {paperMetrics,choiceMetrics,update,paintPaper,ready};
 })();

@@ -3,46 +3,60 @@
 const UserButtons=(()=>{
  const selector='button,summary,[role="button"],a.button';
  let imagePromise=null,introQueued=false;
- const introImages={};
  const introSelector='#library-scene-choices button,#library-open-book';
- function ready(){
-  if(imagePromise)return imagePromise;if(typeof ScreenLoading==='undefined')return Promise.resolve();
-  const script=document.querySelector('script[src*="ui/user-buttons.js"]');if(!script)return Promise.resolve();
-  const base=new URL('../assets/guide/',script.src),names=['button-normal','button-hover','button-active','button2-normal','button2-hover','button2-active','choice-normal','choice-hover','choice-active','card-normal','card-active','list-button','settings','background-switch'];
-  for(const state of ['normal','hover','active']){const image=new Image();introImages[state]=image;image.onload=scheduleIntro;image.src=new URL('choice-'+state+'.png?v=user-buttons-v2-20261206',base).href;}
-  imagePromise=Promise.allSettled(names.map(name=>ScreenLoading.preload(new URL(name+'.png?v=user-buttons-v2-20261206',base).href)));return imagePromise;
- }
+ function ready(){if(!imagePromise){SpriteSheets.subscribe(scheduleIntro);imagePromise=SpriteSheets.ready();}return imagePromise;}
  function introMetrics(width,height,pixelScale){
   const scale=Math.max(1,Math.min(Math.floor(pixelScale),Math.floor(width/28)));
   return {scale,width:Math.max(28,Math.floor(width/scale)),height:Math.max(16,Math.ceil(64/scale),Math.ceil(height/scale))};
  }
- function paintIntro(ctx,image,width,height){
-  ctx.clearRect(0,0,width,height);ctx.imageSmoothingEnabled=false;
-  if(!image?.complete||!image.naturalWidth)return;
-  const sourceX=[0,14,21],sourceY=[0,8,9],sourceSize=[7,1,7],xs=[0,7,width-7],ys=[0,7,height-7],ws=[7,width-14,7],hs=[7,height-14,7];
-  for(let y=0;y<3;y++)for(let x=0;x<3;x++)ctx.drawImage(image,sourceX[x],sourceY[y],sourceSize[x],sourceSize[y],xs[x],ys[y],ws[x],hs[y]);
- }
+ function paintIntro(ctx,image,width,height,state='normal'){SpriteSheets.paint(ctx,image,SpriteSheets.choice(state),width,height,7);}
  function updateIntro(){
   introQueued=false;if(typeof document.querySelector!=='function')return;
-  const paper=document.getElementById('creator-screen');if(!paper||!paper.getClientRects().length)return;
-  const buttons=[...document.querySelectorAll(introSelector)].filter(el=>el.getClientRects().length&&el.dataset.introPixelChoice==='true');if(!buttons.length)return;
-  const paperScale=Number(getComputedStyle(paper).getPropertyValue('--paper-pixel-scale'))||1;
-  const shared=Math.max(1,Math.min(Math.floor(paperScale),...buttons.map(el=>Math.floor(el.getBoundingClientRect().width/28))));
-  for(const el of buttons){
-   el.style.setProperty('--intro-choice-pixel',shared+'px');el.style.setProperty('min-height',Math.max(64,16*shared)+'px','important');el.style.setProperty('height','auto','important');
-   const rect=el.getBoundingClientRect(),m=introMetrics(rect.width,rect.height,shared);el.style.setProperty('height',m.height*m.scale+'px','important');el.dataset.pixelScale=String(m.scale);
-   const signature=[m.width,m.height,m.scale,...Object.values(introImages).map(img=>Number(img.complete&&!!img.naturalWidth))].join(':');
+  const paper=document.getElementById('creator-screen');
+  if(paper?.getClientRects().length){
+   const buttons=[...document.querySelectorAll(introSelector)].filter(el=>el.getClientRects().length&&el.dataset.introPixelChoice==='true');
+   if(buttons.length){
+    const paperScale=Number(getComputedStyle(paper).getPropertyValue('--paper-pixel-scale'))||1;
+    const shared=Math.max(1,Math.min(Math.floor(paperScale),...buttons.map(el=>Math.floor(el.getBoundingClientRect().width/28))));
+    for(const el of buttons){
+     el.style.setProperty('--intro-choice-pixel',shared+'px');el.style.setProperty('min-height',Math.max(64,16*shared)+'px','important');el.style.setProperty('height','auto','important');
+     const rect=el.getBoundingClientRect(),m=introMetrics(rect.width,rect.height,shared);el.style.setProperty('height',m.height*m.scale+'px','important');el.dataset.pixelScale=String(m.scale);
+     for(const canvas of el.querySelectorAll(':scope > .user-button-art > canvas')){
+      canvas.style.width=m.width*m.scale+'px';canvas.style.height=m.height*m.scale+'px';canvas.style.left=Math.floor((rect.width-m.width*m.scale)/2)+'px';
+      const image=SpriteSheets.image('choices'),signature=[m.width,m.height,m.scale,!!image?.naturalWidth].join(':');
+      if(canvas.dataset.signature===signature)continue;canvas.width=m.width;canvas.height=m.height;canvas.dataset.signature=signature;paintIntro(canvas.getContext('2d'),image,m.width,m.height,canvas.dataset.state);
+     }
+    }
+   }
+  }
+  updateArtwork();
+ }
+ function spriteFor(kind,state){
+  if(kind==='choice')return {sheet:'choices',rect:SpriteSheets.choice(state),slice:7,pixel:2};
+  const prefix=kind==='compact'?'button2':kind==='card'?'card':'button';
+  const single={list:'list-button',settings:'settings','background-switch':'background-switch'};
+  return {sheet:'buttons',rect:SpriteSheets.buttons[single[kind]||prefix+'-'+state],slice:kind==='compact'?2:7,pixel:kind==='list'?1:2,fit:['card','settings','background-switch'].includes(kind)};
+ }
+ function updateArtwork(){
+  for(const el of document.querySelectorAll('[data-user-button]')){
+   if(el.dataset.introPixelChoice==='true'||!el.getClientRects().length)continue;
+   const box=el.getBoundingClientRect();
    for(const canvas of el.querySelectorAll(':scope > .user-button-art > canvas')){
-    canvas.style.width=m.width*m.scale+'px';canvas.style.height=m.height*m.scale+'px';canvas.style.left=Math.floor((rect.width-m.width*m.scale)/2)+'px';
-    if(canvas.dataset.signature===signature)continue;canvas.width=m.width;canvas.height=m.height;canvas.dataset.signature=signature;paintIntro(canvas.getContext('2d'),introImages[canvas.dataset.state],m.width,m.height);
+    const spec=spriteFor(el.dataset.userButton,canvas.dataset.state),image=SpriteSheets.image(spec.sheet);
+    if(!spec.rect)continue;
+    const width=spec.fit?spec.rect[2]:Math.max(spec.slice*2+1,Math.floor(box.width/spec.pixel)),height=spec.fit?spec.rect[3]:Math.max(spec.slice*2+1,Math.floor(box.height/spec.pixel));
+    const signature=[width,height,!!image?.naturalWidth].join(':');
+    canvas.style.width=spec.fit?'100%':width*spec.pixel+'px';canvas.style.height=spec.fit?'100%':height*spec.pixel+'px';canvas.style.left=spec.fit?'0px':Math.floor((box.width-width*spec.pixel)/2)+'px';
+    if(canvas.dataset.signature===signature)continue;canvas.width=width;canvas.height=height;canvas.dataset.signature=signature;SpriteSheets.paint(canvas.getContext('2d'),image,spec.rect,width,height,spec.fit?0:spec.slice);
    }
   }
  }
  function scheduleIntro(){if(introQueued||typeof requestAnimationFrame!=='function')return;introQueued=true;requestAnimationFrame(updateIntro);}
  let introObserver=null;
- function mountIntro(el,art){
-  if(!el.matches(introSelector))return;el.dataset.introPixelChoice='true';
-  for(const state of ['normal','hover','active']){const canvas=document.createElement('canvas');canvas.dataset.state=state;canvas.setAttribute('aria-hidden','true');art.append(canvas);}
+ function mountArtwork(el,art){
+  const kind=el.dataset.userButton,states=['settings','background-switch','list'].includes(kind)?['normal']:kind==='card'?['normal','active']:['normal','hover','active'];
+  if(el.matches(introSelector))el.dataset.introPixelChoice='true';
+  for(const state of states){const canvas=document.createElement('canvas');canvas.dataset.state=state;canvas.setAttribute('aria-hidden','true');art.append(canvas);}
   if(typeof ResizeObserver==='function'){introObserver||=new ResizeObserver(scheduleIntro);introObserver.observe(el);}
   scheduleIntro();
  }
@@ -70,7 +84,7 @@ const UserButtons=(()=>{
   el.querySelectorAll(':scope > .pixel-button-art,:scope > .user-button-art').forEach(n=>n.remove());
   if(['text','frame','supplied-image'].includes(kind))return;
   if(getComputedStyle(el).position==='static')el.style.setProperty('position','relative','important');
-  const art=document.createElement('span');art.className='user-button-art';art.setAttribute('aria-hidden','true');el.append(art);mountIntro(el,art);
+  const art=document.createElement('span');art.className='user-button-art';art.setAttribute('aria-hidden','true');el.append(art);mountArtwork(el,art);
  }
  function refresh(root=document){
   if(root.nodeType===1&&root.matches(selector))apply(root);

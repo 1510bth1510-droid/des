@@ -1,0 +1,134 @@
+{
+  "storage": "Original uploaded bytes. No conversion, crop files, recoloring or recompression.",
+  "files": [
+    {
+      "uploaded": "button.webp",
+      "file": "buttons.webp",
+      "sha256": "dee91b715de95d6c18e19cfaa541a0aaaa1f02717e55b8689b9f68efeac855d2"
+    },
+    {
+      "uploaded": "choice(2).webp",
+      "file": "choices.webp",
+      "sha256": "dee91b715de95d6c18e19cfaa541a0aaaa1f02717e55b8689b9f68efeac855d2"
+    },
+    {
+      "uploaded": "bock(1).webp",
+      "file": "book.webp",
+      "sha256": "7844570ceff12ff3b2306b287c273938ca7e280ab85f8f20255b3d930194a94d"
+    },
+    {
+      "uploaded": "coin.webp",
+      "file": "coins.webp",
+      "sha256": "614d8112e04eca90ae10e169069d3412ecb985fc55c38da2e55074a99815c571"
+    },
+    {
+      "uploaded": "background(1).webp",
+      "file": "parchment.webp",
+      "sha256": "fae799b8ef1c255a83da3e5538adc41c639e91a253afb4a0456d81ebd942654d"
+    },
+    {
+      "uploaded": "bar.webp",
+      "file": "bars.webp",
+      "sha256": "34bd45ad0abd3d0d1bccff2c3f7d402ff64c40e3625b3f3e579ae2468e6efcfa"
+    },
+    {
+      "uploaded": "main_game_screen(1).webp",
+      "file": "frame.webp",
+      "sha256": "40263f1981744d4880f2ebe2985c39c8923741d79e9937be44c8b5341147faa0"
+    }
+  ],
+  "buttons": {
+    "button-normal": [
+      0,
+      0,
+      28,
+      16
+    ],
+    "button-hover": [
+      0,
+      16,
+      28,
+      32
+    ],
+    "button-active": [
+      0,
+      32,
+      28,
+      48
+    ],
+    "card-normal": [
+      28,
+      0,
+      50,
+      32
+    ],
+    "card-active": [
+      52,
+      0,
+      72,
+      32
+    ],
+    "dialogue": [
+      28,
+      32,
+      44,
+      48
+    ],
+    "list-button": [
+      44,
+      32,
+      72,
+      48
+    ],
+    "button2-normal": [
+      72,
+      0,
+      100,
+      16
+    ],
+    "button2-hover": [
+      72,
+      16,
+      100,
+      32
+    ],
+    "button2-active": [
+      72,
+      32,
+      100,
+      48
+    ],
+    "settings": [
+      0,
+      48,
+      16,
+      64
+    ],
+    "background-switch": [
+      16,
+      48,
+      40,
+      64
+    ]
+  },
+  "choices": {
+    "normal": [
+      0,
+      0,
+      28,
+      16
+    ],
+    "hover": [
+      0,
+      16,
+      28,
+      32
+    ],
+    "active": [
+      0,
+      32,
+      28,
+      48
+    ]
+  }
+}

@@ -1,18 +1,16 @@
-import unittest,json
+import unittest,json,hashlib
 from pathlib import Path
 from PIL import Image
 root=Path(__file__).resolve().parents[1]
 class AuthoredSprites(unittest.TestCase):
- def test_every_state_matches_original_pixels(self):
-  p=root/'assets/guide';data=json.loads((p/'button-sprites.json').read_text())
-  for source,entries in [('buttons.png',data['sprites']),('choices.png',{'choice-'+key:rect for key,rect in data['choiceStates'].items()})]:
-   image=Image.open(p/source).convert('RGBA')
-   for name,rect in entries.items():
-    with self.subTest(sprite=name):
-     actual=Image.open(p/(name+'.png')).convert('RGBA');expected=image.crop(rect)
-     self.assertEqual(actual.size,expected.size);self.assertEqual(actual.tobytes(),expected.tobytes())
- def test_states_are_rows_in_original_sheet(self):
-  data=json.loads((root/'assets/guide/button-sprites.json').read_text())['sprites']
-  for prefix,x,width in [('button',0,28),('button2',72,28)]:
-   for row,state in enumerate(['normal','hover','active']):self.assertEqual(data[prefix+'-'+state],[x,row*16,x+width,(row+1)*16])
+ def test_original_bytes_and_rectangles(self):
+  folder=root/'assets/sheets';data=json.loads((folder/'manifest.json').read_text())
+  for source in data['files']:
+   self.assertEqual(hashlib.sha256((folder/source['file']).read_bytes()).hexdigest(),source['sha256'])
+  for sheet,rects in [('buttons.webp',data['buttons']),('choices.webp',data['choices'])]:
+   with Image.open(folder/sheet) as image:w,h=image.size
+   for name,(l,t,r,b) in rects.items():
+    with self.subTest(sprite=name):self.assertTrue(0<=l<r<=w and 0<=t<b<=h)
+ def test_no_legacy_crops(self):
+  for folder in ['guide','coins']:self.assertFalse(any((root/'assets'/folder).glob('*.png')))
 if __name__=='__main__':unittest.main()

@@ -1,55 +1,27 @@
-/* Only images extracted by tools/extract-user-buttons.py provide button artwork. */
-:root body [data-user-button]{--user-button-image:url('../assets/guide/button-normal.png?v=user-buttons-v2-20261206');--user-button-slice:7;--user-button-edge:14px;isolation:isolate;}
+/* Artwork is drawn straight from the uploaded sheets, never from converted crops. */
+:root body [data-user-button]{isolation:isolate;}
 :root body :is(button,summary,a,[role=button])[data-user-button]:not([data-user-button=hit-area]){box-shadow:none!important;filter:none!important;text-shadow:none!important;outline:none!important;border-radius:0!important;}
 :root body [data-user-button]:not([data-user-button=hit-area])::before,:root body [data-user-button]:not([data-user-button=hit-area])::after{content:none!important;}
 :root body [data-user-button]:not([data-user-button=hit-area],[data-user-button=frame],[data-user-button=supplied-image],[data-user-button=text]){position:relative;color:#f7e8bc!important;}
-:root body [data-user-button]>.user-button-art{position:absolute!important;inset:0!important;z-index:-1!important;pointer-events:none!important;display:block!important;margin:0!important;padding:0!important;box-sizing:border-box!important;background:none!important;box-shadow:none!important;image-rendering:pixelated;border-style:solid!important;border-color:transparent!important;border-width:var(--user-button-edge)!important;border-image-source:var(--user-button-image)!important;border-image-slice:var(--user-button-slice) fill!important;border-image-width:var(--user-button-edge)!important;border-image-repeat:stretch!important;}
-:root body [data-user-button]:hover{--user-button-image:url('../assets/guide/button-hover.png?v=user-buttons-v2-20261206');}
-:root body [data-user-button]:is(:active,[aria-pressed=true]){--user-button-image:url('../assets/guide/button-active.png?v=user-buttons-v2-20261206');}
-:root body [data-user-button=compact]{--user-button-image:url('../assets/guide/button2-normal.png?v=user-buttons-v2-20261206');--user-button-slice:2;--user-button-edge:4px;}
-:root body [data-user-button=compact]:hover{--user-button-image:url('../assets/guide/button2-hover.png?v=user-buttons-v2-20261206');}
-:root body [data-user-button=compact]:is(:active,[aria-pressed=true]){--user-button-image:url('../assets/guide/button2-active.png?v=user-buttons-v2-20261206');}
-:root body [data-user-button=choice]{--user-button-image:url('../assets/guide/choice-normal.png?v=user-buttons-v2-20261206');}
-:root body [data-user-button=choice]:hover{--user-button-image:url('../assets/guide/choice-hover.png?v=user-buttons-v2-20261206');}
-:root body [data-user-button=choice]:is(:active,[aria-pressed=true]){--user-button-image:url('../assets/guide/choice-active.png?v=user-buttons-v2-20261206');}
-:root body [data-user-button=card]{--user-button-image:url('../assets/guide/card-normal.png?v=user-buttons-v2-20261206');--user-button-slice:2;--user-button-edge:4px;}
-:root body [data-user-button=card]:is([aria-pressed=true],[data-selected=true],:active){--user-button-image:url('../assets/guide/card-active.png?v=user-buttons-v2-20261206');}
-:root body [data-user-button=list]{--user-button-image:url('../assets/guide/list-button.png?v=user-buttons-v2-20261206');--user-button-slice:2;--user-button-edge:4px;}
-:root body [data-user-button=settings]{--user-button-image:url('../assets/guide/settings.png?v=user-buttons-v2-20261206');}
-:root body [data-user-button=background-switch]{--user-button-image:url('../assets/guide/background-switch.png?v=user-buttons-v2-20261206');}
-:root body :is([data-user-button=settings],[data-user-button=background-switch])>.user-button-art{border:0!important;background-image:var(--user-button-image)!important;background-size:100% 100%!important;background-repeat:no-repeat!important;}
-:root body [data-user-button=settings]>.user-button-art{background-size:contain!important;background-position:center!important;}
-:root body [data-user-button]:disabled{--user-button-image:url('../assets/guide/button-normal.png?v=user-buttons-v2-20261206');}
-:root body [data-user-button=compact]:disabled{--user-button-image:url('../assets/guide/button2-normal.png?v=user-buttons-v2-20261206');}
-:root body [data-user-button=choice]:disabled{--user-button-image:url('../assets/guide/choice-normal.png?v=user-buttons-v2-20261206');}
-:root body [data-user-button=card]:disabled{--user-button-image:url('../assets/guide/card-normal.png?v=user-buttons-v2-20261206');}
+:root body [data-user-button]>.user-button-art{position:absolute!important;inset:0!important;z-index:-1!important;pointer-events:none!important;display:block!important;margin:0!important;padding:0!important;box-sizing:border-box!important;background:none!important;box-shadow:none!important;border:0!important;}
+:root body [data-user-button]>.user-button-art>canvas{position:absolute!important;top:0!important;display:none!important;max-width:none!important;max-height:none!important;image-rendering:pixelated!important;pointer-events:none!important;}
+:root body [data-user-button]>.user-button-art>canvas[data-state=normal]{display:block!important;}
+:root body :is([data-user-button=standard],[data-user-button=compact],[data-user-button=choice]):hover:enabled>.user-button-art>canvas[data-state=normal]{display:none!important;}
+:root body :is([data-user-button=standard],[data-user-button=compact],[data-user-button=choice]):hover:enabled>.user-button-art>canvas[data-state=hover]{display:block!important;}
+:root body :is([data-user-button=standard],[data-user-button=compact],[data-user-button=choice]):is(:active,[aria-pressed=true]):enabled>.user-button-art>canvas{display:none!important;}
+:root body :is([data-user-button=standard],[data-user-button=compact],[data-user-button=choice]):is(:active,[aria-pressed=true]):enabled>.user-button-art>canvas[data-state=active]{display:block!important;}
+:root body [data-user-button=card]:is(:active,[aria-pressed=true],[data-selected=true])>.user-button-art>canvas{display:none!important;}
+:root body [data-user-button=card]:is(:active,[aria-pressed=true],[data-selected=true])>.user-button-art>canvas[data-state=active]{display:block!important;}
 :root body [data-user-button]:focus-visible{outline:none!important;text-decoration:underline!important;text-underline-offset:.18em;}
 :root body [data-user-button] :is(span,strong,em,b,i,small,h3,h4,p,label){color:inherit!important;}
 :root body summary[data-user-button]{list-style:none;padding:8px;cursor:pointer;}
 :root body summary[data-user-button]::-webkit-details-marker{display:none;}
 :root body .pixel-button-art{display:none!important;}
-:root body input::file-selector-button{border:4px solid transparent;border-image:url('../assets/guide/button2-normal.png?v=user-buttons-v2-20261206') 2 fill stretch;background:none;box-shadow:none;color:#f7e8bc;font:inherit;cursor:pointer;}
-:root body input::file-selector-button:hover{border-image-source:url('../assets/guide/button2-hover.png?v=user-buttons-v2-20261206');}
-:root body input::file-selector-button:active{border-image-source:url('../assets/guide/button2-active.png?v=user-buttons-v2-20261206');}
-:root body [data-user-button=list]:disabled{--user-button-image:url('../assets/guide/list-button.png?v=user-buttons-v2-20261206');}
-:root body [data-user-button=settings]:disabled{--user-button-image:url('../assets/guide/settings.png?v=user-buttons-v2-20261206');}
-:root body [data-user-button=background-switch]:disabled{--user-button-image:url('../assets/guide/background-switch.png?v=user-buttons-v2-20261206');}
-:root body [data-user-button=settings]:is(:hover,:active,:disabled){--user-button-image:url('../assets/guide/settings.png?v=user-buttons-v2-20261206');}
-:root body [data-user-button=background-switch]:is(:hover,:active,:disabled){--user-button-image:url('../assets/guide/background-switch.png?v=user-buttons-v2-20261206');}
-:root body [data-user-button=list]:is(:hover,:active,:disabled){--user-button-image:url('../assets/guide/list-button.png?v=user-buttons-v2-20261206');}
-:root body [data-user-button=card]:hover:not(:active,[aria-pressed=true],[data-selected=true]){--user-button-image:url('../assets/guide/card-normal.png?v=user-buttons-v2-20261206');}
-:root body [data-user-button=list]{--user-button-slice:7;--user-button-edge:7px;}
+:root body input::file-selector-button{border:0;width:84px;height:48px;background: url('../assets/sheets/buttons.webp') -216px 0 / 576px 576px no-repeat;box-shadow:none;color:#f7e8bc;font:12px DNFBitBit,monospace;image-rendering:pixelated;cursor:pointer;}
+:root body input::file-selector-button:hover{background-position:-216px -48px;}
+:root body input::file-selector-button:active{background-position:-216px -96px;}
 :root body :is([data-user-button=settings],[data-user-button=background-switch]){font-size:0!important;}
-:root body [data-user-button=background-switch]>.user-button-art{background-size:contain!important;background-position:center!important;}
-:root body [data-user-button=card]>.user-button-art{border:0!important;background-image:var(--user-button-image)!important;background-size:100% 100%!important;background-repeat:no-repeat!important;}
 :root body [data-user-button=card],:root body #creator-book-grid [data-user-button=card],:root body [data-user-button=card] :is(h3,h4,p,span,label),:root body #creator-book-grid [data-user-button=card] :is(h3,h4,p,span,label){color:#111!important;}
-/* Intro choices share the parchment's integer pixel grid, including all states. */
+/* Intro choices keep the parchment's shared integer dot scale. */
 :root body #creator-layout #creator-screen :is(#library-scene-choices button,#library-open-book)[data-intro-pixel-choice=true]{padding:calc(var(--intro-choice-pixel,1px) * 2) calc(var(--intro-choice-pixel,1px) * 8)!important;font-size:clamp(18px,calc(var(--intro-choice-pixel,1px) * 3),32px)!important;line-height:1.5!important;box-sizing:border-box!important;}
 :root body #creator-layout #creator-screen :is(#library-scene-choices button,#library-open-book)[data-intro-pixel-choice=true] :is(span,strong,em,b,i,small){font-size:inherit!important;line-height:inherit!important;}
-:root body [data-intro-pixel-choice=true]>.user-button-art{border:0!important;background:none!important;}
-:root body [data-intro-pixel-choice=true]>.user-button-art>canvas{position:absolute!important;top:0!important;max-width:none!important;max-height:none!important;display:none!important;image-rendering:pixelated!important;pointer-events:none!important;}
-:root body [data-intro-pixel-choice=true]>.user-button-art>canvas[data-state=normal]{display:block!important;}
-:root body [data-intro-pixel-choice=true]:hover:enabled>.user-button-art>canvas[data-state=normal]{display:none!important;}
-:root body [data-intro-pixel-choice=true]:hover:enabled>.user-button-art>canvas[data-state=hover]{display:block!important;}
-:root body [data-intro-pixel-choice=true]:active:enabled>.user-button-art>canvas{display:none!important;}
-:root body [data-intro-pixel-choice=true]:active:enabled>.user-button-art>canvas[data-state=active]{display:block!important;}

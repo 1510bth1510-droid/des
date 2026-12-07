@@ -24,7 +24,7 @@ body #world-backdrop > #title-backdrop[hidden]{display:none!important}
 body #title-screen .menu button,
 body #title-background-switch,
 body #title-background-picker button {
- background:transparent url('../assets/title_option.png') center / 100% 100% no-repeat !important;
+ background:none !important;
  border:0 !important;
  border-radius:0 !important;
  color:#f4dfb2 !important;

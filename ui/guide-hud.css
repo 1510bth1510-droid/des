@@ -2,7 +2,7 @@
 body.guide-ui main{max-width:none!important;padding:0!important;margin:0!important;}
 body.guide-ui #game-screen{max-width:none!important;width:100%!important;padding:0!important;margin:0!important;background:none!important;box-shadow:none!important;border:0!important;}
 body.guide-ui #game-screen>.game-header,body.guide-ui #game-screen>.game-layout{display:none!important;}
-#guide-board{--hud-unit:6px;position:relative;width:calc(240 * var(--hud-unit));height:calc(118 * var(--hud-unit));margin:auto;background:url('../assets/guide/frame.png') 0 0/100% 100% no-repeat;image-rendering:pixelated;color:#f7e8bc;}
+#guide-board{--hud-unit:6px;position:relative;width:calc(240 * var(--hud-unit));height:calc(118 * var(--hud-unit));margin:auto;background:none;image-rendering:pixelated;color:#f7e8bc;}
 body.guide-ui #guide-board .guide-slot{position:absolute;box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;margin:0;padding:0;border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;color:inherit;font-size:calc(2.3 * var(--hud-unit));line-height:1.1;text-align:center;white-space:pre-line;overflow:hidden;text-shadow:1px 1px #25181b;}
 body.guide-ui #guide-board .guide-slot[hidden]{display:none!important;}
 #guide-board .guide-slot:disabled{opacity:.65;}
@@ -15,13 +15,12 @@ body.guide-ui #guide-board .guide-slot[hidden]{display:none!important;}
 #guide-board .guide-body :is(.body-health-label,.health-label){font-size:calc(2 * var(--hud-unit))!important;}
 #guide-board .guide-body .body-part{min-width:0;min-height:0;box-shadow:none!important;}
 #guide-board :is(.guide-spBar,.guide-mpBar,.guide-sanityBar,.guide-fatigueBar,.guide-xp){display:block;background:#251d20!important;}
-#guide-board :is(.guide-spBar,.guide-mpBar,.guide-sanityBar,.guide-fatigueBar,.guide-xp)::before{content:'';position:absolute;inset:0 auto 0 0;width:var(--filled);background-image:url('../assets/guide/bars.png');background-size:100% 700%;background-position:0 calc(var(--bar-row) * 100% / 6);image-rendering:pixelated;}
+#guide-board :is(.guide-spBar,.guide-mpBar,.guide-sanityBar,.guide-fatigueBar,.guide-xp)::before{content:'';position:absolute;inset:0 auto 0 0;width:var(--filled);background-image:url('../assets/sheets/bars.webp');background-size:100% 700%;background-position:0 calc(var(--bar-row) * 100% / 6);image-rendering:pixelated;}
 #guide-board :is(.guide-spText,.guide-mpText,.guide-sanityText,.guide-fatigueText){font-size:calc(1.8 * var(--hud-unit))!important;}
 #guide-board :is(.guide-equipment,.guide-inventory) img{position:absolute;left:0;top:0;width:50%;height:100%;}
 #guide-board :is(.guide-equipment,.guide-inventory) span{position:absolute;left:50%;width:50%;}
 #guide-board :is(.guide-magic,.guide-arts,.guide-journal){padding-left:calc(10 * var(--hud-unit))!important;}
 #guide-board .guide-states{align-items:start!important;justify-content:start!important;overflow:auto!important;white-space:normal!important;font-size:calc(2 * var(--hud-unit))!important;}
-#guide-board .guide-settings{background:url('../assets/guide/settings.png') center/contain no-repeat!important;font-size:0!important;}
 #guide-board .guide-content{position:absolute!important;box-sizing:border-box;display:block!important;overflow:auto!important;min-width:0!important;min-height:0!important;max-height:none!important;padding:0!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important;scrollbar-width:thin;}
 body.guide-ui #guide-board .story-panel{position:relative!important;isolation:isolate;box-sizing:border-box;width:100%!important;max-width:none!important;min-height:calc(110 * var(--hud-unit));margin:0!important;padding:calc(8 * var(--hud-unit))!important;border:0!important;background:none!important;box-shadow:none!important;}
 #guide-board .story-panel>.eyebrow{display:none!important;}
@@ -60,32 +59,17 @@ body #creator-screen .creation-book-toolbar{padding-right:90px!important;}
 body.guide-ui.game-active>#settings-button,body.guide-ui.game-active #settings-button{display:none!important;}
 body #settings-content #save-button,body #settings-content #load-button{position:static!important;margin:8px;}
 body.guide-ui.game-active{background:#101b2b url('../assets/intro-library.png') center/cover fixed no-repeat!important;}
-body.guide-ui #guide-board{background-image:url('../assets/guide/frame.png')!important;}
 body.guide-ui #guide-board .guide-slot{color:#f7e8bc!important;}
-body.guide-ui #guide-board .guide-settings{background-image:url('../assets/guide/settings.png')!important;background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important;}
 @keyframes point-glow{0%,100%{opacity:.15}50%{opacity:.65}}
 body.guide-ui #guide-points[data-available=true]::after{content:'';position:absolute;inset:0;background:#ffdf26;pointer-events:none;animation:point-glow 1.2s steps(2,end) infinite;}
 body.guide-ui #guide-board .guide-body::after{content:attr(data-hp);position:absolute;bottom:0;left:0;width:100%;font-size:calc(2 * var(--hud-unit));color:#f7e8bc;text-align:center;}
 body #creator-book{height:calc(var(--book-scale) * 90px);}
 body #creator-book .creator-book-art{top:calc(var(--book-scale) * -38px);}
-body :is(#settings-content button,dialog button,.creation-book-toolbar button):not(.body-part,.atlas-pin,.illustrated-tab){border-style:solid!important;border-width:6px!important;border-image:url('../assets/guide/button-normal.png') 3 fill stretch!important;background:none!important;}
-body :is(#settings-content button,dialog button,.creation-book-toolbar button):not(.body-part,.atlas-pin,.illustrated-tab):hover{border-image-source:url('../assets/guide/button-hover.png')!important;}
-body :is(#settings-content button,dialog button,.creation-book-toolbar button):not(.body-part,.atlas-pin,.illustrated-tab):active{border-image-source:url('../assets/guide/button-active.png')!important;}
-body #creator-book-grid .cyoa-card{border-image:url('../assets/guide/card-normal.png') 3 fill stretch!important;border-width:3px!important;border-style:solid!important;}
-body #creator-book-grid .cyoa-card[aria-pressed=true]{border-image-source:url('../assets/guide/card-active.png')!important;}
-body #guide-board #choices button{background:none!important;border-style:solid!important;border-width:calc(var(--hud-unit))!important;border-image:url('../assets/guide/choice-normal.png') 3 fill stretch!important;}
-body #guide-board #choices button:hover{border-image-source:url('../assets/guide/choice-hover.png')!important;}
-body #guide-board #choices button:active{border-image-source:url('../assets/guide/choice-active.png')!important;}
-body #guide-level{background-image:url('../assets/guide/list-button.png')!important;background-size:100% 100%!important;}
 #guide-board :is(.guide-equipment,.guide-inventory) img{width:calc(12 / 52 * 100%);}
 #guide-board :is(.guide-equipment,.guide-inventory) span{left:calc(12 / 52 * 100%);width:calc(40 / 52 * 100%);}
 #guide-level-list{top:calc(80 * var(--hud-unit));}
 body.guide-ui.game-active>.landscape{display:none!important;}
 body.guide-ui #guide-board .guide-slot *{color:inherit!important;}
-body #title-background-switch{background-image:url('../assets/guide/background-switch.png')!important;background-size:100% 100%!important;}
-body #title-screen .menu button{border-image:url('../assets/guide/button-normal.png') 3 fill stretch!important;border-width:8px!important;border-style:solid!important;background:none!important;}
-body #title-screen .menu button:hover{border-image-source:url('../assets/guide/button-hover.png')!important;}
-body #title-screen .menu button:active{border-image-source:url('../assets/guide/button-active.png')!important;}
 body #creator-book-grid .cyoa-card,body #creator-book-grid .cyoa-card *{color:#f7e8bc!important;}
 body.guide-mobile #guide-board .guide-slot{order:20;}
 body.guide-mobile #guide-board :is(.guide-logo,.guide-settings,.guide-date,.guide-time,.guide-period,.guide-weather){order:0;}
@@ -97,7 +81,9 @@ body.guide-ui.guide-mobile #guide-board{background-image:none!important;}
 body.guide-ui #settings-screen{background:#eddfc0!important;color:#17120e!important;padding:24px!important;}
 body #creator-book-grid .cyoa-card :is(input,select,option){color:#17120e!important;}
 body #guide-board #choices .pixel-button-art,body #title-screen .menu .pixel-button-art,body #title-background-switch .pixel-button-art{display:none!important;}
-body #library-scene-choices>button{border-image:url('../assets/guide/choice-normal.png') 3 fill stretch!important;border-width:6px!important;border-style:solid!important;}
 body #library-scene-choices>button>.pixel-button-art{display:none!important;}
-body #library-scene-choices>button:hover{border-image-source:url('../assets/guide/choice-hover.png')!important;}
-body #library-scene-choices>button:active{border-image-source:url('../assets/guide/choice-active.png')!important;}
+
+/* The full original frame stays intact; a display clip exposes the scene under the paper. */
+body.guide-ui #guide-board::before{content:'';position:absolute;inset:0;pointer-events:none;background:url('../assets/sheets/frame.webp') 0 0/100% 100% no-repeat!important;clip-path:polygon(0 0,100% 0,100% 100%,calc(184 * var(--hud-unit)) 100%,calc(184 * var(--hud-unit)) calc(8 * var(--hud-unit)),calc(56 * var(--hud-unit)) calc(8 * var(--hud-unit)),calc(56 * var(--hud-unit)) 100%,0 100%);}
+body.guide-ui.guide-mobile #guide-board::before{content:none!important;}
+#guide-board .guide-slot .coin-art{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;}

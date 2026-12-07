@@ -106,5 +106,5 @@ body #creator-book .creator-book-art {filter:none!important;}
  body:has(#creator-screen:not([hidden])) #creator-layout > #creator-screen[data-stage][data-book=true] {width:100%!important;max-width:100%!important;}
 }
 @media(max-width:900px){
- body #creator-book .creator-book-art {height:calc(100% * 128 / 98);top:calc(-100% * 30 / 98);}
+ body #creator-book .creator-book-art {height:calc(100% * 128 / 90);top:calc(-100% * 38 / 90);}
 }

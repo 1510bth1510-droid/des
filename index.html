@@ -7,6 +7,7 @@
       디스토르티오
     </title>
     <link rel="stylesheet" href="style.css">
+    <script src="ui/sprite-sheets.js?v=original-sheets-20261207" defer></script>
     <script src="shared/item-spec.js?v=economy-v2-20261204" defer></script>
     <script src="shared/trait-description.js?v=economy-v2-20261204" defer></script>
     <script src="shared/prose-style.js?v=economy-v2-20261204" defer></script>
@@ -126,7 +127,7 @@
     <script src="systems/food-compat.js?v=economy-v2-20261204" defer></script>
     <script src="systems/food-life.js?v=economy-v2-20261204" defer></script>
     <script src="systems/world-coherence.js?v=economy-v2-20261204" defer></script>
-    <script src="systems/phoenix-art.js?v=guide-ui-20261206" defer></script>
+    <script src="systems/phoenix-art.js?v=original-sheets-20261207" defer></script>
     <script src="systems/guild-escort.js?v=guide-ui-20261206" defer></script>
   <script src="systems/food-recovery.js?v=economy-v2-20261204" defer></script>
   <script src="systems/environment.js?v=guide-ui-20261206" defer></script>
@@ -184,29 +185,28 @@
     <script src="systems/music.js?v=economy-v2-20261204" defer></script>
     <script src="systems/shop-theft-traits.js?v=economy-v2-20261204" defer></script>
     <script src="assets/title-calendar-images.js?v=economy-v2-20261204" defer></script>
-    <script src="assets/ui-png-images.js?v=economy-v2-20261204" defer></script>
-    <script src="ui/title-calendar.js?v=display-cleanup-20261205" defer></script>
+    <script src="ui/title-calendar.js?v=original-sheets-20261207" defer></script>
     <script src="systems/evolution.js?v=world-journal-20261206" defer></script>
-    <script src="ui/pixel-panels.js?v=intro-pixels-20261206" defer></script>
+    <script src="ui/pixel-panels.js?v=original-sheets-20261207" defer></script>
     <script src="ui/creator-customization.js?v=economy-v2-20261204" defer></script>
-    <script src="ui/creator-book.js?v=guide-ui-20261206" defer></script>
+    <script src="ui/creator-book.js?v=original-sheets-20261207" defer></script>
 <script src="ui/screen-loading.js?v=intro-pixels-20261206" defer></script>
 <script src="ui/guide-layout.js?v=guide-ui-20261206" defer></script>
 <script src="ui/interface-layout.js?v=guide-ui-20261206" defer></script>
 <link rel="stylesheet" href="ui/interface-layout.css?v=async-layout-20261204">
-<link rel="stylesheet" href="ui/guide-hud.css?v=guide-ui-20261206">
-<script src="ui/guide-hud.js?v=guide-ui-fix-20261206" defer></script>
+<link rel="stylesheet" href="ui/guide-hud.css?v=original-sheets-20261207">
+<script src="ui/guide-hud.js?v=original-sheets-20261207" defer></script>
 <script src="script.js?v=guide-ui-20261206" defer>
     </script>
-  <link rel="stylesheet" href="theme-parchment.css?v=user-buttons-v2-20261206">
+  <link rel="stylesheet" href="theme-parchment.css?v=original-sheets-20261207">
   <link rel="stylesheet" href="ui/simple-cooking.css?v=async-layout-20261204">
-  <link rel="stylesheet" href="ui/title-calendar.css?v=async-layout-20261204">
-  <link rel="stylesheet" href="ui/intro-layout.css?v=display-cleanup-20261205">
-  <link rel="stylesheet" href="ui/creator-book.css?v=async-layout-20261204">
-<link rel="stylesheet" href="ui/responsive-play.css?v=async-layout-20261204">
+  <link rel="stylesheet" href="ui/title-calendar.css?v=original-sheets-20261207">
+  <link rel="stylesheet" href="ui/intro-layout.css?v=original-sheets-20261207">
+  <link rel="stylesheet" href="ui/creator-book.css?v=original-sheets-20261207">
+<link rel="stylesheet" href="ui/responsive-play.css?v=original-sheets-20261207">
 <link rel="stylesheet" href="ui/transition-layout.css?v=name-underline-20261204">
-<link rel="stylesheet" href="ui/user-buttons.css?v=intro-pixels-20261206">
-<script src="ui/user-buttons.js?v=intro-pixels-20261206" defer></script>
+<link rel="stylesheet" href="ui/user-buttons.css?v=original-sheets-20261207">
+<script src="ui/user-buttons.js?v=original-sheets-20261207" defer></script>
 </head>
   <body>
     <div id="world-backdrop" class="landscape" aria-hidden="true">
@@ -341,7 +341,7 @@
           <div><span id="creation-warning" role="status"></span><button id="create-button" type="button">시작</button></div>
         </div>
         <div class="creator-book-workspace"><aside id="creator-mirror" aria-label="외형 거울"><div id="creator-mirror-reset"></div><div id="creator-mirror-expression"></div><div class="creator-mirror-surface"><img class="creator-mirror-frame" src="assets/mirror.png" alt=""><div id="creator-book-portrait" class="player-face" aria-label="외모 미리보기"></div></div><div id="creator-custom-portrait"></div></aside><div class="creator-book-holder"><div id="creator-book" aria-label="캐릭터 설정 책"><strong id="creator-points"></strong>
-          <img class="creator-book-art" src="assets/guide/book.png" alt="">
+          <img class="creator-book-art" src="assets/sheets/book.webp" alt="">
           <svg class="book-alpha-filter" width="0" height="0" aria-hidden="true"><defs><filter id="book-opaque-alpha" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncA type="linear" slope="255"/></feComponentTransfer></filter></defs></svg>
           <nav id="creator-book-marks" aria-label="책갈피"></nav>
           <div class="creator-book-page"><h2 id="creator-book-title"></h2><p id="creator-book-note"></p><div id="creator-book-grid"></div></div>

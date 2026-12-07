@@ -31,7 +31,7 @@ g.run(`
 
 `);
 const css=fs.readFileSync(__dirname+'/../theme-parchment.css','utf8');
-const block=css.slice(css.indexOf('/* Scale complete'));
+const block=css.slice(css.indexOf('/* Paper geometry'));
 assert(block.includes('body #game-screen .story-panel'));assert(block.includes('background-repeat:repeat-y!important'));
 assert(!block.includes('border-image:url("assets/background_'));
 assert(block.includes('background-size:var(--paper-size) var(--paper-size)'));
