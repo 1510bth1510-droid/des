@@ -1,3 +1,4 @@
+require('./roadside-encounters.test.cjs');
 require('./intro-world-starting-selection.test.cjs');
 require('./prose-stability.test.cjs');
 require('./nutrition-language.test.cjs');

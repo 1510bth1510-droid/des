@@ -27,7 +27,7 @@ function eventEligible(event, ids = [], random = false) {
   if(!originEventAllowed(event))return false;
   if(event===EVENTS.companion||event?.id==='companion')return false;
   if(random&&ids.some(id=>!regionalCreatureAllowed(id)||ENEMIES[id]?.attacksHumans===false))return false;
-  if (!newLifeEventAllowed(event) || !storyEventAllowed(event) || !commerceEventAllowed(event)) return false;
+  if (!roadsideEncounterAllowed(event) || !newLifeEventAllowed(event) || !storyEventAllowed(event) || !commerceEventAllowed(event)) return false;
   if (!roadsideForestEvent(event)) return false;
   if (event === EVENTS.shop_usedBooks && !['market','marketFavor'].includes(currentEvent)) return false;
   if ((event===EVENTS.forestLostBag || event===EVENTS.mageForestStatue) && !huntTerrain(true)) return false;
@@ -166,6 +166,7 @@ function arrive(id, options = {}) {
   lifeEventStarted(id);
   commerceStarted(id);
   newLifeStarted(id);
+  startRoadsideEncounter(id);
   startSceneNames(id);
   if(id==='chefWork')chefCustomerEvent();
   marketMealGift(id);

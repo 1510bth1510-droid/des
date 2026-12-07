@@ -83,7 +83,7 @@ function renderEventContent() {
   renderOriginThomas(root);
   if(renderOriginEvent(root)){disableWorldActions();return;}
   if(renderChefEvent(root)){disableWorldActions();return;}
-  if(renderBank(root) || renderNewLife(root)) {if(event.lockWorldActions)disableWorldActions();return;}
+  if(renderBank(root) || renderRoadsideEncounter(root) || renderNewLife(root)) {if(event.lockWorldActions)disableWorldActions();return;}
   if (renderCommerce(root)) {if(event.lockWorldActions)disableWorldActions();return;}
   if (renderTeaching(root) || renderEncounterStories(root)) {if(event.lockWorldActions)disableWorldActions();return;}
   if (renderRoadsideEvent(root)) { if (event.lockWorldActions) disableWorldActions(); return; }

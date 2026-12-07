@@ -26,7 +26,7 @@ function regionKnown(id) {
 function canAttackEncounter() {
   if (encounterShop?.id===UCUS_SHOP) return false;
   if(hasBattleAftermath())return false;
-  return !!encounterShop || ['residentMeeting', 'companion', 'helper', 'moon', 'mage', 'training', 'veteran', 'routeDiscovery', 'thanks', 'inn'].includes(currentEvent);
+  return !!encounterShop || ['injuredTraveler', 'residentMeeting', 'companion', 'helper', 'moon', 'mage', 'training', 'veteran', 'routeDiscovery', 'thanks', 'inn'].includes(currentEvent);
 }
 function attackEncounter() {
   if (battle || player.dead || !canAttackEncounter()) return;
@@ -59,7 +59,7 @@ function attackEncounter() {
     return;
   }
   const cartMerchant=['helper','thanks'].includes(currentEvent);
-  const passerby=currentEvent==='residentMeeting' ? player.roadPerson : null;
+  const passerby=['residentMeeting','injuredTraveler'].includes(currentEvent) ? player.roadPerson : null;
   const kind=shop || cartMerchant ? 'merchant' : passerby?.kind || 'traveler';
   const race=cartMerchant ? 'human' : passerby?.race || (currentEvent==='residentMeeting'?encounterRace:rollResidentRace(currentRegion()));
   const npc=shop?SOCIAL_NPCS['role_'+CONTENT_DATA.settings.npcProfessions.shopRoles[shop]]||SOCIAL_NPCS.merchant:passerby?npcCombatProfession(passerby):SOCIAL_NPCS[kind];

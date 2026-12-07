@@ -245,6 +245,7 @@ function newLifeEventAllowed(event){
 }
 
 function validateNewLifeState(owner){
+ validateRoadsideEncounterState(owner);
  const state=owner.newLife;if(state===undefined)return;
  const number=n=>Number.isFinite(n)&&n>=0;
  if(!state||!number(state.bardTips)||!number(state.bardDays)||!state.guardFriends||
