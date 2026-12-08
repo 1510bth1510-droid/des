@@ -850,6 +850,7 @@ function devValidateSnapshot(s) {
   if (s.encounterShop && (!SHOPS[s.encounterShop.id] || !list(s.encounterShop.stock, GOODS) || !number(s.encounterShop.cash))) fail('상점');
   if (s.battle) {
     const b = s.battle;
+    validateStrangeCreatureBattle(b);
     if (!Array.isArray(b.actors) || b.actors.length < 2 || b.actors.length > 100 || b.actors.filter(a => a.player).length !== 1 || new Set(b.actors.map(a => a.id)).size !== b.actors.length || !Number.isInteger(b.round) || b.round < 0 || !Array.isArray(b.log) || b.log.some(x => typeof x !== 'string')) fail('전투');
     if (b.droppedWeapons !== undefined && (!Array.isArray(b.droppedWeapons) ||
       b.droppedWeapons.some(drop => !GOODS[drop?.id]?.weaponType || !b.actors.some(actor => actor.id === drop.actorId)))) fail('떨어진 무기');

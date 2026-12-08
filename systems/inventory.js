@@ -144,6 +144,7 @@ function weaponAllowed(a, skill) {
   return !skill.allowedWeapons || skill.allowedWeapons.includes('any') || skill.allowedWeapons.some(t => weaponTypes(a).includes(t));
 }
 function usePlayerItem(id) {
+  if(id==='apricusAcid')return useApricusAcid();
   if(id==='snakeOil')return useSnakeOil(id);
   if(traitOn('cannibal')&&isFood(id)&&!GOODS[id]?.donor)return;
 
@@ -199,10 +200,10 @@ function usable(a, kind, id, release=false) {
   if(a.player && kind==='magic' && player.magicSealed) return false;
   const skill = (kind === 'magic' ? MAGIC : ARTS)[id];
   if (kind==='magic' && ['towerStop','towerCurse'].includes(id) && a.current.mp<skill?.cost) return false;
-  if (!skill || !weaponSkillReady(a, skill) || (!release && !combatSpellAllowed(a,skill)) || !release && !(devFlag('freeAP')&&devPartyActor(a)) && a.ap<artAPCost(skill)) return false;
+  if (!skill || !strangeCreatureSkillAllowed(a,skill) || !weaponSkillReady(a, skill) || (!release && !combatSpellAllowed(a,skill)) || !release && !(devFlag('freeAP')&&devPartyActor(a)) && a.ap<artAPCost(skill)) return false;
   const bypass = devFlag('ignoreStatus') && devPartyActor(a),
     requirements = devFlag('requirements') && devPartyActor(a);
-  return (skill.action !== 'heal' || skill===ARTS.lilyBreadArt || skill.requiredNamed==='wanderingDoctor' || skill===ARTS.lukantaBreath || skill===ARTS.stitchwormSuture && a.templateId==='bestiary_156' || requirements || phaseHealingAllowed(a)) && (kind !== 'magic' || hasElementTalent(a, skill.element)) && activeSkills(a, kind).includes(id) && (bypass || !blocked(a) && !(kind === 'magic' ? hasStatus(a, 'silence') : hasStatus(a, 'blind')) && !customStatusFlag(a, kind === 'magic' ? 'blockMagic' : 'blockArts')) && weaponAllowed(a, skill) && (devFlag('freeSkills') && devPartyActor(a) || canFundSkill(a, kind, skill.cost));
+  return (skill.action !== 'heal' || skill===ARTS.lilyBreadArt || skill.requiredNamed==='wanderingDoctor' || skill===ARTS.lukantaBreath || skill===ARTS.stitchwormSuture && a.templateId==='bestiary_156' || requirements || phaseHealingAllowed(a)) && (kind !== 'magic' || hasElementTalent(a, skill.element)) && activeSkills(a, kind).includes(id) && (bypass || !blocked(a) && !(kind === 'magic' ? hasStatus(a, 'silence') : skill.creatureAction!=='escapeMouth'&&hasStatus(a, 'blind')) && !customStatusFlag(a, kind === 'magic' ? 'blockMagic' : 'blockArts')) && weaponAllowed(a, skill) && (devFlag('freeSkills') && devPartyActor(a) || canFundSkill(a, kind, skill.cost));
 }
 function announceItem(id, n, important = false) {
   if (!hasRun || equipmentTransfer || !n) return;
@@ -241,6 +242,7 @@ function changeEquipment(id, remove = false, slot = null) {
   }
 }
 function use(id) {
+  if(id==='apricusAcid')return useApricusAcid();
   if(studyForeignBook(id))return;
   if(id==='dryWood')return notify('부싯돌 또는 틴더박스를 사용하면 불을 피울 때 마른나무를 사용합니다.');
   if(['flint','tinderbox'].includes(id))return useCookingIgniter(id);
@@ -469,7 +471,7 @@ function canUseCombatItem(actor = null) {
   if (battle?.arena) return false;
   if (!battle) return true;
   const active=battle.actors.find(a=>a.id===battle.activeId && a.side==='ally');
-  return !!(battle.started && battle.waiting && active && active.current.hp>0 && active.ap>=100 && (!actor || active.id===actor.id));
+  return !!(battle.started && battle.waiting && active && !active.swallowedBy && active.current.hp>0 && active.ap>=100 && (!actor || active.id===actor.id));
 }
 function finishCombatItemTurn(label='물품 사용') {
   if (!battle?.waiting) return;

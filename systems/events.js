@@ -20,14 +20,14 @@ function encounterMinimumPower(event, ids = []) {
 }
 function encounterEnemyPower(id) {
   const source=id.startsWith('named:')?NAMED[id.slice(6)]:ENEMIES[id];
-  return ItemSpecRules.baseCombatPowerRange(source)?.[1] ?? Infinity;
+  return Math.max(ItemSpecRules.baseCombatPowerRange(source)?.[1] ?? Infinity,source?.growth?ItemSpecRules.baseCombatPowerRange({...source,stats:source.growth.stats})?.[1]??Infinity:0);
 }
 function eventEligible(event, ids = [], random = false) {
   if(!evolutionObservationAllowed(event))return false;
   if(!originEventAllowed(event))return false;
   if(event===EVENTS.companion||event?.id==='companion')return false;
   if(random&&ids.some(id=>!regionalCreatureAllowed(id)||ENEMIES[id]?.attacksHumans===false))return false;
-  if (!roadsideEncounterAllowed(event) || !newLifeEventAllowed(event) || !storyEventAllowed(event) || !commerceEventAllowed(event)) return false;
+  if (!strangeCreatureEncounterAllowed(event) || !roadsideEncounterAllowed(event) || !newLifeEventAllowed(event) || !storyEventAllowed(event) || !commerceEventAllowed(event)) return false;
   if (!roadsideForestEvent(event)) return false;
   if (event === EVENTS.shop_usedBooks && !['market','marketFavor'].includes(currentEvent)) return false;
   if ((event===EVENTS.forestLostBag || event===EVENTS.mageForestStatue) && !huntTerrain(true)) return false;
@@ -167,6 +167,7 @@ function arrive(id, options = {}) {
   commerceStarted(id);
   newLifeStarted(id);
   startRoadsideEncounter(id);
+  discoverStrangeCreature(id);
   startSceneNames(id);
   if(id==='chefWork')chefCustomerEvent();
   marketMealGift(id);

@@ -128,7 +128,7 @@ function makeActor(template, side, index) {
       } else applyActorSnapshot(actor, record.snapshot);
     } else record.snapshot = packCompanion(actor);
   }
-  return actor;
+  return initializeStrangeCreature(actor);
 }
 function living(side) {
   return battle ? battle.actors.filter(a => a.side === side && a.current.hp > 0) : [];
@@ -254,6 +254,7 @@ function startBattle(ids, options = {}) {
   battle.ambush = !!(options.ambush || options.huntFirst);
   battle.notice = options.notice ?? (options.ambush ? '기습을 당했습니다.' : currentEventNarration());
   typeToken = '';
+  announceStrangeCreatures();
 }
 function canPrepareCast(actor, skill, kind) {
   return !castDelay(skill,kind,actor) || actor.body.parts[castBodyPart(skill,kind,actor)]?.hp > 0;
@@ -264,6 +265,7 @@ function blocked(a) {
   return customStatusFlag(a, 'skipAction') || a.asleep || ["stun", "fear"].some(id => hasStatus(a, id)) || a.statuses.some(s => s.id === "burning" && s.stacks > 0 && s.turns > 0);
 }
 function activeSkills(actor, kind) {
+  if(actor.swallowedBy)return kind==='art'?['escapeMouth']:[];
   if (devFlag('allSkills') && devPartyActor(actor)) return Object.keys(kind === 'magic' ? MAGIC : ARTS);
   if (battle?.arena && kind==='magic') return [];
   const ids = actor.player ? skillConfig(kind).active : kind === 'magic' ? actor.magic || [] : actor.arts || ['basic'];
@@ -282,6 +284,8 @@ function activeSkills(actor, kind) {
 function beginRound() {
   devProtectVitals();
   battle.round++;
+  tickStrangeCreatures();
+  if(!battle)return;
   advanceHuntCombat();
   if (!battle || battle.interruption) return;
   if (forcedFlight()) return;
@@ -350,6 +354,7 @@ function resolveBattleOutcome() {
   const hero = battle.actors.find(a => a.player);
   rememberNamed(battle.actors);
   for (const a of battle.actors) if (!a.player && towerPatternOf(a)!=='apex' && !(devFlag('god') && devPartyActor(a)) && DEATH_STATS.some(k => (k !== 'mp' || a.stats.mp > 0) && effective(a)[k] <= 0)) a.current.hp = 0;
+  processStrangeCreatureDeaths();
   if (!(devFlag('god') && !developer.forceDeath) && (hero.current.hp <= 0 || DEATH_STATS.some(k => effective(hero)[k] <= 0))) {
     die("전투에서 목숨을 잃었습니다.");
     return true;
@@ -467,7 +472,7 @@ function battleResult() {
 function pickedTarget(actor, skill) {
   if(skill.target === "self") return actor;
   const side = skill.target === 'ally' ? actor.side : actor.side === 'ally' ? 'enemy' : 'ally';
-  const all = living(side).filter(target => !skill.partnerHeal || target!==actor && target.templateId===actor.templateId);
+  const all = living(side).filter(target=>!target.swallowedBy).filter(target => !skill.partnerHeal || target!==actor && target.templateId===actor.templateId);
   const list = actor.side === 'enemy' && skill.action === 'attack' ? all.filter(target => attackReachable(actor, target, skill)) : all;
   if (skill===MAGIC.telekinesis && actor.side==='enemy') return list.find(target=>target.position==='back') || actor;
   if (!list.length) return actor;
@@ -540,7 +545,7 @@ function doAction(a,target,kind,id,committedPart=null,release=false){return dama
 function performCombatAction(a, target, kind, id, committedPart=null, release=false) {
   let skill = (kind === "magic" ? MAGIC : ARTS)[id];
   if (kind==='magic' && ['towerStop','towerCurse'].includes(id) && a.current.mp<skill?.cost) return false;
-  if (!skill || !release && !(devFlag('freeAP')&&devPartyActor(a)) && a.ap<artAPCost(skill) || !weaponSkillReady(a,skill) || !weaponAllowed(a,skill) || (!(devFlag('freeSkills') && devPartyActor(a)) && !canFundSkill(a, kind, skill.cost)) || (committedPart ? !(target?.body?.parts[committedPart]?.hp>0) : !hasAttackTarget(a, skill)) || !attackReachable(a, target || pickedTarget(a, skill), skill)) return false;
+  if (!skill || !strangeCreatureSkillAllowed(a,skill) || !release && !(devFlag('freeAP')&&devPartyActor(a)) && a.ap<artAPCost(skill) || !weaponSkillReady(a,skill) || !weaponAllowed(a,skill) || (!(devFlag('freeSkills') && devPartyActor(a)) && !canFundSkill(a, kind, skill.cost)) || (committedPart ? !(target?.body?.parts[committedPart]?.hp>0) : !hasAttackTarget(a, skill)) || !attackReachable(a, target || pickedTarget(a, skill), skill)) return false;
   if (a.player && kind==='magic' && player.magicSealed) return false;
   if (a.player && kind==='magic' && traitOn('manaSurge')) {
     if (player.surgeDay===timeInfo().day) {
@@ -565,6 +570,7 @@ function performCombatAction(a, target, kind, id, committedPart=null, release=fa
   a.guarding = false;
   a.guardProfile = null;
   if (!(devFlag('freeSkills') && devPartyActor(a))) payExtremeSkill(a, kind, skill.cost);
+  if(creatureCombatAction(a,target,skill))return true;
   if (kind==='magic' && resolveGalionCombatSpell(id,a,target)) return true;
   if (kind==='magic' && ['towerStop','towerCurse'].includes(id)) {applyTowerSpell(a,id);return true;}
   if (skill.action === 'loadPowder' || skill.action === 'loadBullet') { performMusketLoad(a, skill); return true; }
@@ -719,6 +725,7 @@ function performCombatAction(a, target, kind, id, committedPart=null, release=fa
   finishTechnique(a,skill,landed);
 }
 function mindControl(a) {
+  if(a.swallowedBy){doAction(a,a,'art','escapeMouth');return;}
   a.ap -= 100;
   a.guarding = false;
   const friends = living(a.side),
@@ -834,6 +841,7 @@ function advanceBattleTick(state = battle) {
     pumpBattle();
     return;
   }
+  if(a.swallowedBy&&(a.autoRescue||a.autoBattleAlly)){doAction(a,a,'art','escapeMouth');render();pumpBattle();return;}
   if (a.autoRescue || a.autoBattleAlly) {rescueGuestTurn(a);render();pumpBattle();return;}
   if (a.side === 'ally') {
     state.activeId = a.id;
@@ -908,12 +916,13 @@ function playerAction(kind, id) {
   render();
 }
 function escapeChance(){
- if(!battle||battle.prisonGuard)return 0;
+ if(!battle||battle.prisonGuard||battle.actors.some(a=>a.side==='ally'&&a.current.hp>0&&a.swallowedBy))return 0;
  if(battle.towerMode==='exam'||battle.sparring||battle.arena)return 1;
  const average=side=>{const actors=living(side);return actors.reduce((n,a)=>n+effective(a).agi,0)/Math.max(1,actors.length);};
  return clamp(.5+(average('ally')-average('enemy'))*.04,.1,.9);
 }
 function attemptEscape() {
+  if(battle?.actors.some(a=>a.side==='ally'&&a.current.hp>0&&a.swallowedBy))return notify('삼켜진 아군이 구강 주머니를 빠져나와야 도주할 수 있습니다.');
   if (!battle?.waiting) return;
   if (battle.towerMode==='exam') {const encounter=battle;battle=null;finishDrugEffects(encounter);if (!player.dead && currentEvent!=='sanityReturn') towerGo('towerExamLost');return;}
   if (battle.sparring) {finishSparring(false);render();return;}

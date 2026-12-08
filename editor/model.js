@@ -1145,7 +1145,7 @@ function migrateWeaponIds(value, field = '') {
     }
     if (data.settings.raceStartPriority) refs('races', data.settings.raceStartPriority, '설정.raceStartPriority');
     if (!num(data.settings.enemyPointPowerFactor) || data.settings.enemyPointPowerFactor < 0) fail('설정', '포인트 배율은 0 이상입니다.');
-    for(const [id,e]of Object.entries(t.enemies)){if(e.bodyPlan&&!['humanoid','bird','fish','cephalopod','whale','crustacean','merfolk','amorphous','quadruped','serpentine','insect','arachnid','bivalve','mimicForm','wingedBeast','phoenix','longlegBrowser','seaweedJelly'].includes(e.bodyPlan))fail('enemies.'+id,'알 수 없는 신체 구조입니다.');if(e.limbCount!==undefined&&(!Number.isInteger(e.limbCount)||e.limbCount<1||e.limbCount>32))fail('enemies.'+id,'다리 수는 1~32 사이의 정수입니다.');if(e.bodySize&&!['small','medium','large','huge'].includes(e.bodySize))fail('enemies.'+id,"소형 / 중형 / 대형 / 초대형 중 선택하세요.");}
+    for(const [id,e]of Object.entries(t.enemies)){if(e.bodyPlan&&!['humanoid','bird','fish','cephalopod','whale','crustacean','merfolk','amorphous','quadruped','serpentine','insect','arachnid','bivalve','mimicForm','wingedBeast','phoenix','longlegBrowser','seaweedJelly','apricus','burrowBear'].includes(e.bodyPlan))fail('enemies.'+id,'알 수 없는 신체 구조입니다.');if(e.limbCount!==undefined&&(!Number.isInteger(e.limbCount)||e.limbCount<1||e.limbCount>32))fail('enemies.'+id,'다리 수는 1~32 사이의 정수입니다.');if(e.bodySize&&!['small','medium','large','huge'].includes(e.bodySize))fail('enemies.'+id,"소형 / 중형 / 대형 / 초대형 중 선택하세요.");}
     for(const section of Object.values(data.editorFolders||{})){const fs=section.folders||{};for(const [id,f]of Object.entries(fs)){let cur=id;const seen=new Set();while(cur){if(seen.has(cur)){fail('폴더.'+id,'폴더가 순환합니다.');break;}seen.add(cur);if(!fs[cur]){fail('폴더.'+id,'없는 상위 폴더입니다.');break;}cur=fs[cur].parent;}}}
     for (const [cat, entries] of Object.entries(t)) for (const [id, e] of Object.entries(entries)) {
       const p = cat + '.' + id;
@@ -1590,7 +1590,7 @@ rightShoulder:'오른어깨',
     });
     if(field==='runeStone'||field==='runes')return entries('runes');
     if(field==='color'||field==='colorVariants')return [...(field==='color'?[['random','무작위']]:[]),...Object.entries(data.settings.clothingColors||{}).map(([id,c])=>[id,c.name])];
-    if(field==='bodyPlan')return [['longlegBrowser','장각 초식수형'],['seaweedJelly','십촉수 해파리형'],['phoenix','피닉스형'],['humanoid','인간형'],['bird','조류형'],['fish','물고기'],['cephalopod','두족류'],['whale','고래'],['crustacean','갑각류'],['merfolk','인어형'],['amorphous','무정형'],['quadruped','사족형'],['serpentine','뱀형'],['insect','곤충형'],['arachnid','거미형'],['bivalve','이매패류'],['mimicForm','미믹형'],['wingedBeast','날개 달린 사족형']];
+    if(field==='bodyPlan')return [['apricus','식충식물 포획구형'],['burrowBear','거완 굴착수형'],['longlegBrowser','장각 초식수형'],['seaweedJelly','십촉수 해파리형'],['phoenix','피닉스형'],['humanoid','인간형'],['bird','조류형'],['fish','물고기'],['cephalopod','두족류'],['whale','고래'],['crustacean','갑각류'],['merfolk','인어형'],['amorphous','무정형'],['quadruped','사족형'],['serpentine','뱀형'],['insect','곤충형'],['arachnid','거미형'],['bivalve','이매패류'],['mimicForm','미믹형'],['wingedBeast','날개 달린 사족형']];
     if(field==='bodySize')return [['small','소형'],['medium','중형'],['large','대형'],['huge','초대형']];
     if(field==='harvestProfile')return Object.keys(data.settings.crafting.harvest?.profiles||{}).map(id=>[id,id]);
     if(field==='baseWeapon')return entries('goods');

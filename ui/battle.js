@@ -53,12 +53,12 @@ function renderBattle() {
       const hpmax = Object.values(a.body?.parts || {}).reduce((n, p) => n + p.max, 0),
         ratio = hpmax ? a.current.hp / hpmax : 0;
       if (!a.player || !traitOn('painInsensitivity')) card.classList.add('crack-' + Math.min(8, Math.floor((1 - Math.max(0, Math.min(1, ratio))) * 8)));
-      card.tabIndex = a.current.hp > 0 ? 0 : -1;
+      card.tabIndex = a.current.hp > 0 && !a.swallowedBy ? 0 : -1;
       card.setAttribute('role', 'button');
       card.setAttribute('aria-pressed', String(selected));
       card.setAttribute('aria-label', `${actorName(a)} 선택`);
       const select = () => {
-        if (!battle || a.current.hp <= 0) return;
+        if (!battle || a.current.hp <= 0 || a.swallowedBy) return;
         if (side === 'enemy') battle.targetId = a.id;else battle.allyTargetId = a.id;
         renderBattle();
       };
@@ -71,6 +71,9 @@ function renderBattle() {
       });
       const s = effective(a);
       card.append(paragraph(`${actorName(a)} / ${a.position === 'back' ? '후열' : '전열'}${a.captured ? " / 생포됨" : a.current.hp <= 0 ? " / 전투 불능" : ''}`, 'fighter-name'), bodyFigure(a, true), resourceBar('스테미너 SP', a.current.sp, s.sp, 'sp-bar'), resourceBar('마나 MP', a.current.mp, s.mp, 'mp-bar'), paragraph(`행동력 ${Math.floor(a.ap)} / ${actorAPMax(a)}`,'help-text fighter-ap'), paragraph('전투 상태: ' + (a.asleep ? "잠듦 / " : '') + statusesText(a),'help-text fighter-status'));
+      if(a.swallowedBy)card.append(paragraph('갇힌 곳 / '+(state.actors.find(x=>x.id===a.swallowedBy)?.name||'포식자')+'의 구강 주머니','fighter-status'));
+      if(a.mouthBrood)card.append(paragraph('입 안 / 새끼 '+a.mouthBrood.young+' + 삼킨 생물 '+creatureMouthOccupants(a).length+' / 5','fighter-status'));
+      if(a.creatureGrowth)card.append(paragraph(a.creatureGrowth.grown?'성체':'성장까지 '+Math.max(0,ENEMIES[a.templateId].growth.afterTurns-a.creatureGrowth.turns+1)+'턴','fighter-status'));
       card.append(paragraph(side === 'ally' || traitOn('threatSense') || devFlag('showPower') ? `전투력 ${combatPower(s, a)}` : '전투력 알 수 없음', 'fighter-power'));
       list.append(card);
     }
@@ -88,9 +91,10 @@ function renderBattle() {
     const open = tab => { state.actionMenu = tab; renderBattle(); };
     const tabs = document.createElement('div');
     tabs.className = 'battle-menu';
-    const escape=button(Math.round(escapeChance()*100)+'%',attemptEscape);escape.setAttribute('aria-label','도주 성공 확률 '+Math.round(escapeChance()*100)+'%');tabs.append(escape);
+    if(active.swallowedBy)actions.append(paragraph('삼켜져 있습니다. 몸부림쳐 탈출하거나 동료가 포식자를 쓰러뜨려야 합니다.'),button(ARTS.escapeMouth.name,()=>playerAction('art','escapeMouth'),!usable(active,'art','escapeMouth')));
+    const escape=button(Math.round(escapeChance()*100)+'%',attemptEscape,escapeChance()===0);escape.setAttribute('aria-label','도주 성공 확률 '+Math.round(escapeChance()*100)+'%');tabs.append(escape);
     for (const [tab, label] of [['item','물품'],['art','전투술'],['magic','마법']]) {
-      const control = button(label, () => {if(tab==='item'){state.actionMenu=null;inventoryTab='item';renderInventory();$('inventory-dialog').showModal();}else open(menu === tab ? null : tab);});
+      const control = button(label, () => {if(tab==='item'){state.actionMenu=null;inventoryTab='item';renderInventory();$('inventory-dialog').showModal();}else open(menu === tab ? null : tab);},!!active.swallowedBy&&tab!=='art');
       control.setAttribute('aria-pressed', String(menu === tab));
       tabs.append(control);
     }
