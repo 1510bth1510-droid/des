@@ -42,6 +42,7 @@ body #title-screen .menu {
  gap:8px;
  width:min(512px,calc(100vw - 32px));
  margin-inline:auto;
+ flex-shrink:0;
 }
 body #title-screen .menu button {width:100%;min-height:72px;margin:0;}
 body #title-screen .menu button:hover:enabled {transform:none;}
@@ -52,7 +53,29 @@ body #title-background-picker button:hover {box-shadow:none !important;filter:no
 body #title-screen .menu button > span {color:inherit !important;}
 body #title-screen .menu button::before,body #title-screen .menu button::after {content:none !important;}
 
-body #title-screen .menu {margin-top:calc(clamp(3rem,9svh,6rem) + 3rem);padding-bottom:2rem;}
+html:has(#title-screen:not([hidden])) {overflow:hidden;}
+body #title-screen {
+ box-sizing:border-box;
+ min-height:0;
+ height:100vh;
+ height:100dvh;
+ overflow:clip;
+}
+body #title-screen .title-menu-space {
+ flex:0 1 calc(clamp(3rem,9svh,6rem) + 3rem + 200px);
+ min-height:0;
+}
+body #title-screen .menu-note {margin-block:0;overflow-wrap:anywhere;}
+
+@media (max-height:500px){
+ body #title-screen {padding-block:12px;}
+ body #title-screen #game-title {font-size:clamp(20px,10dvh,45px);}
+ body #title-screen .menu {gap:clamp(4px,1.6dvh,8px);}
+ body #title-screen .menu button {
+  min-height:clamp(28px,14dvh,72px);
+  padding-block:4px;
+ }
+}
 
 body #title-screen .menu button,body #title-background-switch,body #title-background-picker button {background:none!important;}
 

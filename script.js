@@ -75,6 +75,11 @@ $("height-input").addEventListener("input", () => {
 $("settings-button").addEventListener("click", toggleSettings);
 $("save-button").addEventListener("click", saveGameFile);
 $("continue-button").addEventListener("click",()=>continueLocalJourney());
+$("exit-button").addEventListener("click", () => {
+  window.close();
+  // A normal browser tab may refuse script-initiated closing.
+  setTimeout(() => window.location.replace("about:blank"), 0);
+});
 $("previous-autosave-button").addEventListener("click",()=>continueLocalJourney(true));
 $("load-button").addEventListener("click", ()=>$("load-file").click());
 $("load-file").addEventListener("change", () => loadPickedGame($("load-file")));
