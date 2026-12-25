@@ -6,27 +6,41 @@ const TitleCalendar=(()=>{
  let year=1487,band='library',background='library',generation=0,animation=0,timer=0,drag=null,images={},hit,art,layer,backdrop,switcher,picker;
  const sceneKey='distortio-title-scenes-v1',sceneNames={library:'도서관',ruins:'폐허 극장',theater:'극장'};
  let discovered=new Set(['library']),numbersHidden=false,committedYear=1487,edgeAnimation=0;
- const classify=y=>y < -5000?'theater':y < 0?'ruins':'library';
+ const theaterYear=-5000;
+ const classify=y=>y<=theaterYear?'theater':y<0?'ruins':'library';
  const clampYear=y=>Math.max(-9999,Math.min(9999,Math.round(Number(y)||0)));
  const dragYears=x=>2*Math.sign(x)*Math.floor(Math.abs(x)/4+Math.pow(Math.abs(x)/32,2));
- function readScene(){try{const saved=JSON.parse(localStorage.getItem(sceneKey)||'null');if(!saved||typeof saved!=='object')return;for(const id of Array.isArray(saved.discovered)?saved.discovered:[])if(Object.hasOwn(sceneNames,id))discovered.add(id);if(Number.isInteger(saved.year)&&saved.year>=-9999&&saved.year<-5000)year=saved.year;else year=1487;band=classify(year);background=band;discovered.add(band);numbersHidden=band!=='library';}catch{}}
+ function readScene(){try{const saved=JSON.parse(localStorage.getItem(sceneKey)||'null');if(!saved||typeof saved!=='object')return;for(const id of Array.isArray(saved.discovered)?saved.discovered:[])if(Object.hasOwn(sceneNames,id))discovered.add(id);if(Number.isInteger(saved.year)&&saved.year>=-9999&&saved.year<=theaterYear)year=saved.year;else year=1487;band=classify(year);background=band;discovered.add(band);numbersHidden=band!=='library';}catch{}}
  function saveScene(){try{localStorage.setItem(sceneKey,JSON.stringify({year:band==='theater'?committedYear:1487,discovered:[...discovered],numbersHidden:band==='theater'}));}catch{}}
  function refreshPicker(){if(!picker)return;picker.replaceChildren();for(const id of Object.keys(sceneNames)){if(!discovered.has(id))continue;const b=document.createElement('button');b.type='button';b.textContent=sceneNames[id];b.setAttribute('aria-pressed',String(id===band));b.addEventListener('click',()=>selectBackground(id));picker.append(b);}}
- function selectBackground(id){if(!Object.hasOwn(sceneNames,id)||!discovered.has(id))return false;if(id===band){numbersHidden=id!=='library';render();if(picker)picker.hidden=true;if(switcher)switcher.setAttribute('aria-expanded','false');return true;}stop();year=classify(year)===id?year:({library:1487,ruins:-1,theater:-5001}[id]);committedYear=year;band=id;numbersHidden=id!=='library';setBackground(id);render();syncTitle();saveScene();refreshPicker();if(picker)picker.hidden=true;if(switcher)switcher.setAttribute('aria-expanded','false');return true;}
+ function selectBackground(id){if(!Object.hasOwn(sceneNames,id)||!discovered.has(id))return false;if(id===band){numbersHidden=id!=='library';render();if(picker)picker.hidden=true;if(switcher)switcher.setAttribute('aria-expanded','false');return true;}stop();year=classify(year)===id?year:({library:1487,ruins:-1,theater:theaterYear}[id]);committedYear=year;band=id;numbersHidden=id!=='library';setBackground(id);render();syncTitle();saveScene();refreshPicker();if(picker)picker.hidden=true;if(switcher)switcher.setAttribute('aria-expanded','false');return true;}
  readScene();committedYear=year;
  function asset(n){return images[n];}
  function setBackground(name){numbersHidden=name!=='library';background=name;discovered.add(name);const file=(name==='ruins'?'theater_ruins':name)+'.png';if(backdrop){backdrop.src=TITLE_CALENDAR_IMAGES[file];backdrop.dataset.file=file;}document.body.dataset.titleEra=name;saveScene();refreshPicker();}
  function titleName(value=year){return classify(value)==='theater'?'페르페투아':classify(value)==='ruins'?'?':'디스토르티오';}
  function syncTitle(){const name=titleName(committedYear);const title=document.getElementById('game-title');if(title)title.textContent=name;if(!document.getElementById('title-screen').hidden)document.title=name;}
- function layout(){if(!hit)return;const s=Math.min(window.innerWidth/240,window.innerHeight/135),x=(window.innerWidth-240*s)/2,y=(window.innerHeight-135*s)/2;Object.assign(hit.style,{left:(x+190*s)+'px',top:(y+73*s)+'px',width:29*s+'px',height:26*s+'px'});}
+ // Match the cover scale and object-position in title-calendar.css.
+ function coverPlacement(width,height,sourceWidth,sourceHeight){
+  const scale=Math.max(width/sourceWidth,height/sourceHeight);
+  const scaledWidth=sourceWidth*scale,scaledHeight=sourceHeight*scale;
+  return {scale,width:scaledWidth,height:scaledHeight,x:(width-scaledWidth)*.9125,y:(height-scaledHeight)*.62};
+ }
+ function layout(){
+  if(!hit)return;
+  const {scale,x,y}=coverPlacement(window.innerWidth,window.innerHeight,240,135);
+  Object.assign(hit.style,{left:(x+190*scale)+'px',top:(y+73*scale)+'px',width:29*scale+'px',height:26*scale+'px'});
+ }
  function calendarLayers(){if(numbersHidden)return [];const n=Math.abs(year).toString().padStart(4,'0');return ['library_calender.png',...(year<0?['library_calender_minus.png']:[]),...Array.from(n,(v,i)=>`library_calender_${v}_${i+1}.png`).filter(name=>TITLE_CALENDAR_IMAGES[name])];}
  function render(){if(!art)return;art.replaceChildren();for(const name of calendarLayers()){const img=document.createElement('img');img.src=TITLE_CALENDAR_IMAGES[name];img.alt='';art.append(img);}hit.setAttribute('aria-valuenow',String(year));hit.setAttribute('aria-valuetext',year+'년');layout();}
  function stop(){generation++;if(animation)cancelAnimationFrame(animation);if(timer)clearTimeout(timer);animation=timer=0;if(layer){const gl=layer.getContext('webgl');gl?.getExtension('WEBGL_lose_context')?.loseContext();layer.remove();layer=null;}}
- function setYear(value){const next=clampYear(value),nextBand=classify(next),changed=nextBand!==band;year=committedYear=next;render();syncTitle();if(!changed){saveScene();return;}band=nextBand;numbersHidden=nextBand!=='library';render();saveScene();stop();if(nextBand==='library')setBackground('library');else if(nextBand==='theater'){setBackground('theater');showAlert();}else transition();}
- function showAlert(){const token=generation;drag=null;stopEdgeDrag();requestAnimationFrame(()=>requestAnimationFrame(()=>{if(token!==generation||band!=='theater'||document.getElementById('title-screen').hidden)return;window.alert('씨발 너 뭐야?');try{window.close();}finally{setTimeout(()=>window.location.replace('about:blank'),0);}}));}
+ function setYear(value){const next=clampYear(value),nextBand=classify(next),changed=nextBand!==band;year=committedYear=next;render();syncTitle();if(!changed){saveScene();return;}band=nextBand;numbersHidden=nextBand!=='library';render();saveScene();stop();if(nextBand==='ruins')transition();else setBackground(nextBand);}
  // Rasterize the visible title DOM into an origin-clean framebuffer. The shader samples UI pixels too.
  function capture(){const c=document.createElement('canvas'),w=window.innerWidth,h=window.innerHeight;c.width=w;c.height=h;const ctx=c.getContext('2d');ctx.imageSmoothingEnabled=false;ctx.fillStyle='#101827';ctx.fillRect(0,0,w,h);
-  const cover=img=>{if(!img?.complete||!img.naturalWidth)return;const s=Math.min(w/img.naturalWidth,h/img.naturalHeight);ctx.drawImage(img,(w-img.naturalWidth*s)/2,(h-img.naturalHeight*s)/2,img.naturalWidth*s,img.naturalHeight*s);};
+  const cover=img=>{
+   if(!img?.complete||!img.naturalWidth||!img.naturalHeight)return;
+   const box=coverPlacement(w,h,img.naturalWidth,img.naturalHeight);
+   ctx.drawImage(img,box.x,box.y,box.width,box.height);
+  };
   cover(asset((background==='ruins'?'theater_ruins':background)+'.png'));for(const n of calendarLayers())cover(asset(n));
   const draw=el=>{if(el.nodeType!==1||el===art||el===hit||el===layer)return;const st=getComputedStyle(el),r=el.getBoundingClientRect();if(el.hidden||st.display==='none'||st.visibility==='hidden'||r.bottom<0||r.top>h)return;if(st.opacity==='0')return;ctx.save();ctx.globalAlpha=Number(st.opacity)||1;
    if(st.backgroundColor!=='rgba(0, 0, 0, 0)'&&st.backgroundColor!=='transparent'){ctx.fillStyle=st.backgroundColor;ctx.fillRect(r.left,r.top,r.width,r.height);}if(parseFloat(st.borderTopWidth)>0){ctx.strokeStyle=st.borderTopColor;ctx.lineWidth=parseFloat(st.borderTopWidth);ctx.strokeRect(r.left,r.top,r.width,r.height);}
