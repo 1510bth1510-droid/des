@@ -9,7 +9,7 @@ const strength=getStats().str;player.elapsedHours+=24;
 assert(getStats().str<strength);
 startBattle('goblin');battle.started=true;battle.waiting=true;battle.activeId='hero';
 const hero=battle.actors[0];hero.ap=100;
-smokeTobacco();assert(hasStatus(hero,'tobaccoFocus'));assert.equal(statusAPMultiplier(hero),1.5);
+smokeTobacco();assert(hasStatus(hero,'tobaccoFocus'));assert.equal(statusAPMultiplier(hero),thermalAPMultiplier(hero)*materialAPMultiplier(hero)*1.5);
 battle=null;
 changeAffinity('lyra',50);assert.equal(affinity('lyra'),50);assert(joinNamed('lyra'));
 changeAffinity('lyra',-50);assert(!namedJoined('lyra'));

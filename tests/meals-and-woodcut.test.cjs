@@ -56,7 +56,7 @@ player.guild.active={templateId:'chopWood',quest:copy(QUESTS.chopWood),instanceI
 player.traits.push('calm');
 performQuest();assert.equal(currentEvent,'woodcutContest');
 assert.equal(player.stats.str,21);
-assert.equal(player.guild.active.quest.reward.gold,24);
+assert.equal(player.guild.active.quest.reward.gold,120);
 loadGameSave(JSON.stringify(createGameSave()));
 resolveWoodcutContest(true);
 assert.equal(player.stats.str,22);
@@ -96,6 +96,6 @@ const hand=player.body.parts.rightHand.hp;
 resolveWoodcutContest(true);
 assert.equal(player.stats.str,9);
 assert(player.body.parts.rightHand.hp<hand);
-assert.equal(player.guild.active.quest.reward.gold,16);
+assert.equal(player.guild.active.quest.reward.gold,90);
 `);
 console.log('PASS: inn and tavern stock, paid lodging, port meals, saved meals and woodcut scenes, persistent hunger, battle effects, and Lily gift');

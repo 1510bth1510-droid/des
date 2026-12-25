@@ -889,7 +889,7 @@ function restoreGameSnapshot(input, {display=true, migrate=true}={}) {
     hydrateClothPlacements(incoming.player);
     if(incoming.encounterShop?.coins)validateCoinBag(incoming.encounterShop.coins);
     hydrateMaterialState(incoming.player);
-    hydrateRunedGoods(incoming.player);
+
     hydrateBanking(incoming.player);
     installCraftedMagic(incoming.player.craftedMagic || {});
     validateGalionState(incoming.player.galion || {});
@@ -905,6 +905,11 @@ function restoreGameSnapshot(input, {display=true, migrate=true}={}) {
     validateEnvironment(incoming.player,incoming.battle);
     validateOriginItems(incoming.player);
     validateStoryState(incoming.player);
+    const {fieldPocket,fieldWater,fieldRegen}=incoming.player;
+    if(fieldPocket!=null&&(typeof fieldPocket!=='string'||!fieldPocketItem(fieldPocket)))throw Error('공간 주머니 기록');
+    if(fieldWater!=null&&(!Number.isSafeInteger(fieldWater.day)||fieldWater.day<0||!Number.isSafeInteger(fieldWater.count)||fieldWater.count<0||fieldWater.count>FIELD_WATER_LIMIT))throw Error('청수 생성 횟수');
+    if(fieldRegen!=null&&(typeof fieldRegen!=='object'||Array.isArray(fieldRegen)||Object.entries(fieldRegen).some(([k,v])=>!Number.isFinite(v?.until)||v.until<0||!(k==='hero'?v.kind==='hero':/^[0-9]+$/.test(k)&&ALLIES[v.kind]))))throw Error('재생 기록');
+    migrateEmptyStudentMagic(incoming.player.teaching);
     validateTeachingState(incoming.player.teaching);
     validateRoadsideRecord(incoming.player.roadside);
     roadsideGoodsOwner=incoming.player;
@@ -1322,7 +1327,6 @@ function renderDevWorld(root) {
     const tier = shopTier(shopId.value, grade.value ? Number(grade.value) : null);
     if (!tier) return false;
     developerEndEncounter();
-    if(shopId.value==='runeForge'){player.runeForges ||= {};player.runeForges[player.region] ||= {discovered:true,grade:5,permanent:[],temporary:[]};player.runeForges[player.region].grade=Number(grade.value)||5;visitRuneForge();}
     currentEvent = 'shop_' + shopId.value;
     if (!EVENTS[currentEvent]) return false;
     encounterShop = {
@@ -1335,7 +1339,6 @@ function renderDevWorld(root) {
   }, !!battle), devButton("현재 상점 재고 / 소지금 재추첨", () => {
     if (!encounterShop) return false;
     const tier = shopTier(encounterShop.id, grade.value ? Number(grade.value) : null);
-    if(encounterShop.id==='runeForge'){runeSite().grade=Number(grade.value)||runeSite().grade;visitRuneForge();}
     encounterShop.stock = reserveUniqueStock(generateShopStock(tier, encounterShop.id));
     encounterShop.cash = tier.cash;
     return true;

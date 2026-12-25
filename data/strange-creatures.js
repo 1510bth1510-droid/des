@@ -31,7 +31,7 @@
   ventriculoris:'넓은 입 안에 생물을 최대 다섯 마리까지 담는 구강 주머니가 있다. 어미는 이 안에 새끼를 품고 다니므로, 품은 새끼만큼 먹이를 담을 자리가 줄어든다. 적을 통째로 집어삼켜 압박하며, 붙잡힌 생물은 안에서 몸부림칠 수 있다. 죽은 어미의 주머니에서 새끼가 살아 튀어나오는 경우는 드물다.',
   chronospawn:'전투의 자극을 받으면 저장해 둔 영양과 마나를 급격한 성장에 쓰는 생물이다. 처음에는 작은 턱으로 물어뜯지만, 싸움이 길어지면 몸집이 부풀고 겹니와 돌진용 근육이 드러난다. 3턴이 지난 다음 턴에 한 번 성체가 되며, 체력과 공격 능력이 크게 늘고 새로운 공격을 쓴다.'
  };
- const make=(id,name,s,arts,extra={})=>({name,description:descriptions[id],stats:s,states:[],reward:{gold:0,xp:Math.floor((s.hp+s.str*3)/2)},equipped:[],arts,magic:[],resist:{},points:Math.floor(s.hp+s.str*3),possessions:[],bodySize:'large',bodyPlan:'quadruped',anatomy:{hands:false,mouth:true,eyes:true},ecologyClass:'monster',habitatProfile:{description:descriptions[id],regions:regions[id]},...extra});
+ const make=(id,name,s,arts,extra={})=>({name,description:descriptions[id],stats:s,states:[],reward:{gold:0,xp:Math.floor((s.hp+s.str*3)/2)},equipped:[],arts,magic:[],resist:{},points:Math.floor(s.hp+s.str*3),possessions:[],bodySize:'large',bodyPlan:'quadruped',anatomy:{hands:false,mouth:true,eyes:true},ecologyClass:'monster',thermalComfort:{...t.races.human.thermalComfort,homeRegions:regions[id]},habitatProfile:{description:descriptions[id],regions:regions[id]},...extra});
  const enemies={
   apricus:make('apricus','아프리쿠스',stats(280,160,22,3,14,9),['apricusAcid','apricusSnap'],{bodyPlan:'apricus',bodySize:'medium',ecologyClass:'plant',anatomy:{hands:false,mouth:true,eyes:false},loot:[{id:'apricusAcid',chance:1,min:1,max:2}]}),
   darkbeast:make('darkbeast','다크비스트',stats(310,200,24,22,25,8),['darkbeastProboscis','natural_bite'],{ecologyClass:'wildlife',attacksHumans:false,harvestProfile:'fur'}),

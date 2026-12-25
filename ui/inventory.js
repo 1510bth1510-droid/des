@@ -12,7 +12,7 @@ function renderSkills(kind) {
       info = document.createElement('div');
     card.className = 'item-card';
     const incompatible = kind === 'art' && !weaponAllowed(playerCombatActor(), t) || kind === 'magic' && (t.action === 'heal' && !phaseHealingAllowed(playerCombatActor()) || !hasElementTalent(playerCombatActor(), t.element));
-    info.append(paragraph(`${t.name}${kind === 'magic' ? " / " + ELEMENTS[t.element] : ''}`), paragraph(`복잡도 ${t.complexity} / 기본 피해 ${t.damage} x ${t.hits}회 / ${c.resource.toUpperCase()} ${t.cost} / 행동력 ${artAPCost(t)}`), paragraph(t.action === 'heal' ? t.description : '상태: ' + (t.statuses.map(s => STATE_LABELS[s.id]).join(', ') || '없음')));
+    info.append(paragraph(`${t.name}${kind === 'magic' ? " / " + ELEMENTS[t.element] : ''}`), paragraph(`복잡도 ${t.complexity} / 기본 피해 ${t.damage} x ${t.hits}회 / ${c.resource.toUpperCase()} ${t.cost} / 행동력 ${artAPCost(t)}`), paragraph(t.schoolMagic || t.action === 'heal' ? t.description : '상태: ' + (t.statuses.map(s => STATE_LABELS[s.id]).join(', ') || '없음')));
     info.append(paragraph(t.description || ''), paragraph((t.grade ? t.grade+"급 / " : '')+(t.requiredWeaponType ? '전용 무기: '+(t.requiredWeaponType === 'unarmed' ? '맨손' : Object.values(GOODS).find(g=>g.weaponType===t.requiredWeaponType)?.name || t.requiredWeaponType)+" / " : '')+Object.entries(t.minStats||{}).map(([k,n])=>(STAT_DEFS[k]?.label||k)+' '+n).join(" / ")), paragraph('범위: ' + {
       single: '단일',
       all: '전체',
@@ -25,6 +25,7 @@ function renderSkills(kind) {
       unarmed: '맨손'
     })[x] || x).join(', ')));
     card.append(info, button(c.active.includes(id) ? '해제' : incompatible ? t.action === 'heal' ? '회복 제한' : kind === 'magic' ? '속성 재능 필요' : '무기 필요' : '장착', () => toggleSkill(kind, id), !!battle || player.dead || incompatible));
+    if(kind==='magic'&&!battle&&fieldMagicAvailable(t))card.append(button('마법 사용',()=>openFieldMagic(id),player.dead||player.magicSealed||player.current.mp<t.cost));
     return card;
   }));
 }

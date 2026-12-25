@@ -7,7 +7,7 @@ player.location='landmark';
 Math.random=()=>.1;
 assert(discoverBazaarBeggars());assert.equal(currentEvent,'bazaarBeggars');
 testSetMoney(20);player.stats.up=10;
-choose(0);assert.equal(player.gold,15);assert.equal(player.stats.up,7);
+choose(0);assert.equal(player.gold,10);assert.equal(player.stats.up,7);
 choiceResult=null;currentEvent='market';Math.random=()=>.01;
 assert(discoverBazaarBeggars());assert.equal(currentEvent,'lukantaBeggar');
 assert(affinity('lukanta')<50);

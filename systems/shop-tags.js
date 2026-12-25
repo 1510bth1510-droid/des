@@ -15,7 +15,7 @@ function shopTagStock(tier,shop,power){
  if(['moriel','wandering','usedBooks','ucusSculptor','vampireShop'].includes(shop))return [];
  const count=CONTENT_DATA.settings.shopTrade?.extraStockCount??4,candidates=[];
  for(const [baseId,base]of Object.entries(CONTENT_DATA.tables.goods)){
-  if(itemShopTags(base).includes('특수물품')||base.coinTicks||base.banknote||base.donor||base.qualityBase||base.rightHeldId||base.harvestSource||base.recipeSource)continue;
+  if(base.legacyMagicBook||itemShopTags(base).includes('특수물품')||base.coinTicks||base.banknote||base.donor||base.qualityBase||base.rightHeldId||base.harvestSource||base.recipeSource)continue;
   // Reject unrelated categories before generating material/quality variants.
   if(!ShopTagRules.matches(itemShopTags(base),shopTagPolicy(shop)))continue;
   const id=(base.weaponType||base.materialArmor)&&!base.uniqueKey?resolveItemSpec({id:baseId,material:base.material||base.defaultMaterial||'iron'})||baseId:meatAcquisitionId(baseId),item=GOODS[id];

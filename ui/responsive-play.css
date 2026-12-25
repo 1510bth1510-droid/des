@@ -34,7 +34,7 @@ body #creator-layout .creator-book-workspace #trait-summary :is(h3,p,span,strong
  body .creator-book-workspace {gap:12px;}
  body .creator-book-holder {width:100%;}
  body #creator-book {width:100%;height:max(640px,calc(100svh - 150px));max-width:100%;}
- body #creator-book .creator-book-art {width:100%;height:calc(100% + var(--book-scale) * 30px);max-width:none;}
+ body #creator-book .creator-book-art {width:100%;height:auto;max-width:none;}
  body #creator-book-marks {position:relative;inset:auto;display:flex;align-items:start;height:48px;--book-scale:4;}
  body #creator-book-marks .creator-book-mark {position:relative;left:auto!important;top:auto!important;flex:1;width:auto!important;height:44px!important;min-width:40px;overflow:hidden;}
  body #creator-book-marks .creator-book-mark::after {content:attr(data-mark);position:absolute;bottom:0;right:3px;font-size:11px;line-height:1;}
@@ -106,5 +106,5 @@ body #creator-book .creator-book-art {filter:none!important;}
  body:has(#creator-screen:not([hidden])) #creator-layout > #creator-screen[data-stage][data-book=true] {width:100%!important;max-width:100%!important;}
 }
 @media(max-width:900px){
- body #creator-book .creator-book-art {height:calc(100% * 128 / 90);top:calc(-100% * 38 / 90);}
+ body #creator-book .creator-book-art {height:calc(100% * 128 / 90);top:calc(-100% * 38 / 90);object-fit:cover;}
 }

@@ -32,7 +32,7 @@ create(undefined,.1).run(start+`
   choose(0);assert(Math.abs(timeInfo().hour-(solarInfo().sunrise+1))<1.1);assert.equal(timeInfo().day,2);
   const hungerBefore=nutritionState().hunger;choose(0);assert.equal(nutritionState().hunger,Math.max(0,hungerBefore-CONTENT_DATA.settings.nutrition.mealEnergy));
   player.inventory={...testCoinBag(),};
-  foodDecayRate=()=>1; // 기준 보관 조건에서 120 등가시간 경계를 검사합니다.
+  const originalWeather=weatherAt;weatherAt=(...args)=>({...originalWeather(...args),temperature:20,humidity:50,windSpeed:0});foodDecayRate=()=>1; // 기준 보관 조건에서 120 등가시간 경계를 검사합니다.
   addGood('food_fish');advanceHours(119);addGood('food_fish');
   assert(!discoverSpoiledFood());
   advanceHours(1);assert(discoverSpoiledFood());

@@ -71,6 +71,8 @@ function renderBattle() {
       });
       const s = effective(a);
       card.append(paragraph(`${actorName(a)} / ${a.position === 'back' ? '후열' : '전열'}${a.captured ? " / 생포됨" : a.current.hp <= 0 ? " / 전투 불능" : ''}`, 'fighter-name'), bodyFigure(a, true), resourceBar('스테미너 SP', a.current.sp, s.sp, 'sp-bar'), resourceBar('마나 MP', a.current.mp, s.mp, 'mp-bar'), paragraph(`행동력 ${Math.floor(a.ap)} / ${actorAPMax(a)}`,'help-text fighter-ap'), paragraph('전투 상태: ' + (a.asleep ? "잠듦 / " : '') + statusesText(a),'help-text fighter-status'));
+      const activeSpells=(state.spellQueue||[]).filter(q=>q.left>0&&spellTargets(q).includes(a));
+      if(activeSpells.length)card.append(paragraph(activeSpells.map(q=>q.name+' '+(q.due>state.round?q.due+'턴 '+(q.phase==='start'?'시작':'종료'):q.left>90?'발동 대기':q.left+'턴')).join(' / '),'fighter-status'));
       if(a.swallowedBy)card.append(paragraph('갇힌 곳 / '+(state.actors.find(x=>x.id===a.swallowedBy)?.name||'포식자')+'의 구강 주머니','fighter-status'));
       if(a.mouthBrood)card.append(paragraph('입 안 / 새끼 '+a.mouthBrood.young+' + 삼킨 생물 '+creatureMouthOccupants(a).length+' / 5','fighter-status'));
       if(a.creatureGrowth)card.append(paragraph(a.creatureGrowth.grown?'성체':'성장까지 '+Math.max(0,ENEMIES[a.templateId].growth.afterTurns-a.creatureGrowth.turns+1)+'턴','fighter-status'));
@@ -100,6 +102,7 @@ function renderBattle() {
     }
     tabs.append(button('대기', () => playerAction('wait')));
     actions.append(tabs);
+    spellItemActions(actions,active);
     renderUcusActions(actions,active);
     if(battle.injuredGuard)actions.append(button('경비병을 죽이지 않고 제압하기',injuredGuardCapture,!living('enemy').some(a=>a.current.hp<=effective(a).hp*.3||hasStatus(a,'stun'))));
     for (const enemy of captureCandidates()) actions.append(button(actorName(enemy)+" / 경비병에게 넘기기",()=>captureEnemy(enemy.id)));
@@ -148,9 +151,10 @@ function renderBattleSkillDetails(actor){
  const {kind,id}=selection,skill=(kind==='magic'?MAGIC:ARTS)[id];if(!skill)return;
  const attack=skill.action==='attack',target=pickedTarget(actor,skill),part=battle.bodyTargets?.[target?.id];
  const preview=attack&&target?.body?.parts[part]?.hp>0?attackPreview(actor,target,kind,skill,part):null;
- root.replaceChildren(paragraph(skill.name,'fighter-name'),paragraph(skill.description||''),paragraph((kind==='magic'?'MP ':'SP ')+skill.cost+" / 행동력 "+artAPCost(skill)),paragraph((skill.element?ELEMENTS[skill.element]+" / ":'')+(attack?ATTACK_RANGES[skillAttackRange(actor,skill)]:skill.action==='heal'?'회복':skill.action==='guard'?'방어':'강화')),paragraph('대상 '+(skill.area==='all'?'전체':skill.area==='row'?'같은 열':'단일')+" / "+skill.hits+'타'));
+ root.replaceChildren(paragraph(skill.name,'fighter-name'),paragraph(skill.description||''),paragraph((kind==='magic'?'MP ':'SP ')+(kind==='art'?spellStaminaCost(actor,skill):spellCost(actor,skill))+" / 행동력 "+spellActionCost(actor,skill,kind)),paragraph((skill.element?ELEMENTS[skill.element]+" / ":'')+(attack?ATTACK_RANGES[skillAttackRange(actor,skill)]:skill.action==='heal'?'회복':skill.action==='guard'?'방어':'강화')),paragraph('대상 '+(skill.area==='all'?'전체':skill.area==='row'?'같은 열':'단일')+" / "+skill.hits+'타'));
  if(preview){root.append(paragraph(BODY_PARTS[part]+" / 회피 "+battleNumber(preview.dodge*100)+'%'),paragraph('빗맞음 '+battleNumber(preview.stray*100)+'%'),paragraph('1타 피해 '+Math.min(preview.normal,preview.critical)+'~'+Math.max(preview.normal,preview.critical)));if(preview.parry)root.append(paragraph('패링 '+battleNumber(preview.parry*100)+'%'));if(showAttackFormula)root.append(paragraph(preview.formula,'attack-formula'));}
- const ok=usable(actor,kind,id)&&hasAttackTarget(actor,skill)&&attackReachable(actor,target,skill);
+ const selected=kind!=='magic'||!skill.schoolMagic||spellSelectOptions(root,actor,target,skill);
+ const ok=selected&&spellPrerequisite(actor,target,skill)&&usable(actor,kind,id)&&hasAttackTarget(actor,skill)&&attackReachable(actor,target,skill);
  if(!ok)root.append(paragraph(attack&&!hasAttackTarget(actor,skill)?'부위 미선택.':'사용 조건 미충족.'));
  for(const st of skill.statuses||[])root.append(paragraph((BATTLE_STATUSES[st.id]?.name||st.id)+" / "+Math.round((st.chance??1)*100)+'%'));
  root.append(button('사용',()=>playerAction(kind,id),!ok));

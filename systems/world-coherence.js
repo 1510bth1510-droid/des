@@ -16,7 +16,8 @@ function detailedDeath(reason){
 }
 function anatomicalSkillAllowed(actor,skill){
  if(!skill)return false;const parts=actor.body?.parts||{},lost=missingParts(actor),frozen=frozenParts(actor),alive=id=>parts[id]?.hp>0&&!lost.has(id)&&!frozen.has(id),profile=actor.anatomy||ENEMIES[actor.templateId]?.anatomy||{};
- if(skill.requiredPartsAny&&!skill.requiredPartsAny.some(alive))return false;
+ const torsoBite=skill===ARTS.natural_bite&&profile.mouth&&!parts.head&&actor.bodyPlan==='amorphous'&&alive('torso');
+ if(skill.requiredPartsAny&&!torsoBite&&!skill.requiredPartsAny.some(alive))return false;
  if(skill.requiredParts&&!skill.requiredParts.every(alive))return false;
  if(skill===ARTS.basic)return profile.hands!==false&&['leftHand','rightHand'].some(part=>alive(part)&&!equippedItems(actor).some(id=>GOODS[id]?.weaponType&&GOODS[id].slots.includes(part)))&&['leftArm','rightArm'].some(alive);
  if(skill.requiredWeaponType==='unarmed')return profile.hands!==false&&['leftHand','rightHand'].some(alive)&&['leftArm','rightArm'].some(alive);

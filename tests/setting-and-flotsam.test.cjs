@@ -25,7 +25,7 @@ create().run(`
   toggleTrait('vulnerable_burning');
   const summary=document.getElementById('trait-summary').textContent;
   assert(summary.includes('빙결 면역'));
-  assert(summary.includes('연소 지속 시간 ×2'));
+  assert(summary.includes('연소 지속 시간 x2'));
   commitCharacter();
   assert(hasRun);
   assert.deepEqual(player.traits.filter(id=>HANDEDNESS_OPTIONS.includes(id)),['ambidextrous']);
@@ -81,7 +81,7 @@ assert.deepEqual(tryFlotsam(.7,false),[1,false]);
 assert.deepEqual(tryFlotsam(.95,true),[0,true]);
 
 create().run(`
-  const order=['wood','copper','iron','obsidian','silver','gold','adamantite','mithril','orichalcum'];
+  const order=['wood','copper','iron','obsidian','silver','gold','mithril','adamantite','orichalcum'];
   for (const equipmentScale of [undefined]) {
     const prices=order.map(material=>{
       const spec={id:'weapon_longsword',material,equipmentScale};
@@ -91,8 +91,7 @@ create().run(`
       return price;
     });
     for(let i=1;i<prices.length;i++) {
-      if(order[i]==='mithril') assert.equal(prices[i],prices[i-1]);
-      else assert(prices[i]>prices[i-1]);
+      assert(prices[i]>prices[i-1]);
     }
   }
 `);

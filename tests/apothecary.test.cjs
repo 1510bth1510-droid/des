@@ -17,12 +17,12 @@ const cultist=living('enemy')[0];
 for(const part of ['leftArm','rightArm']) damagePart(cultist,part,cultist.body.parts[part].hp);
 assert(captureEnemy(cultist.id));assert(!battle);
 arrive('inheritanceDispute');choose(1);assert.equal(currentEvent,'inheritanceTalk');
-const before=player.gold;choose(0);assert.equal(player.gold,before+10);
+const before=player.gold;choose(0);assert.equal(player.gold,before+20);
 choiceResult=null;arrive('inheritanceTalk');choose(3);
 assert.equal(living('enemy').length,2);
 let foes=living('enemy');damagePart(foes[0],'torso',foes[0].body.parts.torso.hp);
-assert(!battleResult());assert.equal(player.gold,before+10);
-damagePart(foes[1],'torso',foes[1].body.parts.torso.hp);assert(battleResult());assert.equal(player.gold,before+210);
+assert(!battleResult());assert.equal(player.gold,before+20);
+damagePart(foes[1],'torso',foes[1].body.parts.torso.hp);assert(battleResult());assert.equal(player.gold,before+220);
 `);
 create().run(`
 draft=newTestDraft();commitCharacter();showGame();

@@ -37,7 +37,7 @@ assert.equal(journeyRoute('min_portCity_1','bon_portCity_1','ship')[0].mode,'shi
 journalTab='lore';renderJournal();assert($('journal-content').textContent.includes('첫 새벽'));
 assert($('journal-content').textContent.includes('아다만티움 킬러 비틀'));
 player.location='inn';arrive('inn',{keepLocation:true});
-player.fatigue=70;testSetMoney(2);const hours=player.elapsedHours;
+player.fatigue=70;testSetMoney(INN_STAY_PRICE);const hours=player.elapsedHours;
 sleepAtInn();assert.equal(player.gold,0);assert.equal(player.elapsedHours,hours+8);
 assert(player.fatigue<70);
 player.region='buruksem_capital';player.stats.str=80;

@@ -12,12 +12,17 @@ function jobSkillCatalog(){
  if(jobSkillCache?.signature===signature)return jobSkillCache;
  const typeCategory={unarmed:"gauntlet"};for(const g of Object.values(GOODS))if(g.weaponType)typeCategory[g.weaponType]=g.weaponCategory;
  const entries=Object.entries(ARTS).filter(([,a])=>!a.requiredNamed&&a.requiredWeaponType&&a.minStats&&a.grade).map(([id,a])=>({id,grade:a.grade,type:a.requiredWeaponType,category:typeCategory[a.requiredWeaponType]}));
- jobSkillCache={signature,entries,magic:Object.entries(MAGIC).filter(([,skill])=>!skill.requiredNamed)};return jobSkillCache;
+ jobSkillCache={signature,entries,magic:Object.entries(MAGIC).filter(([,skill])=>skill.schoolMagic)};return jobSkillCache;
 }
 function requiredJobSkills(job){
  if(!job.skillMinGrade)return [];
  const catalog=jobSkillCatalog();
- if(job.skillTable==='magic')return catalog.magic.filter(([,a])=>a.grade>=job.skillMinGrade&&a.grade<=5&&(job.track==='healer'?a.action==='heal':a.action!=='heal')).map(([id])=>id);
+ if(job.skillTable==='magic'){
+ const known=new Set(player.knownMagic),filter=([,a])=>a.grade>=job.skillMinGrade&&a.grade<=5;
+ if(job.track==='healer')return catalog.magic.filter(e=>filter(e)&&e[1].element==='life').map(([id])=>id);
+ const groups=Object.keys(MAGIC_LABELS).map(el=>catalog.magic.filter(e=>filter(e)&&e[1].element===el).map(([id])=>id));
+ return groups.sort((a,b)=>a.filter(id=>!known.has(id)).length-b.filter(id=>!known.has(id)).length)[0]||[];
+ }
  return catalog.entries.filter(a=>a.grade>=job.skillMinGrade&&a.grade<=5&&(job.weaponTypes?job.weaponTypes.includes(a.type):(job.categories||[]).some(cat=>cat===a.category||cat===a.type))).map(a=>a.id);
 }
 function namedStatLeaders(keys){
@@ -41,7 +46,7 @@ function jobStatus(id){
  for(const prior of j.requires||[])if(!owned.has(prior))reasons.push('선행: '+JOBS[prior].name);
  for(const other of j.excludes||[])if(owned.has(other))reasons.push(JOBS[other].name+'와 양립할 수 없습니다.');
  for(const [k,n] of Object.entries(j.minStats||{}))if((stats[k]||0)<n)reasons.push(STAT_DEFS[k].label+' '+(stats[k]||0)+' / '+n);
- if(id==='magicScholar' && !magicScholarQualified()) reasons.push('한 속성의 일반 마법 전부 또는 무속성 마법 20종을 익혀야 합니다.');
+ if(id==='magicScholar' && !magicScholarQualified()) reasons.push('한 속성의 1~5급 일반 마법을 모두 익혀야 합니다.');
  const skills=requiredJobSkills(j),known=new Set(j.skillTable==='magic'?player.knownMagic:player.knownArts),missing=skills.filter(s=>!known.has(s));
  if(j.skillMinGrade && !skills.length)reasons.push('해당 등급의 기술 정의가 필요합니다.');
  if(missing.length)reasons.push('필요 기술 '+(skills.length-missing.length)+' / '+skills.length+'개 보유');

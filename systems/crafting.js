@@ -1,9 +1,9 @@
 "use strict";
 function canAddGood(id,bag=player.inventory,capacity=limits().inventory){id=meatAcquisitionId(id);return !!GOODS[id] && (isStackableGood(id) && bag[id]>0 || inventoryCount(bag)<capacity);}
 function canBattleEquip(actor){return !!(battle && !battle.arena && battle.waiting && battle.activeId===actor.id && hasFlag(actor,'battleSwap') && actor.ap>=100 && actor.current.hp>0);}
-function knowledgeUseful(e){return !!(e.learnRuneGrade && (!player.runeGrade || e.learnRuneGrade<player.runeGrade) || e.learnSmithing&&!player.smithKnowledge || (e.learnRecipes||[]).some(id=>!(player.knownRecipes||[]).includes(id)) || (e.learnRefining||[]).some(id=>!(player.knownRefining||[]).includes(id)));}
+function knowledgeUseful(e){return !!(e.learnSmithing&&!player.smithKnowledge || (e.learnRecipes||[]).some(id=>!(player.knownRecipes||[]).includes(id)) || (e.learnRefining||[]).some(id=>!(player.knownRefining||[]).includes(id)));}
 function learnCraftKnowledge(e, owner = player) {
-  if (e.learnRuneGrade) owner.runeGrade = Math.min(owner.runeGrade || 6, e.learnRuneGrade);
+
   if (e.learnSmithing) owner.smithKnowledge = true;
   if (e.learnRecipes?.length) owner.knownRecipes = [...new Set([...(owner.knownRecipes || []), ...e.learnRecipes])];
   if (e.learnRefining?.length) owner.knownRefining = [...new Set([...(owner.knownRefining || []), ...e.learnRefining])];

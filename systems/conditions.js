@@ -131,7 +131,7 @@ function applyEffects(e = {}) {
     if (!player.missing.includes(part)) player.missing.push(part);
     if (bodyPart?.hp>0) damagePart(player,part,bodyPart.hp,true);
   }
-  player.knownMagic = [...new Set([...player.knownMagic, ...(e.learnMagic || []).filter(id => MAGIC[id] && hasElementTalent(heroBody(), MAGIC[id].element))])];
+  for(const id of e.learnMagic||[]){if(MAGIC[id]?.schoolMagic)addGood('book_'+id,1);else if(MAGIC[id]&&!MAGIC[id].npcMagic&&hasElementTalent(heroBody(),MAGIC[id].element)&&!player.knownMagic.includes(id))player.knownMagic.push(id);}
   player.knownArts = [...new Set([...player.knownArts, ...(e.learnArts || [])])];
   if (e.ally?.startsWith('named:')) joinNamed(e.ally.slice(6));else if (e.ally && !playerFlag('loneWalker', false) && ALLIES[e.ally] && player.allies.length < MAX_COMPANIONS) player.allies.push(e.ally);
   for (const id of e.discoverAreas || []) if (!player.visitedServices.includes(id)) player.visitedServices.push(id);

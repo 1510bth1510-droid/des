@@ -251,6 +251,9 @@ function advanceTravel() {
     }
     return false;
   }
+  return finishWorldTravel(trip);
+}
+function finishWorldTravel(trip){
   player.travel = null;
   const previousRegion=player.region;
   movePlayerToRegion(trip.destination);
@@ -309,20 +312,20 @@ function discoverTravelShortcut() {
   render();
   return true;
 }
-function shortenTravel(trip) {
+function shortenTravel(trip,maximum=3) {
   const traveled=trip.total-trip.remaining-(trip.departure || 0);
   let edgeEnd=0;
   for (const [index, edge] of (trip.route || []).entries()) {
     edgeEnd+=edge.steps;
     if (edgeEnd<=traveled) continue;
     if (edge.mode!=='land') return 0;
-    const saved=Math.max(0,Math.min(3,edge.steps-1,edgeEnd-traveled-1,trip.remaining-1));
+    const saved=Math.max(0,Math.min(maximum,edge.steps-1,edgeEnd-traveled-1,trip.remaining-1));
     trip.route[index]={...edge,steps:edge.steps-saved};
     trip.total-=saved;
     trip.remaining-=saved;
     return saved;
   }
-  const saved=Math.min(3,trip.remaining-1);
+  const saved=Math.min(maximum,trip.remaining-1);
   trip.total-=saved;
   trip.remaining-=saved;
   return saved;

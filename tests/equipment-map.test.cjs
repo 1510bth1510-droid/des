@@ -7,12 +7,12 @@ player.inventory={...testCoinBag(),cuirass:1,bra:1,briefs:1,greaves:1,ring:1,gun
 const root=document.getElementById('equipment');
 const map=()=>root.children[1].children[0];
 const detail=()=>root.children[1].children[1];
-const part=label=>map().children[0].children.find(n=>n.attributes['aria-label'].startsWith(label+' ·'));
+const part=label=>map().children[0].children.find(n=>n.attributes['aria-label']?.startsWith(label+' /'));
 renderEquipment();
 assert(part('가슴').className.includes('equipment-empty'));
 const chest=part('가슴'), tooltip=map().children[0].children.at(-1);
 chest.fire('pointerenter');
-assert.equal(tooltip.textContent,'가슴 · 비어 있음');
+assert.equal(tooltip.textContent,'가슴 / 비어 있음');
 assert.equal(tooltip.hidden,false);
 chest.fire('pointerleave');assert.equal(tooltip.hidden,true);
 assert.equal(root.children[1].children[2].style.gridTemplateColumns,'repeat(3, minmax(88px, 1fr))');

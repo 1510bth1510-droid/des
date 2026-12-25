@@ -18,10 +18,26 @@ const SpriteSheets=(()=>{
  function choice(state){return [0,{normal:0,hover:16,active:32}[state]||0,28,16];}
  function paint(ctx,image,rect,width,height,slice=0){
   ctx.clearRect(0,0,width,height);ctx.imageSmoothingEnabled=false;if(!image?.complete||!image.naturalWidth)return;
-  const [sx,sy,sw,sh]=rect;if(!slice){ctx.drawImage(image,sx,sy,sw,sh,0,0,width,height);return;}
-  const xs=[0,slice,width-slice],ys=[0,slice,height-slice],ws=[slice,width-2*slice,slice],hs=[slice,height-2*slice,slice];
-  const sourceX=[sx,sx+Math.floor(sw/2),sx+sw-slice],sourceY=[sy,sy+Math.floor(sh/2),sy+sh-slice],sourceSize=[slice,1,slice];
-  for(let row=0;row<3;row++)for(let col=0;col<3;col++)ctx.drawImage(image,sourceX[col],sourceY[row],sourceSize[col],sourceSize[row],xs[col],ys[row],ws[col],hs[row]);
+  const [sx,sy,sw,sh]=rect;
+  if(!slice){
+   const scale=Math.min(width/sw,height/sh);
+   const w=sw*scale,h=sh*scale;
+   ctx.drawImage(image,sx,sy,sw,sh,(width-w)/2,(height-h)/2,w,h);
+   return;
+  }
+  const edge=Math.min(slice,Math.floor(Math.min(sw,sh,width,height)/2));
+  const xs=[0,edge,width-edge],ys=[0,edge,height-edge];
+  const widths=[edge,width-2*edge,edge],heights=[edge,height-2*edge,edge];
+  const sourceX=[sx,sx+edge,sx+sw-edge],sourceY=[sy,sy+edge,sy+sh-edge];
+  const tileWidths=[edge,sw-2*edge,edge],tileHeights=[edge,sh-2*edge,edge];
+  for(let row=0;row<3;row++)for(let col=0;col<3;col++){
+   const tw=tileWidths[col],th=tileHeights[row];
+   if(!tw||!th)continue;
+   for(let y=0;y<heights[row];y+=th)for(let x=0;x<widths[col];x+=tw){
+    const w=Math.min(tw,widths[col]-x),h=Math.min(th,heights[row]-y);
+    ctx.drawImage(image,sourceX[col],sourceY[row],w,h,xs[col]+x,ys[row]+y,w,h);
+   }
+  }
  }
  function icon(name,rect,label=''){
   const canvas=document.createElement('canvas');canvas.width=rect[2];canvas.height=rect[3];canvas.setAttribute('role','img');canvas.setAttribute('aria-label',label);canvas.title=label;

@@ -7,7 +7,6 @@ const EditorCore = (() => {
   const categories = {
     "events": "이벤트",
     "goods": "물품 / 장비",
-    "runes": "룬 / 각인 효과",
     "enemies": "적",
     "allies": "일반 동료",
     "magic": "마법",
@@ -940,7 +939,6 @@ function migrateWeaponIds(value, field = '') {
     "statMultipliersPerTurn": "매 턴 기본 스탯 영구 배율",
     "statMultipliersPerPeriod": "주기마다 기본 스탯 영구 배율"
   };
-  templates.runes={name:"새 룬",grade:5,description:"룬 효과 설명",bonuses:{str:1},effect:{}};
   Object.assign(templates.allies, {
     knownMagic: [],
     knownArts: ['basic', 'guard'],
@@ -973,14 +971,13 @@ function migrateWeaponIds(value, field = '') {
     knownMagic: [],
     knownArts: []
   });
-  Object.assign(optional.goods,{accessoryBonus:0,colorVariants:[],adaptiveSlots:false,materialArmor:false,clothing:false,defenseParts:[],rarity:1,demand:1,uniqueKey:'',runeStone:'',useConditions:''});
-  optional.runes={bonuses:{},effect:{lifesteal:0,bleeding:0,weaken:0,accuracy:0}};
+  Object.assign(optional.goods,{accessoryBonus:0,colorVariants:[],adaptiveSlots:false,materialArmor:false,clothing:false,defenseParts:[],rarity:1,demand:1,uniqueKey:'',useConditions:''});
   Object.assign(optional.magic||={}, {castTurns:0,castPart:'torso'});
   Object.assign(optional.arts||={}, {castTurns:0,castPart:'torso'});
   Object.assign(optional.goods, {stackable:false,material:'iron',weaponType:'',weaponPower:0,minStats:{},blockRate:0,parryRate:0,armorIgnore:0,innateStatuses:[],automaticArts:[]});
   Object.assign(optional.magic ||= {}, {requiredNamed:''});
   Object.assign(optional.arts ||= {}, {grade:5,requiredWeaponType:'',requiredNamed:'',powerScale:1,minStats:{},armorIgnore:0,guardProfile:{block:0,parry:0,counter:0},sureHit:false});
-  Object.assign(optional.goods.effects ||= {},{learnSmithing:false,learnRecipes:[],learnRefining:[],learnRuneGrade:5});
+  Object.assign(optional.goods.effects ||= {},{learnSmithing:false,learnRecipes:[],learnRefining:[]});
   Object.assign(optional.jobs ||= {},{tier:1,track:'sword',requires:[],minStats:{},skillTable:'arts',skillMinGrade:2,categories:[],highestNamed:false,manualChoice:false,excludes:[],flags:{}});
   Object.assign(optional.arts,{apCost:100,apRefund:0,comboWith:'weaponOpening',comboMultiplier:1.5,consumeCombo:false,resourceDrain:{sp:.25},breakGuard:false,executeBelow:.2,selfStatuses:[],cleanseSelf:[]});
   for (const cat of ['enemies','allies','named','npcs']) Object.assign(optional[cat] ||= {}, {equipmentLoadout:[],loot:[]});
@@ -1076,10 +1073,8 @@ function migrateWeaponIds(value, field = '') {
     for(const [id,g]of Object.entries(t.goods||{})){
       if(g.accessoryBonus!==undefined&&(!Number.isInteger(g.accessoryBonus)||g.accessoryBonus<0||g.accessoryBonus>27))fail('goods.'+id,'추가 착용 칸은 0~27 정수입니다.');
       if(g.colorVariants&&(!Array.isArray(g.colorVariants)||g.colorVariants.some(c=>!data.settings.clothingColors?.[c])))fail('goods.'+id,'없는 의상 색상입니다.');
-      if(g.runeStone&&!t.runes?.[g.runeStone])fail('goods.'+id,'없는 룬 문양입니다.');
       if(g.rarity!==undefined&&(!Number.isFinite(g.rarity)||g.rarity<0||g.rarity>1))fail('goods.'+id,'희귀도 확률은 0~1입니다.');
       if(g.demand!==undefined&&(!Number.isFinite(g.demand)||g.demand<=0))fail('goods.'+id,'수요 배율은 양수입니다.');
-      if(g.effects?.learnRuneGrade!==undefined&&(!Number.isInteger(g.effects.learnRuneGrade)||g.effects.learnRuneGrade<1||g.effects.learnRuneGrade>5))fail('goods.'+id,'각인 학습 등급은 1~5입니다.');
     }
     for(const cat of ['arts','magic'])for(const [id,skill]of Object.entries(t[cat]||{}))if(skill.castTurns!==undefined&&![0,1].includes(skill.castTurns))fail(cat+'.'+id,'시전 예고는 0 또는 1입니다.');
     const refs = (cat, ids, p) => {
@@ -1212,7 +1207,7 @@ function migrateWeaponIds(value, field = '') {
         if (cat === 'battleStatuses' && !num(e.duration)) fail(p, '기본 지속 턴이 필요합니다.');
         if (cat === 'worldStatuses' && Object.hasOwn(t.battleStatuses, id) || cat === 'battleStatuses' && Object.hasOwn(t.worldStatuses, id)) fail(p, "전투 / 일반 상태의 ID는 중복할 수 없습니다.");
       }
-      if (e.resist) for (const [element, n] of Object.entries(e.resist)) if (!['none', 'water', 'fire', 'wind', 'earth', 'light', 'dark'].includes(element) || !num(n) || n < 0) fail(p + '.resist', '속성 ID와 0 이상의 배율을 사용하세요.');
+      if (e.resist) for (const [element, n] of Object.entries(e.resist)) if (!['none', ...Object.keys(typeof MAGIC_LABELS==='undefined'?{water:1,fire:1,wind:1,earth:1,light:1,dark:1,ice:1,flame:1,metal:1,thunder:1,void:1,holy:1,fate:1,will:1,space:1,time:1,death:1,life:1,decay:1,illusion:1,chaos:1,poison:1,dimension:1}:MAGIC_LABELS)].includes(element) || !num(n) || n < 0) fail(p + '.resist', '속성 ID와 0 이상의 배율을 사용하세요.');
       if (cat === 'races') {
         if (e.elementAffinity && !['water', 'fire', 'wind', 'earth', 'light', 'dark'].includes(e.elementAffinity)) fail(p + '.elementAffinity', '속성 친화를 선택하세요.');
         if (!num(e.life) || e.life <= 18 || !num(e.min) || !num(e.max) || e.min <= 0 || e.max < e.min || !num(e.cost)) fail(p, "수명 / 키 범위 / 비용을 확인하세요.");
@@ -1329,7 +1324,7 @@ function migrateWeaponIds(value, field = '') {
 
         for (const status of e.statuses || []) if (!t.battleStatuses[status.id]) fail(p + '.statuses', '없는 전투 상태 ID: ' + status.id);
         if (!Array.isArray(e.statuses) || !num(e.hits) || e.hits < 1 || !num(e.cost) || e.cost < 0 || !num(e.complexity) || e.complexity < 0) fail(p, "공격 횟수 / 비용 / 복잡도 / 상태 배열을 확인하세요.");
-        if ((cat === 'magic' || e.element) && !['none', 'water', 'fire', 'wind', 'earth', 'light', 'dark'].includes(e.element)) fail(p, '기술 속성을 확인하세요.');
+        if ((cat === 'magic' || e.element) && !['none', ...Object.keys(typeof MAGIC_LABELS==='undefined'?{water:1,fire:1,wind:1,earth:1,light:1,dark:1,ice:1,flame:1,metal:1,thunder:1,void:1,holy:1,fate:1,will:1,space:1,time:1,death:1,life:1,decay:1,illusion:1,chaos:1,poison:1,dimension:1}:MAGIC_LABELS)].includes(e.element)) fail(p, '기술 속성을 확인하세요.');
       }
       if (cat === 'regions') {
         const known = value => !!t.races[value] || Object.values(t.races).some(r => r.name === value);
@@ -1407,7 +1402,7 @@ function migrateWeaponIds(value, field = '') {
       buyTags:[['*','모든 종류'],...(data.settings.shopTrade?.tags||[]).map(t=>[t,t])],
       foodTags:[['plant',"채소 / 곡물"],['meat','고기'],['fish','해산물'],['spice','향신료'],['spicy','매운맛'],['alcohol','술'],['luxury','호화로움'],['filling','든든함']],
       attackRange: [['melee', '전열 공격'], ['ranged', "전열 / 후열 공격"], ['weapon', '무기 기준']],
-      element: [['water', '물'], ['fire', '불'], ['wind', '바람'], ['earth', '땅'], ['light', '빛'], ['dark', '어둠']],
+      element: typeof MAGIC_LABELS==='undefined'?[['water','수'],['fire','화'],['wind','풍'],['earth','지'],['light','광'],['dark','암']]:Object.entries(MAGIC_LABELS).map(([id,label])=>[id,label+'속성']),
       position: [['front', '전열'], ['back', '후열']],
       action: [['attack', '공격'], ['guard', '방어'], ['buff', '강화'], ['loadPowder','화약 투입'], ['loadBullet','탄환 투입']],
       target: [['enemy', '적'], ['self', '자신'], ['ally','아군']],
@@ -1588,7 +1583,6 @@ rightShoulder:'오른어깨',
       def: '방어',
       magicPower:'마력', sanity:'정신력'
     });
-    if(field==='runeStone'||field==='runes')return entries('runes');
     if(field==='color'||field==='colorVariants')return [...(field==='color'?[['random','무작위']]:[]),...Object.entries(data.settings.clothingColors||{}).map(([id,c])=>[id,c.name])];
     if(field==='bodyPlan')return [['apricus','식충식물 포획구형'],['burrowBear','거완 굴착수형'],['longlegBrowser','장각 초식수형'],['seaweedJelly','십촉수 해파리형'],['phoenix','피닉스형'],['humanoid','인간형'],['bird','조류형'],['fish','물고기'],['cephalopod','두족류'],['whale','고래'],['crustacean','갑각류'],['merfolk','인어형'],['amorphous','무정형'],['quadruped','사족형'],['serpentine','뱀형'],['insect','곤충형'],['arachnid','거미형'],['bivalve','이매패류'],['mimicForm','미믹형'],['wingedBeast','날개 달린 사족형']];
     if(field==='bodySize')return [['small','소형'],['medium','중형'],['large','대형'],['huge','초대형']];

@@ -188,16 +188,21 @@ function goodCard(id, mode, count = 1) {
     h = document.createElement('h4'),
     actions = document.createElement('div');
   card.className = 'item-card grade-' + g.grade;
-  h.textContent = '[' + g.grade + '급] ' + g.name + (mode === 'loot' && count>1 ? " x"+count : isStackableGood(id) && player.inventory[id]>0 && mode!=='buy' ? " x"+player.inventory[id] : '');
+  const reader=g.magicBook?(mode==='companion-item'&&selectedCompanion>=0?companionActor(selectedCompanion):heroBody()):null;
+  h.textContent = '[' + g.grade + '급] ' + g.name + magicBookLabel(id,reader) + (mode === 'loot' && count>1 ? " x"+count : isStackableGood(id) && player.inventory[id]>0 && mode!=='buy' ? " x"+player.inventory[id] : '');
   // description은 소유 물품·상점·판매·전리품에서 같은 원문을 표시합니다.
   if(COIN_ART[id])h.append(coinImage(id));
   info.append(h, paragraph(ProseStyle.narrate(g.description || '',true), 'item-description'),paragraph(itemRequirementsText(g),'item-requirements'));
+  if(reader){
+    const spell=g.effects.learnMagic[0];
+    const issue=magicLearningIssue(reader,spell);
+    info.append(paragraph(issue||'습득 성공률 '+Math.round(100*magicStudyChance(reader,spell))+'% · 읽은 뒤에도 보관','item-requirements'));
+  }
   if(g.calories!==undefined)info.append(paragraph('열량 '+g.calories+' kcal'));
   if(g.bookLanguage)info.append(paragraph('언어: '+CONTENT_DATA.settings.languages.names[g.bookLanguage]));
   info.append(paragraph("분류 / "+itemShopTags(id).join(" / "),'item-trade-tags'));
   if(id==='oldDebtBond'&&hasOriginItem(id))info.append(paragraph(debtAddress()));
   if(id.startsWith('drug_')){const key=id.slice(5),r=player.drugTolerance?.[key];info.append(paragraph('현재 유효 효과 '+Math.round((r?.potency??1)*100)+"% / 오늘 복용 "+(r?.day===timeInfo().day?r.count:0)+"회 / 내성 증가 전 허용량 "+(g.dailyToleranceLimit??CONTENT_DATA.settings.environment.defaultDailyDrugLimit)+'회'));}
-  if(g.runes?.length)info.append(paragraph(g.runes.map(id=>CONTENT_DATA.tables.runes[id]?.description).join(" / ")));
   if(g.kind==='equipment'&&!g.weaponType&&!g.prosthetic&&!isAccessory(id)&&equipmentCoverage(id).length){const t=thermalGarment(g),wearer=['companion-item','companion-equipped'].includes(mode)&&selectedCompanion>=0?companionActor(selectedCompanion):player;if(mode!=='buy'&&clothingWetness(wearer,id)>0)info.append(paragraph('옷 젖음 '+Math.round(clothingWetness(wearer,id)*100)+'%'));info.append(paragraph('보온 '+(t.coldExpansion>=10?'높음':t.coldExpansion>=4?'보통':'낮음')+" / "+(t.hotExpansion<0?'열이 쉽게 갇힙니다.':'열을 내보내기 쉽습니다.')+" / "+(t.conductivity>10?'외부 열을 빠르게 전달합니다.':'외부 열을 비교적 천천히 전달합니다.')));}
   if (g.kind === 'equipment' && Object.keys(g.bonuses || {}).length) {
     info.append(paragraph(Object.entries(g.bonuses).map(([key,value]) => (STAT_DEFS[key]?.label || key) + ' ' + (value > 0 ? '+' : '') + value).join(" / ")));
@@ -220,7 +225,7 @@ function goodCard(id, mode, count = 1) {
   } else if (mode === 'loot') {
     actions.append(button('1개 획득', () => claimLoot(id), !canAddGood(id)));
     if (count > 1) actions.append(button('가능한 만큼 획득', () => claimLoot(id, count), !canAddGood(id)));
-  } else if (typeof mode === 'string' && mode.startsWith('companion-')) {} else if (g.kind === 'item') actions.append(button(id.startsWith('formula_') || g.category === 'basicMagicBook' || g.effects?.learnSmithing || g.effects?.learnRecipes || g.effects?.learnRefining || g.effects?.learnArts ? '읽기' : g.category === 'camp' ? '텐트 보유 중' : '사용', () => use(id), player.dead || !g.effects && !canEatKinPart(id)));
+  } else if (typeof mode === 'string' && mode.startsWith('companion-')) {} else if (g.kind === 'item') actions.append(button(g.magicBook || id.startsWith('formula_') || g.category === 'basicMagicBook' || g.effects?.learnSmithing || g.effects?.learnRecipes || g.effects?.learnRefining || g.effects?.learnArts ? '읽기' : g.category === 'camp' ? '텐트 보유 중' : '사용', () => use(id), player.dead || !g.effects && !canEatKinPart(id)));
   if (mode === false) {
     if(g.biologicalSpecimen)actions.append(button('손질한다',()=>prepareEvolutionSpecimen(id),!!battle||player.dead));
     if (!battle && canEatKinPart(id) && !g.donor.processed) actions.append(button('식량으로 가공하기',()=>prepareKinPart(id)));

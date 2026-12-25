@@ -26,7 +26,7 @@ function morielCarriedCount(id) {
 function morielStock(power=combatPower()) {
   const count=generateShopStock(shopTier('peddler'),'peddler').length;
   const pool=Object.entries(GOODS).filter(([id,item])=>
-    id!=='lilyBread' && ['item','equipment'].includes(item.kind) && !item.runes?.length &&
+    id!=='lilyBread' && ['item','equipment'].includes(item.kind) &&
     !item.rightHeldId && !item.qualityBase && !item.donor && !item.harvestSource && !item.recipeSource &&
     power>=(MORIEL_GRADE_POWER[item.grade] ?? 0) && shopStockAllowed(id,'moriel',power) && Math.random()<shopSupplyChance(item)).map(([id])=>id);
   const fresh=rollWeaponBatch(reserveUniqueStock(capShopStock(pool,count)));
@@ -74,7 +74,7 @@ function morielTemplate(base,visitStock=[]) {
   for (const id of base.equipped || []) inventory[id] = (inventory[id] || 0) + 1;
   const knownArts = new Set(base.knownArts), knownMagic = new Set(base.knownMagic);
   const traits = new Set(base.traits);
-  const craftKnowledge = {knownRecipes:[], knownRefining:[], smithKnowledge:false, runeGrade:null};
+  const craftKnowledge = {knownRecipes:[], knownRefining:[], smithKnowledge:false};
   for (const [id, n] of Object.entries(sold)) {
     const item = GOODS[id];
     const e = item?.effects;
@@ -82,9 +82,7 @@ function morielTemplate(base,visitStock=[]) {
     learnCraftKnowledge(e, craftKnowledge);
     for (const skill of e.learnArts || []) if (ARTS[skill]) knownArts.add(skill);
     for (const skill of e.learnMagic || []) if (MAGIC[skill]) {
-      knownMagic.add(skill);
-      const talent = 'element_' + MAGIC[skill].element;
-      if (TRAITS[talent]) traits.add(talent);
+      if(MAGIC[skill].schoolMagic){for(const root of magicRoots(MAGIC[skill].element))traits.add('element_'+root);const learner={traits:[...traits],knownMagic:[...knownMagic]};if(learnSchoolMagic(learner,skill,0).success)knownMagic.add(skill);}else if(!MAGIC[skill].npcMagic)knownMagic.add(skill);
     }
     if (e.learnArts?.length || e.learnMagic?.length || /책|서적|교본/.test(item.category || '')) {
       for (const [stat, amount] of Object.entries(e.stats || {})) stats[stat] = (stats[stat] || 0) + amount * n;

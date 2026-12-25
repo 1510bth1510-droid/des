@@ -2,7 +2,7 @@ const {assert,create}=require('./harness.cjs');
 const data=require('../data/content.json');
 const {settings,tables}=data;
 assert(!settings.astronomy.bodies);
-assert(settings.astronomy.sky.includes('달과') || settings.astronomy.sky.includes('달·'));
+assert(settings.astronomy.sky.includes('달과') || settings.astronomy.sky.includes('달 /'));
 assert.equal(settings.astronomy.orbit,'counterclockwise');
 assert.equal(settings.worldLore.creatures.length,181);
 for (const record of settings.worldLore.creatures) {

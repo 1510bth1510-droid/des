@@ -28,12 +28,25 @@ function teacherAvailable(magic) {
   return (magic || Object.hasOwn(SOCIALS,social)&&!['commoner','unknown','outlaw'].includes(social)) &&
     Object.entries(requirements).every(([key,min])=>stats[key]>=min*5);
 }
+function studentStartingMagic(index){
+  const roots=Object.keys(MAGIC_FAMILIES),element=roots[index%roots.length];
+  const spells=Object.keys(MAGIC).filter(id=>MAGIC[id].schoolMagic&&MAGIC[id].element===element&&MAGIC[id].grade===5).slice(0,2);
+  return {element,spells};
+}
+function migrateEmptyStudentMagic(school){
+  if(!school?.magic||!Array.isArray(school.students))return;
+  for(const [index,student] of school.students.entries()){
+    if(student?.element!=='none'||!Array.isArray(student.magic)||student.magic.length)continue;
+    const {element,spells}=studentStartingMagic(index);
+    student.element=element;
+    student.magic=spells;
+  }
+}
 function makeTeachingStudent(index,magic) {
   const stats={hp:80,sp:70,mp:magic?70:20,str:magic?4:8,agi:6,wis:magic?8:5,cha:5,dex:7,def:4,magicPower:magic?6:0,sanity:60,up:0};
   const weapon=magic?'staff':KNIGHT_WEAPONS[index%KNIGHT_WEAPONS.length];
   const arts=Object.keys(ARTS).filter(id=>ARTS[id].requiredWeaponType===weapon&&ARTS[id].grade===5).slice(0,2);
-  const element=['fire','water','earth','wind','light','dark','none'][index%7];
-  const spells=Object.keys(MAGIC).filter(id=>!MAGIC[id].requiredNamed && MAGIC[id].element===element && MAGIC[id].grade===5).slice(0,2);
+  const {element,spells}=studentStartingMagic(index);
   return {id:index,name:generateNpcIdentity().name,stats,weapon,element,arts,magic:magic?spells:[],
     aptitude:.55+Math.round(Math.random()*90)/100,discipline:25+Math.floor(Math.random()*65),
     morale:55+Math.floor(Math.random()*25),trust:20,lessons:0,growth:{},focus:magic?'magicPower':'dex',problem:pick(['집안일 때문에 결석합니다.','성적을 비교당하는 것이 싫습니다.','실습이 두려워 장난으로 넘깁니다.','읽는 속도가 느립니다.','늦게까지 혼자 연습합니다.'])};
@@ -131,7 +144,7 @@ function teachStudentSkill(student) {
   const teacherKnown=school.magic?player.knownMagic:player.knownArts;
   const list=Object.keys(table).filter(id=>{
     const skill=table[id];return !skill.requiredNamed && !known.includes(id) && skill.grade>=3 &&
-      (school.magic?(skill.element===student.element||skill.element==='none'):skill.requiredWeaponType===student.weapon) &&
+      (school.magic?(skill.schoolMagic&&skill.element===student.element&&!magicLearningIssue({traits:['element_'+student.element],knownMagic:known},id)):skill.requiredWeaponType===student.weapon) &&
       (skill.grade===5 || teacherKnown.includes(id));
   });
   if(list.length){const id=pick(list);known.push(id);appendEventStory('response',student.name+" / "+table[id].name+' 습득');}
@@ -216,7 +229,7 @@ function studentDuelFighter(student,opponent=false,round=0) {
     const generated=arenaOpponent(round,school.magic?'staff':student.weapon);
     if(school.magic){
       generated.stats.magicPower=generated.stats.str;generated.stats.mp=Math.max(80,generated.stats.sp);
-      generated.stats.wis=Math.max(12,generated.stats.wis);generated.magic=Object.keys(MAGIC).filter(id=>!MAGIC[id].requiredNamed&&MAGIC[id].action==='attack'&&MAGIC[id].grade>=Math.max(1,5-round)).slice(0,6);
+      generated.stats.wis=Math.max(12,generated.stats.wis);generated.magic=Object.keys(MAGIC).filter(id=>MAGIC[id].schoolMagic&&MAGIC[id].action==='attack'&&MAGIC[id].grade>=Math.max(1,5-round)).slice(0,6);
     }
     return {name:generated.name,stats:generated.stats,arts:generated.arts,magic:generated.magic||[],hp:generated.stats.hp,sp:generated.stats.sp,mp:generated.stats.mp,guard:false,pending:null,weak:0};
   }

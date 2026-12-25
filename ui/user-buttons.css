@@ -4,7 +4,7 @@
 :root body [data-user-button]:not([data-user-button=hit-area])::before,:root body [data-user-button]:not([data-user-button=hit-area])::after{content:none!important;}
 :root body [data-user-button]:not([data-user-button=hit-area],[data-user-button=frame],[data-user-button=supplied-image],[data-user-button=text]){position:relative;color:#f7e8bc!important;}
 :root body [data-user-button]>.user-button-art{position:absolute!important;inset:0!important;z-index:-1!important;pointer-events:none!important;display:block!important;margin:0!important;padding:0!important;box-sizing:border-box!important;background:none!important;box-shadow:none!important;border:0!important;}
-:root body [data-user-button]>.user-button-art>canvas{position:absolute!important;top:0!important;display:none!important;max-width:none!important;max-height:none!important;image-rendering:pixelated!important;pointer-events:none!important;}
+:root body [data-user-button]>.user-button-art>canvas{position:absolute!important;top:0!important;display:none!important;max-width:none!important;max-height:none!important;object-fit:contain!important;image-rendering:pixelated!important;pointer-events:none!important;}
 :root body [data-user-button]>.user-button-art>canvas[data-state=normal]{display:block!important;}
 :root body :is([data-user-button=standard],[data-user-button=compact],[data-user-button=choice]):hover:enabled>.user-button-art>canvas[data-state=normal]{display:none!important;}
 :root body :is([data-user-button=standard],[data-user-button=compact],[data-user-button=choice]):hover:enabled>.user-button-art>canvas[data-state=hover]{display:block!important;}
@@ -25,3 +25,21 @@
 /* Intro choices keep the parchment's shared integer dot scale. */
 :root body #creator-layout #creator-screen :is(#library-scene-choices button,#library-open-book)[data-intro-pixel-choice=true]{padding:calc(var(--intro-choice-pixel,1px) * 2) calc(var(--intro-choice-pixel,1px) * 8)!important;font-size:clamp(18px,calc(var(--intro-choice-pixel,1px) * 3),32px)!important;line-height:1.5!important;box-sizing:border-box!important;}
 :root body #creator-layout #creator-screen :is(#library-scene-choices button,#library-open-book)[data-intro-pixel-choice=true] :is(span,strong,em,b,i,small){font-size:inherit!important;line-height:inherit!important;}
+
+/* The HUD has an eight-unit gear slot. Keep the same square hit area in flex layouts. */
+#guide-board #guide-settings { --gear-size:calc(8 * var(--hud-unit)); }
+body.guide-mobile #guide-board #guide-settings,
+body .settings-tab #settings-button { --gear-size:44px; }
+:root body .settings-tab #settings-button,
+:root body #guide-board #guide-settings {
+ box-sizing:border-box!important;
+ flex:none!important;
+ width:var(--gear-size)!important;
+ height:var(--gear-size)!important;
+ min-width:0!important;
+ min-height:0!important;
+ max-width:none!important;
+ max-height:none!important;
+ aspect-ratio:1 / 1;
+ padding:0!important;
+}

@@ -30,7 +30,7 @@ function render() {
   if(encounterShop)renderMerchantWarning($('shop'));
   $('shop-description').textContent=currencyText($('shop-description').textContent);
   renderCrafting();
-  renderRuneForge();
+
   renderCharacterNotes();
   renderJobs();
   renderWorld();

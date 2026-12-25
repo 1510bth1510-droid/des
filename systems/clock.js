@@ -23,6 +23,14 @@ function advanceHours(hours) {
   if (hours>0) syncPerishableFood();
   for (let i = 0; i < hours && !player.dead; i++) {
     player.elapsedHours++;
+    for(const [key,effect] of Object.entries(player.fieldRegen||{})){
+      const hero=key==='hero',target=hero?player:player.allies[key]===effect.kind?companionActor(Number(key)):null;
+      if(target&&target.current.hp>0&&player.elapsedHours<=effect.until){
+       healBody(target,Math.ceil((hero?getStats():effective(target)).hp*.06));
+       if(!hero)saveCompanion(Number(key),target);
+      }
+      if(!target||player.elapsedHours>=effect.until)delete player.fieldRegen[key];
+    }
     tickEvolutionEggs();
     nutritionHour();
     player.environment||={seed:environmentHash(player.runId||'distortio')};

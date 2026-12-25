@@ -104,6 +104,7 @@ const ELEMENTS = {
   "wind": "바람",
   "earth": "땅",
   "light": "빛",
-  "dark": "어둠"
+  "dark": "어둠",
+  ...Object.fromEntries(Object.entries(MAGIC_LABELS).map(([id,label])=>[id,label+"속성"]))
 };
 const META_KEY = "eldria-progression-v1";

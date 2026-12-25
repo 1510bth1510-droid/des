@@ -11,14 +11,14 @@ for(const races of [['celestial','demon'],['demon','celestial']]){
  const wings=layers({races,wingColors:{angel:'흰색',demon:'갈색'}}).filter(l=>/Wing$/.test(l.id));assert.equal(wings.length,1);assert.equal(wings[0].id,races[0]==='celestial'?'acc_AngleWing':'acc_DemonWing');assert.equal(wings[0].color,'회색');
 }
 assert.equal(rig.expressions['수치심'][1],'Sad');
-assert(!fs.existsSync(require('path').resolve(__dirname,'../assets/face/source/acc_Furry2.png')));
+assert(!JSON.stringify(require('../data/content.json').settings).includes('acc_Furry2.png'));
 assert(fs.existsSync(require('path').resolve(__dirname,'../assets/face/source/acc_FurryNose2.png')));
 const h=create();h.run(`
- meta.bank=1000;showCreator();openLibraryScene(7);$('library-scene-choices').children[0].fire('click');assert.equal(libraryScene,8);assert(!$('creator-race-page').hidden&&!$('creator-appearance-page').hidden);assert($('library-scene-choices').children[0].disabled);
+ meta.bank=1000;showCreator();libraryNameEntered=true;draft.gender='male';openLibraryScene(7);assert.equal(libraryScene,10);assert.equal(CreatorBook.state.mark,0);assert($('create-button').disabled);
  for(const name of ['수인','천족'])$('race-options').children.find(x=>x.textContent===name).fire('click');
  assert.equal($('race-subtypes').children.length,1);const choice=$('race-subtypes').children[0].children[1];choice.value='beast_deer';choice.fire('change');assert.equal(draft.subraces.beast,'beast_deer');assert(draft.faceAccessories.includes('acc_Horn1'));assert(draft.faceAccessories.includes('acc_EarLong'));assert.equal(raceInfo(draft).min,Math.round((RACES.beast_deer.min+RACES.celestial.min)/2));assert.equal(draft.height,Math.round((raceInfo(draft).min+raceInfo(draft).max)/2));
  $('race-options').children.find(x=>x.textContent==='언데드').fire('click');assert.equal($('race-subtypes').children.length,2);assert(selectedRaceParents(draft).includes('beast_deer'));assert(selectedRaceParents(draft).includes('undead_zombie'));
- $('library-scene-choices').children[0].fire('click');assert.equal(libraryScene,10);commitCharacter();assert(hasRun);assert.equal(player.appearance.subraces.beast,'beast_deer');const save=createGameSave();loadGameSave(JSON.stringify(save));assert.equal(player.appearance.subraces.beast,'beast_deer');
+ assert.equal(libraryScene,10);commitCharacter();assert(hasRun);assert.equal(player.appearance.subraces.beast,'beast_deer');const save=createGameSave();loadGameSave(JSON.stringify(save));assert.equal(player.appearance.subraces.beast,'beast_deer');
  assert(!Object.keys(GOODS).some(x=>/^(giant_|smallfolk_)/.test(x)));assert(!Object.values(GOODS).some(x=>x.equipmentScale));assert(!Object.values(RACES).some(x=>x.equipmentScale));
  const base='weapon_dagger';for(const race of ['human','giant','smallfolk']){const actor={race,stats:{str:100,agi:100,dex:100}};assert(equipmentFits(actor,base));}
  assert.equal(resolveItemSpec({id:'giant_weapon_dagger',material:'mithril'}),resolveItemSpec({id:'weapon_dagger',material:'mithril'}));

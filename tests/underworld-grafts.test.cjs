@@ -53,7 +53,7 @@ assert(encounterShop.stock.includes('weapon_longsword'));
 
 create().run(`
 draft=newTestDraft();commitCharacter();
-player.stats.str=500;
+player.stats.str=500;player.stats.dex=12;
 player.equipped=['weapon_longsword'];
 player.stats.inventorySlots=100;
 startBattle(['goblin','bandit','bandit','bandit']);

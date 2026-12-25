@@ -65,8 +65,7 @@ function teachAcademyTechnique(magic, school, stat) {
   if (school.practice%10) return;
   let pool;
   if (magic) {
-    pool=Object.keys(MAGIC).filter(id=>!MAGIC[id].requiredNamed && MAGIC[id].grade>=3 && MAGIC[id].grade<=5 &&
-      !player.knownMagic.includes(id) && hasElementTalent(heroBody(),MAGIC[id].element));
+    pool=Object.keys(MAGIC).filter(id=>MAGIC[id].schoolMagic && MAGIC[id].grade>=3 && !magicLearningIssue(heroBody(),id));
   } else {
     const unknown=Object.keys(ARTS).filter(id=>ARTS[id].grade>=3 && ARTS[id].grade<=5 && !player.knownArts.includes(id));
     const weapons=ids=>ids.map(id=>GOODS[id]?.weaponType).filter(type=>KNIGHT_WEAPONS.includes(type));
@@ -79,7 +78,8 @@ function teachAcademyTechnique(magic, school, stat) {
     return;
   }
   const id=pick(pool);
-  (magic?player.knownMagic:player.knownArts).push(id);
+  if(magic){addGood('book_'+id,1);appendEventStory('response',GOODS['book_'+id].name+' 획득');return;}
+  player.knownArts.push(id);
   appendEventStory('response',(magic?MAGIC:ARTS)[id].name+' 습득');
 }
 function knightTournamentAvailable() {

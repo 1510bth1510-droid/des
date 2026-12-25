@@ -37,7 +37,7 @@ assert(!mirror.equipped.length && weaponAllowed(mirror,ARTS.longsword_g5_strike)
 mirror.ap=1000;Math.random=()=>.8;doAction(mirror,hero,'art','longsword_g5_strike');
 assert(battle.log.some(line=>line.includes(ARTS.longsword_g5_strike.name)));
 const item=GOODS[smithVariantId('weapon_longsword',198,'이니셜')];
-assert.equal(item.name,GOODS.weapon_longsword.name+' · 이니셜');assert.equal(item.quality,1.98);
+assert.equal(item.name,GOODS.weapon_longsword.name+' / 이니셜');assert.equal(item.quality,1.98);
 `);
 create().run(`
 draft=newTestDraft();commitCharacter();showGame();startBattle('goblin');

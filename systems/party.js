@@ -12,7 +12,6 @@ function actorEquippedStats(actor) {
     const item = GOODS[id];
     if (!item || !equipmentFits(actor, id) || item.slots.some(slot => slotBlocked(slot, actor))) continue;
     for (const [key, amount] of Object.entries(item.bonuses || {})) if (key !== 'def' || item.category?.startsWith('보석 장신구')) result[key] = (result[key] || 0) + gainAmount(amount, actor.traits || []);
-    result.def += gainAmount(item.runeBonuses?.def||0,actor.traits||[]);
   }
   applyWorldStatusStats(result, actor);
   return result;

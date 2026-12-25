@@ -145,7 +145,7 @@ function renderRomance(root,id,available=()=>sceneCompanion()===id,refresh=rende
 
 
 function bodyRecoveryBlocked(actor) {
-  return !!(actor?.player && player.drugDoses.necrogen);
+  return !!(actor?.player && player.drugDoses.necrogen)||!!actor?.statuses?.some(s=>s.id==="magicHealBlock"||s.id==="magicIsolation");
 }
 function drugAPGain(actor,gain) {
   if (actor.player && addicted('overdron') && !drugActive(actor,'overdron')) return 10;

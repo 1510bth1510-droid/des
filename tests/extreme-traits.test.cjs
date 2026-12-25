@@ -18,7 +18,7 @@ player.traits=['bloodCasting'];hero.current.mp=0;assert(canFundSkill(hero,'magic
 let before=hero.body.parts.torso.hp;payExtremeSkill(hero,'magic',2);assert.equal(hero.body.parts.torso.hp,before-2);assert.equal(hero.current.mp,0);assert(hero.statuses.some(s=>s.id==='bleeding'));assert(!canFundSkill(hero,'magic',hero.body.parts.torso.hp));
 player.traits=['emptySaint'];player.inventory={...testCoinBag(),};player.equipped=[];assert.equal(extremeAttackMultiplier(hero,'art',ARTS.basic),2);let defense=partDefense(hero,'torso');player.inventory={...testCoinBag(),smallHealingPotion:1};assert.equal(partDefense(hero,'torso'),defense/2);assert.equal(extremeAttackMultiplier(hero,'art',ARTS.basic),1);
 player.traits=['deathThreshold'];hero.body.parts.head.hp=hero.body.parts.head.max*.2;hero.body.parts.torso.hp=hero.body.parts.torso.max*.2;assert.equal(extremeAttackMultiplier(hero,'magic',{}),3);
-player.traits=['loneWalker'];assert.equal(statusAPMultiplier(hero),1.5);assert(!canPay({ally:'guard'}));applyEffects({ally:'guard'});assert.equal(player.allies.length,0);
+player.traits=['loneWalker'];assert.equal(statusAPMultiplier(hero),thermalAPMultiplier(hero)*materialAPMultiplier(hero)*1.5);assert(!canPay({ally:'guard'}));applyEffects({ally:'guard'});assert.equal(player.allies.length,0);
 player.traits=['martyr'];const ally={id:'test',side:'ally',stats:{...BASE_STATS},traits:[],current:{hp:100,sp:100,mp:50},missing:[],statuses:[],equipped:[]};createBody(ally,100,[]);battle.actors.push(ally);before=hero.body.parts.torso.hp;let allyBefore=ally.body.parts.torso.hp;damagePart(ally,'torso',4);assert.equal(hero.body.parts.torso.hp,before-2);assert.equal(ally.body.parts.torso.hp,allyBefore-2);
 `);
 const b=create();b.run(`

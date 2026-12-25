@@ -11,7 +11,7 @@ startSmithApprenticeship();
 assert(isSmithApprenticeHere());
 const gold=player.gold;
 buyApprenticeBook('recipe_armor_helmet');
-assert.equal(player.gold,gold-300);
+assert.equal(player.gold,gold-apprenticeBookPrice(GOODS.recipe_armor_helmet));
 assert.equal(player.inventory.recipe_armor_helmet,1);
 assert(!placeCraftOrder('armor_helmet','iron','commission'));
 Math.random=()=>0;

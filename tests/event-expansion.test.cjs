@@ -46,8 +46,9 @@ for(const [id,e]of Object.entries(EVENTS))for(const [index,c]of (e.approaches||[
   chooseEventApproach(index);assert(choiceResult,'no result screen');assert(approachState().used[id+':'+c.id],'usage not recorded');
   for(const flag of c.effects?.eventFlags||[])assert(eventFlag(flag),'flag not recorded');
   const after=JSON.stringify({gold:player.gold,current:player.current,used:approachState().used});chooseEventApproach(index);assert.equal(JSON.stringify({gold:player.gold,current:player.current,used:approachState().used}),after,'duplicate payment/effect');
-  continueEventChoice();if(!expectedNext)assert.equal(currentEvent,id,'dynamic scene was lost');else assert.equal(currentEvent,expectedNext,'linked event not entered');
-  if(!expectedNext)assert(!approachAvailable(c),'choice can repeat');result={event:id,id:c.id,ok:true};
+  if(c.random)assert(choiceResult.random&&!choiceResult.returnToEvent);
+  continueEventChoice();if(c.random)assert(EVENTS[currentEvent]);else if(!expectedNext)assert.equal(currentEvent,id,'dynamic scene was lost');else assert.equal(currentEvent,expectedNext,'linked event not entered');
+  assert(approachState().used[id+':'+c.id]);if(!expectedNext&&!c.random)assert(!approachAvailable(c),'choice can repeat');result={event:id,id:c.id,ok:true};
  }catch(error){result={event:id,id:c.id,error:error.stack};}expansionReport.actions.push(result);
 }
 for(const [id,e]of Object.entries(EVENTS))if(e.conditions?.eventFlagsLocal){

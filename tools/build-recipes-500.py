@@ -3,6 +3,19 @@ from pathlib import Path
 import json,re,hashlib,collections,copy
 from recipe_names import recipe_name,apply_names
 ROOT=Path(__file__).resolve().parents[1]
+SETTING=ROOT/'DISTORTIO_COMPLETE_SETTING.txt'
+def setting_section(name):
+    text=SETTING.read_text(encoding='utf-8-sig')
+    start='\n<<<FILE: '+name+'>>>\n'
+    end='\n<<<END FILE: '+name+'>>>\n'
+    return text.split(start,1)[1].split(end,1)[0]
+def replace_setting_section(name,content):
+    text=SETTING.read_text(encoding='utf-8-sig')
+    start='\n<<<FILE: '+name+'>>>\n'
+    end='\n<<<END FILE: '+name+'>>>\n'
+    before,rest=text.split(start,1)
+    _old,after=rest.split(end,1)
+    SETTING.write_text(before+start+content+end+after,encoding='utf-8-sig')
 d=json.loads((ROOT/'data/content.json').read_text());g=d['tables']['goods'];cfg=d['settings']['cookingEngine'];meat=d['settings']['meat'];names={v['name']:k for k,v in g.items()};before_names={k:v['name'] for k,v in g.items()}
 
 for type in ['pot','sieve']:
@@ -10,12 +23,12 @@ for type in ['pot','sieve']:
 for type in ['pot','pan']:
  if 'mix' not in cfg['tools'][type]['methods']:cfg['tools'][type]['methods'].append('mix')
 MATS=d['settings']['chef']['materials']; regions={v['name']:k for k,v in d['tables']['regions'].items()}
-source=(ROOT/'reference/recipe500/creatures.txt').read_text();start=source.index('\n물풀낫\n');end=source.index('\n널등악어\n',start);text=source[start:end+900]
+source=setting_section('reference/recipe500/creatures.txt');start=source.index('\n물풀낫\n');end=source.index('\n널등악어\n',start);text=source[start:end+900]
 creatures={}
 for m in re.finditer(r'(?:^|\n)([^\n]{1,30})\n([^\n]+\([^\n]*대체\))',text):
  name,desc=m.groups();sub=re.findall(r'\(([^()]*대체)\)',desc)[-1].removesuffix(' 대체');creatures[sub]=(name,desc)
 assert len(creatures)==85,len(creatures)
-habitats=(ROOT/'reference/recipe500/habitats.txt').read_text();meat.setdefault('creatures',{})
+habitats=setting_section('reference/recipe500/habitats.txt');meat.setdefault('creatures',{})
 for sub,(name,desc) in creatures.items():
  key='fauna_'+hashlib.sha1(name.encode()).hexdigest()[:10]
  match=re.search(r'(?m)^'+re.escape(name)+r'(?: \[[^\n]*\])?\n([^\n]*\n){0,1}?(?:출현 장소|대표 서식권)[^\n]*',habitats)
@@ -329,4 +342,4 @@ for i,r in enumerate(meta,1):
  item=g[r['id']];book += ['',str(i)+'. '+r['name'], '등급: '+str(r['grade'])+'급 / 상점 완제품 기본가격: '+str(item['price'])+'동화', '재료: '+', '.join(good(k)['name']+' '+str(round(v,2))+'g' for k,v in r['ingredients'].items()), '기구: '+', '.join(cfg['tools'][x['type']]['name'] for x in r['plan']['tools']), '방법: '+r['note'], '게임 내 공정: '+process_summary(r['plan'])]
 book+=['','기초 가공 경로 (새 음식 500개 집계에서는 제외)']
 for key,name,ing,method in preparations:book.append(name+': '+', '.join(good(k)['name']+' '+str(n)+'g' for k,n in ing.items()))
-(ROOT/'RECIPES_500.txt').write_text('\n'.join(book)+'\n')
+replace_setting_section('RECIPES_500.txt','\n'.join(book)+'\n')

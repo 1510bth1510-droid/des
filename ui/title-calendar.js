@@ -30,7 +30,11 @@ const TitleCalendar=(()=>{
   cover(asset((background==='ruins'?'theater_ruins':background)+'.png'));for(const n of calendarLayers())cover(asset(n));
   const draw=el=>{if(el.nodeType!==1||el===art||el===hit||el===layer)return;const st=getComputedStyle(el),r=el.getBoundingClientRect();if(el.hidden||st.display==='none'||st.visibility==='hidden'||r.bottom<0||r.top>h)return;if(st.opacity==='0')return;ctx.save();ctx.globalAlpha=Number(st.opacity)||1;
    if(st.backgroundColor!=='rgba(0, 0, 0, 0)'&&st.backgroundColor!=='transparent'){ctx.fillStyle=st.backgroundColor;ctx.fillRect(r.left,r.top,r.width,r.height);}if(parseFloat(st.borderTopWidth)>0){ctx.strokeStyle=st.borderTopColor;ctx.lineWidth=parseFloat(st.borderTopWidth);ctx.strokeRect(r.left,r.top,r.width,r.height);}
-   if(el.tagName==='CANVAS'&&el.width&&el.height)ctx.drawImage(el,r.left,r.top,r.width,r.height);
+   if(el.tagName==='CANVAS'&&el.width&&el.height){
+    const scale=Math.min(r.width/el.width,r.height/el.height);
+    const dw=el.width*scale,dh=el.height*scale;
+    if(scale>0)ctx.drawImage(el,r.left+(r.width-dw)/2,r.top+(r.height-dh)/2,dw,dh);
+   }
    ctx.fillStyle=st.color;ctx.font=`${st.fontStyle} ${st.fontWeight} ${st.fontSize} ${st.fontFamily}`;ctx.textBaseline='alphabetic';
    for(const node of el.childNodes){if(node.nodeType===1)draw(node);else if(node.nodeType===3&&node.textContent.trim()){const range=document.createRange();for(let i=0;i<node.length;i++){range.setStart(node,i);range.setEnd(node,i+1);const a=range.getBoundingClientRect();if(a.width&&a.height)ctx.fillText(node.textContent[i],a.left,a.top+a.height*.8);}}}ctx.restore();};
   for(const el of document.body.children)if(!el.classList.contains('landscape'))draw(el);return c;
@@ -39,7 +43,7 @@ const TitleCalendar=(()=>{
  uniform sampler2D screen;uniform vec2 resolution;uniform float time,intensity,frequency,rangeAmount;varying vec2 uv;
  float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
  void main(){float tick=floor(time*max(frequency,.01));float burst=step(.24,hash(vec2(tick,4.)));float power=intensity*burst;vec2 p=uv;
- float row=floor(p.y*57.);float slice=step(.72,hash(vec2(row,tick)));p.x+=power*rangeAmount*(sin(p.y*83.+time*19.)*.16+sin(p.y*211.-time*33.)*.06+slice*(hash(vec2(tick,row))-.5));p.y+=power*rangeAmount*sin(p.x*47.+time*13.)*.035;
+ float row=floor(p.y*57.);float slice=step(.72,hash(vec2(row,tick)));p.x+=power*rangeAmount*(sin(row*83./57.+time*19.)*.16+sin(row*211./57.-time*33.)*.06+slice*(hash(vec2(tick,row))-.5));
  vec2 cell=floor(p*vec2(28.,19.));float block=step(.91,hash(cell+tick));p+=power*block*vec2((hash(cell+7.)-.5)*rangeAmount,(hash(cell+3.)-.5)*rangeAmount*.35);p=clamp(p,vec2(0.),vec2(1.));
  float rgb=power*rangeAmount*(.025+.065*hash(vec2(tick,9.)));vec3 col=vec3(texture2D(screen,clamp(p+vec2(rgb,0.),0.,1.)).r,texture2D(screen,p).g,texture2D(screen,clamp(p-vec2(rgb,.002*power),0.,1.)).b);
  float damage=power*step(.76,hash(cell+tick+39.));col=mix(col,1.-col,damage*.8);col=mix(col,col.brg,damage);col=mix(col,floor(col*4.)/4.,power*.55);gl_FragColor=vec4(col,1.);}`;

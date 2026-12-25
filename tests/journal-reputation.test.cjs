@@ -96,7 +96,7 @@ player.stats.inventorySlots=20;
 testSetMoney(500);
 arrive('shop_general',{keepLocation:true});
 assert(encounterShop.discount>0);
-encounterShop.stock=['musketBall'];
+encounterShop.stock=['musketBall'];encounterShop.coins={coin_mun:100};
 const price=shopPurchasePrice(GOODS.musketBall);
 const gold=player.gold;
 buy('musketBall');

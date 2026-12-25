@@ -16,10 +16,11 @@ function castBodyPart(skill,kind,actor=null) {const part=skill.castPart || (kind
 function startSpellCast(actor,target,kind,id) {
   const skill=(kind==='magic'?MAGIC:ARTS)[id];
   if (!target || target.current.hp<=0 || actor.current.hp<=0 || !canPrepareCast(actor,skill,kind) || !usable(actor,kind,id)) return false;
-  if (!(devFlag('freeAP') && devPartyActor(actor))) actor.ap-=artAPCost(skill);
+  if (!(devFlag('freeAP') && devPartyActor(actor))) actor.ap-=spellActionCost(actor,skill,kind);
+  if(spellLedger(actor).chargePenalty&&(skill.castTurns||['열핵 폭발','폭화구','신체 재구성'].includes(skill.name)))spellLedger(actor).chargePenalty=false;
   actor.guarding=false;actor.guardProfile=null;
   actor.waitedRound=battle.round;
-  actor.pendingCast={kind,id,targetId:target.id,targetPart:battle.bodyTargets?.[target.id],part:castBodyPart(skill,kind,actor),round:battle.round+castDelay(skill,kind,actor)};
+  actor.pendingCast={kind,id,targetId:target.id,row:skill.area==="row"?spellRow(target):null,side:target.side,targetPart:battle.bodyTargets?.[target.id],part:castBodyPart(skill,kind,actor),round:battle.round+castDelay(skill,kind,actor)};
   actionNotice(actor,skill.name+(kind==='magic'?" / 영창":" / 시전 준비"));
   log(actorName(actor)+" / "+skill.name+' '+(kind==='magic'?'영창':'시전 준비')+" / "+BODY_PARTS[actor.pendingCast.part]);
   return true;
@@ -41,7 +42,12 @@ function resolveDueMagic(state) {
   const pending=actor.pendingCast;
   delete actor.pendingCast;
   actor.waitedRound=state.round;
-  const target=state.actors.find(a=>a.id===pending.targetId && a.current.hp>0);
+  let target=state.actors.find(a=>spellAlive(a)&&(pending.row?a.side===pending.side&&spellRow(a)===pending.row:a.id===pending.targetId));
+  // 전체 대상 주문은 영창 중 최초 지정 대상이 쓰러져도 같은 편의 생존자에게 발동한다.
+  if(!target&&MAGIC[pending.id]?.area==='all'){
+    const side=pending.side??state.actors.find(a=>a.id===pending.targetId)?.side;
+    target=state.actors.find(a=>a.side===side&&spellAlive(a));
+  }
   const part=target?.body.parts[pending.targetPart]?.hp>0 ? pending.targetPart : target && Object.keys(target.body.parts).find(key=>target.body.parts[key].hp>0);
   if (!target || actor.current.hp<=0 || towerFrozen(actor) || hasStatus(actor,'control') ||
       !usable(actor,'magic',pending.id,true) || doAction(actor,target,'magic',pending.id,MAGIC[pending.id].action==='attack'?part:null,true)===false) {
@@ -67,7 +73,7 @@ function resolveGalionCombatSpell(id,actor,target) {
 }
 function magicScholarQualified() {
   const known=new Set(player.knownMagic);
-  const spells=Object.entries(CONTENT_DATA.tables.magic).filter(([id,spell])=>!spell.requiredNamed && id!=='steinMend');
+  const spells=Object.entries(CONTENT_DATA.tables.magic).filter(([id,spell])=>spell.schoolMagic);
   if (spells.filter(([id,spell])=>spell.element==='none' && known.has(id)).length>=20) return true;
   return Object.keys(ELEMENTS).filter(id=>id!=='none').some(element=>{
     const group=spells.filter(([,spell])=>spell.element===element);
@@ -171,7 +177,7 @@ function renderSabra(root) {
     if (g.sabraReturnAt) root.append(paragraph("사브라가 다시 철창 안에 있습니다. \"이번에는 제가 세어 봤어요. 탑 밖에서 스무 날을 버텼더군요.\""));
     root.append(paragraph('간수 책상에 감방 열쇠가 놓여 있습니다. 철창에는 물리 자물쇠가 달려 있습니다.'));
     root.append(button('감방 열쇠로 풀어 주기',freed));
-    unlockChoice(root,'unlock','언 록으로 감방 열기',freed);
+    unlockChoice(root,'spell_metal_4_3','자물쇠 변형으로 감방 열기',freed);
     return;
   }
   root.append(paragraph('사브라가 열린 감방 문가에서 당신의 대답을 기다립니다.'));
@@ -198,7 +204,7 @@ function renderGalionStore(root) {
       addGood(id);render();
     },inventoryCount()>=limits().inventory));
   }
-  if (!g.otherChestOpened) unlockChoice(root,'opening','오프닝으로 다른 학자의 상자 열기',()=>{
+  if (!g.otherChestOpened) unlockChoice(root,'spell_metal_4_3','자물쇠 변형으로 다른 학자의 상자 열기',()=>{
     g.otherChestOpened=true;
     offerLoot(['healthPotion_g3','book_magicMissile','book_manaDrain']);
     if (Math.random()<.5) {
@@ -214,11 +220,11 @@ function renderGalionLibrary(root) {
   for (const [element,label] of Object.entries(ELEMENTS)) {
     const group=document.createElement('details');
     const heading=document.createElement('summary');heading.textContent=label;group.append(heading);
-    for (const [id,spell] of Object.entries(CONTENT_DATA.tables.magic).filter(([,s])=>s.element===element && s.grade>=3 && s.grade<=5 && !s.requiredNamed)) {
+    for (const [id,spell] of Object.entries(CONTENT_DATA.tables.magic).filter(([,s])=>s.schoolMagic && s.element===element && s.grade>=3 && s.grade<=5)) {
       const known=player.knownMagic.includes(id);
       group.append(button(spell.name+" / "+spell.grade+'급'+(known?" / 습득함":''),()=>{
         appendEventStory('response',spell.name+" - "+spell.description);
-        if (!player.knownMagic.includes(id) && hasElementTalent(heroBody(),element)) player.knownMagic.push(id);
+        if(!known){const book='book_'+id;if(genuineCount(book))readSchoolBook(book);else appendEventStory('response',GOODS[book].name+' 필요');}
         render();
       }));
     }

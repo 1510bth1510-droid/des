@@ -1,7 +1,7 @@
 const {create}=require('./harness.cjs');
 
 create().run(`
-draft=newTestDraft();commitCharacter();
+draft=newTestDraft();commitCharacter();const climate=weatherAt;weatherAt=(...args)=>({...climate(...args),temperature:20,humidity:50,windSpeed:0});
 startBattle('seaSerpent');
 let foe=living('enemy')[0];
 assert.equal(actorBodyPlan(foe),'fish');
@@ -33,7 +33,7 @@ assert(player.inventory.phoenixBrightFeather || pendingLoot.includes('phoenixBri
 `);
 
 create().run(`
-draft=newTestDraft();commitCharacter();
+draft=newTestDraft();commitCharacter();const climate=weatherAt;weatherAt=(...args)=>({...climate(...args),temperature:20,humidity:50,windSpeed:0});
 forceJob('blacksmith');testSetMoney(200000);player.stats.inventorySlots=100;
 player.knownRecipes=['longsword','armor_cuirass'];
 player.knownRefining=['iron','obsidian','mithril','orichalcum'];

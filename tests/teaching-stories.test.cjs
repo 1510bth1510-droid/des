@@ -54,7 +54,8 @@ create().run(start+`
   startStudentTournament();assert.equal(currentEvent,'teacherTournament');
   const hp=player.current.hp;
   const entry=player.teaching.tournament;
-  while(entry.index<5){
+  for(let steps=0;entry.index<5;steps++){
+    assert(steps<500&&!player.dead&&currentEvent==='teacherTournament',JSON.stringify([player.deathReason,currentEvent,entry.index,entry.round]));
     if(!entry.duel){nextStudentBout();continue;}
     entry.duel.student.stats.str=10000;entry.duel.student.stats.dex=10000;entry.duel.student.hp=100000;
     coachStudent('basic');
@@ -99,7 +100,12 @@ create().run(start+`
   assert(arrive('teacherMagicNotice'));assert(!teacherAvailable(true));
   for(const [key,n]of Object.entries(MAGIC_REQUIREMENTS))player.stats[key]=n*5;
   assert(teacherAvailable(true));hireTemporaryTeacher(true);
-  const school=player.teaching;assert(school.magic);assert(school.students.every(s=>s.magic.length));
+  assert(player.teaching.magic);assert(player.teaching.students.every(s=>s.magic.length));
+  const old=createGameSave(),seventh=old.state.player.teaching.students[6];
+  seventh.element='none';seventh.magic=[];
+  loadGameSave(JSON.stringify(old));
+  const school=player.teaching;
+  assert(school.students[6].magic.length===2&&school.students[6].magic.every(id=>MAGIC[id].element===school.students[6].element));
   school.phase='after';school.permanent=true;school.workCredit=10;
   const gold=player.gold;advanceHours(HOURS_PER_MONTH);
   assert(player.gold>=gold+450);assert.equal(school.workCredit,0);

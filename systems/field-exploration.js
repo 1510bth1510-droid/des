@@ -47,6 +47,7 @@ function startFieldEvent(id) {
     appendEventStory('response',found?'비탈 아래에서 약초를 찾아 꾸러미로 묶었습니다.':'쓸 수 있는 약초를 찾지 못했습니다.');
     if (found) fieldReward('apothecaryHerbs');
   }
+  if (id==='twoMushrooms') player.mushroomPoison=null;
   if (id==='twoMushrooms' && player.ecologyKnowledge) {
     player.mushroomPoison=[Math.random()<.75,Math.random()<.25];
     const names=['붉은 버섯','푸른 버섯'].filter((_,index)=>player.mushroomPoison[index]);

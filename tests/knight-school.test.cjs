@@ -9,20 +9,22 @@ Object.assign(player.stats,KNIGHT_REQUIREMENTS);
 player.social='commoner';takeKnightExam();assert(!player.knightSchool.enrolled);
 player.social='baron';player.stats.def=4;takeKnightExam();assert(!player.knightSchool.enrolled);
 player.stats.def=5;takeKnightExam();assert(player.knightSchool.enrolled);
+assert.equal(environmentShelter(),'inside');
 const t=player.elapsedHours;
-click('지능 수업 · 2시간');
+click('지능 수업 / 2시간');
 assert.equal(player.stats.wis,KNIGHT_REQUIREMENTS.wis+1);assert.equal(player.elapsedHours,t+2);
 click('기숙사로 간다');
+assert.equal(environmentShelter(),'inside');
 player.fatigue=50;player.current.sp=1;player.current.mp=1;render();
-click('쉬기 · 1시간');assert.equal(player.fatigue,40);assert.equal(player.current.sp,21);assert.equal(player.current.mp,11);
-click('취침 · 1시간');assert.equal(player.fatigue,20);
-testSetMoney(500);
-advanceHours(player.knightSchool.nextTuition-player.elapsedHours);
+click('쉬기 / 1시간');assert.equal(player.fatigue,40);assert.equal(player.current.sp,21);assert.equal(player.current.mp,11);
+click('취침 / 1시간');assert.equal(player.fatigue,20);
+testSetMoney(academyDefinition(false).tuition);
+player.knightSchool.nextTuition=player.elapsedHours+1;advanceHours(1);
 assert.equal(player.gold,0);assert(player.knightSchool.enrolled);
 loadGameSave(JSON.stringify(createGameSave()));
-advanceHours(player.knightSchool.nextTuition-player.elapsedHours);
+player.knightSchool.nextTuition=player.elapsedHours+1;advanceHours(1);
 assert(!player.knightSchool.enrolled);assert(player.knightSchool.expelled);
-render();assert(!$('choices').children.some(child=>child.textContent==='쉬기 · 1시간'));
+render();assert(!$('choices').children.some(child=>child.textContent==='쉬기 / 1시간'));
 `);
 create().run(`
 draft=newTestDraft();commitCharacter();
@@ -74,7 +76,7 @@ assert(!weaponAllowed(battle.actors[0],ARTS.knuckle_g5_strike));
 loadGameSave(JSON.stringify(createGameSave()));
 assert.equal(player.arena.weapon,weapon);
 for (let i=0;i<6;i++) {
-  if (!battle) {advanceHours(24);startArenaBout();}
+  if (!battle) {player.elapsedHours=player.arena.readyAt;startArenaBout();assert(battle);}
   finishArenaBout(true);
 }
 assert(player.importantItems.knightTournamentMedal);
@@ -93,7 +95,7 @@ for (const prefix of ['magicSchool']) {
   assert.equal(currentEvent,prefix+'Errand');choose(0);assert.equal(currentEvent,'magicSchoolIndex');choose(0);continueEventChoice();
   assert.equal(currentEvent,prefix+'Campus');
 }
-testSetMoney(400);advanceHours(HOURS_PER_MONTH);
+testSetMoney(academyDefinition(true).tuition);player.magicSchool.nextTuition=player.elapsedHours+1;advanceHours(1);
 assert(player.magicSchool.enrolled && !player.gold);
 `);
 console.log('PASS: annual tournament choice and six rounds, half-power foes, loaned weapon, equipment-first lesson reward, and Harion enrollment and incidents');

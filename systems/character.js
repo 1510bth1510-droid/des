@@ -6,7 +6,8 @@ function traitOn(id) {
 }
 function flagValue(actor, key, fallback = 0) {
   const ids = actor?.player ? player.traits : actor?.traits || [];
-  let values = ids?.map(id => TRAITS[id]?.flags?.[key]).filter(v => v !== undefined) || [];
+  const disabled=spellState(actor,'존재 소거')?.passive;
+  let values = ids?.filter(id=>id!==disabled).map(id => TRAITS[id]?.flags?.[key]).filter(v => v !== undefined) || [];
   const racial = actorRaceInfo(actor).flags?.[key];
   if (racial !== undefined && !Array.isArray(racial)) values.push(racial);
   if (!values.length) return fallback;
@@ -273,7 +274,6 @@ function getStats(skipPhase = false) {
     const item = GOODS[id];
     if (!equipmentFits(heroBody(), id) || item.slots.some(slot => slotBlocked(slot, actor))) continue;
     for (const [key, value] of Object.entries(item.bonuses || {})) if (key !== 'def' || item.category?.startsWith('보석 장신구')) stats[key] = (stats[key] || 0) + gainAmount(value);
-    stats.def += gainAmount(item.runeBonuses?.def||0);
   }
   for (const [k,v] of Object.entries(player.sleepStatBonus || {})) stats[k] = (stats[k] || 0) + v;
   applyWorldStatusStats(stats, player);
@@ -292,6 +292,9 @@ function effective(actor) {
   const s = actor.player ? getStats(true) : applyMissing(actorEquippedStats(actor), missingParts(actor), false, actor.equipped,actor);
   for (const st of actor.statuses || []) if (st.id === "stat" && st.key in s) s[st.key] += st.amount * st.stacks;
   applyBattleStatusStats(s, actor);
+  spellAlterEquipment(actor,s);
+  s.hp+=spellState(actor,'생명 증폭')?.amplification||0;
+  if(battle&&battle.spellLedger?.[actor.id]?.suppressAttack>battle.round)for(const st of actor.statuses||[])if(st.id==='stat'&&['str','magicPower'].includes(st.key)&&st.amount>0)s[st.key]-=st.amount*st.stacks;
   for (const k of Object.keys(STAT_DEFS)) s[k] = Math.max(0, s[k] || 0);
   applyDrugStats(s,actor);
   if(!actor.player)applyThermalStats(s,actor);
@@ -367,7 +370,7 @@ function die(reason) {
 }
 function hasElementTalent(actor, element) {
   if (devFlag('requirements') && devPartyActor(actor)) return true;
-  return element === 'none' || !!element && (actor.player ? traitOn('element_' + element) : (actor.traits || []).includes('element_' + element));
+  return element === 'none' || !!element && magicRoots(element).every(el=>magicTraits(actor).includes('element_'+el));
 }
 function prostheticAllowed(part) {
   const miss = missingParts();
@@ -404,12 +407,16 @@ function extremeAttackMultiplier(actor, kind, skill, torsoHpLoss=0) {
   return value;
 }
 function canFundSkill(actor, kind, cost) {
-  if (kind !== 'magic') return actor.current.sp >= cost;
+  if (kind !== 'magic') return actor.current.sp >= cost||!!(spellState(actor,'한계 극복')&&!spellState(actor,'한계 극복').count);
   const deficit = Math.max(0, cost - actor.current.mp);
   return deficit === 0 || hasFlag(actor, 'bloodCasting') && actor.body?.parts.torso.hp > deficit;
 }
 function payExtremeSkill(actor, kind, cost) {
-  if (kind !== 'magic') { actor.current.sp -= cost; return; }
+  if (kind !== 'magic') {
+   const limit=spellState(actor,'한계 극복');
+   if(limit&&cost>actor.current.sp){limit.count=cost;actor.current.sp=0;}else actor.current.sp-=cost;
+   return;
+  }
   const deficit = Math.max(0, cost - actor.current.mp);
   actor.current.mp = Math.max(0, actor.current.mp - cost);
   if (deficit > 0) {
@@ -440,7 +447,7 @@ function applyPhaseStats(stats, actor) {
  return stats;
 }
 
-function phaseHealingAllowed(actor) {return ['stein','rey'].includes(actor?.namedId) || hasFlag(actor,'deathThreshold') || hasFlag(actor,'thirdPhase') || !!jobFlags(actor).healingMagic;}
+function phaseHealingAllowed(actor) {return magicTraits(actor).includes('element_light') || ['stein','rey'].includes(actor?.namedId) || hasFlag(actor,'deathThreshold') || hasFlag(actor,'thirdPhase') || !!jobFlags(actor).healingMagic;}
 
 function survivalStatFloor(stats,actor){if(actor===player||actor?.player)for(const key of DEATH_STATS){if((player.ageDepletedStats||[]).includes(key)&&player.stats[key]<=0)stats[key]=Math.min(0,stats[key]);else stats[key]=Math.max(1,stats[key]);}else for(const key of DEATH_STATS)if(actor?.stats?.[key]>0)stats[key]=Math.max(1,stats[key]);return stats;}
 

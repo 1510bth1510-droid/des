@@ -62,7 +62,7 @@ function sell(id,confirmed=false) {
   if (encounterShop.id==='moriel' || shopStockAllowed(id, encounterShop.id)) encounterShop.stock.push(id);
   recordMorielTrade(settlement.paid/2, id);
   recordFenceTrade(settlement.paid/2);
-  if(encounterShop.id==='runeForge' && g.runeStone)rememberSoldRune(g.runeStone);
+
   // Payment is held as physical coin stacks.
   render();
   notify(g.name + " 판매 완료");
@@ -123,6 +123,8 @@ function weaponTypes(actor) {
   return [...equippedItems(actor).filter(id => GOODS[id] && !GOODS[id].slots.some(slot => slotBlocked(slot, actor))).map(id => GOODS[id].weaponCategory).filter(Boolean), 'unarmed'];
 }
 function weaponAllowed(a, skill) {
+  const disarm=spellState(a,'무장 해제');
+  if(disarm&&!disarm.fixed&&skill?.requiredWeaponType&&skill.requiredWeaponType!=='unarmed')return false;
   if (!anatomicalSkillAllowed(a,skill))return false;
   if (!skill || (skill.requiredNamed && a.namedId!==skill.requiredNamed) || !lukantaArtAllowed(a,skill)) return false;
   if (battle?.arenaWeapon) {
@@ -143,7 +145,20 @@ function weaponAllowed(a, skill) {
   if (skill.requiredCategory) return equippedItems(a).some(id => GOODS[id].category === skill.requiredCategory && !GOODS[id].slots.some(slot => slotBlocked(slot, a)));
   return !skill.allowedWeapons || skill.allowedWeapons.includes('any') || skill.allowedWeapons.some(t => weaponTypes(a).includes(t));
 }
+function drinkBlessedWater(actor,bag=player.inventory){
+ if(!battle||!actor||!canUseCombatItem(actor)||!(bag.blessedWater>0))return false;
+ if(spellState(actor,'성수 축성'))return notify('이미 성수의 보호를 받고 있습니다.');
+ if(bag===player.inventory){
+  if(!genuineCount('blessedWater'))return false;
+  addGood('blessedWater',-1);
+ }else if(!--bag.blessedWater)delete bag.blessedWater;
+ const id='spell_holy_4_4';
+ spellPlan(actor,actor,id,MAGIC[id],99);
+ finishCombatItemTurn('성수 마시기');render();return true;
+}
 function usePlayerItem(id) {
+  if(id==='blessedWater'&&battle)return drinkBlessedWater(heroBody());
+  if(GOODS[id]?.magicBook)return readSchoolBook(id);
   if(id==='apricusAcid')return useApricusAcid();
   if(id==='snakeOil')return useSnakeOil(id);
   if(traitOn('cannibal')&&isFood(id)&&!GOODS[id]?.donor)return;
@@ -200,10 +215,10 @@ function usable(a, kind, id, release=false) {
   if(a.player && kind==='magic' && player.magicSealed) return false;
   const skill = (kind === 'magic' ? MAGIC : ARTS)[id];
   if (kind==='magic' && ['towerStop','towerCurse'].includes(id) && a.current.mp<skill?.cost) return false;
-  if (!skill || !strangeCreatureSkillAllowed(a,skill) || !weaponSkillReady(a, skill) || (!release && !combatSpellAllowed(a,skill)) || !release && !(devFlag('freeAP')&&devPartyActor(a)) && a.ap<artAPCost(skill)) return false;
+  if (!skill || !strangeCreatureSkillAllowed(a,skill) || !weaponSkillReady(a, skill) || (!release && !combatSpellAllowed(a,skill)) || !release && !(devFlag('freeAP')&&devPartyActor(a)) && a.ap<spellActionCost(a,skill,kind)) return false;
   const bypass = devFlag('ignoreStatus') && devPartyActor(a),
     requirements = devFlag('requirements') && devPartyActor(a);
-  return (skill.action !== 'heal' || skill===ARTS.lilyBreadArt || skill.requiredNamed==='wanderingDoctor' || skill===ARTS.lukantaBreath || skill===ARTS.stitchwormSuture && a.templateId==='bestiary_156' || requirements || phaseHealingAllowed(a)) && (kind !== 'magic' || hasElementTalent(a, skill.element)) && activeSkills(a, kind).includes(id) && (bypass || !blocked(a) && !(kind === 'magic' ? hasStatus(a, 'silence') : skill.creatureAction!=='escapeMouth'&&hasStatus(a, 'blind')) && !customStatusFlag(a, kind === 'magic' ? 'blockMagic' : 'blockArts')) && weaponAllowed(a, skill) && (devFlag('freeSkills') && devPartyActor(a) || canFundSkill(a, kind, skill.cost));
+  return (skill.action !== 'heal' || skill===ARTS.lilyBreadArt || skill.requiredNamed==='wanderingDoctor' || skill===ARTS.lukantaBreath || skill===ARTS.stitchwormSuture && a.templateId==='bestiary_156' || requirements || phaseHealingAllowed(a)) && (kind !== 'magic' || hasElementTalent(a, skill.element)) && activeSkills(a, kind).includes(id) && (bypass || !blocked(a) && !(kind === 'magic' ? hasStatus(a, 'silence') : skill.creatureAction!=='escapeMouth'&&hasStatus(a, 'blind')) && !customStatusFlag(a, kind === 'magic' ? 'blockMagic' : 'blockArts')) && weaponAllowed(a, skill) && (devFlag('freeSkills') && devPartyActor(a) || (kind==='art'&&skill.action==='attack'&&!!spellState(a,'신경 교란')) || canFundSkill(a, kind, kind==='art'?spellStaminaCost(a,skill):spellCost(a,skill)));
 }
 function announceItem(id, n, important = false) {
   if (!hasRun || equipmentTransfer || !n) return;
@@ -242,6 +257,8 @@ function changeEquipment(id, remove = false, slot = null) {
   }
 }
 function use(id) {
+  if(id==='blessedWater'&&battle)return drinkBlessedWater(battle.actors.find(a=>a.id===battle.activeId));
+  if(GOODS[id]?.magicBook){if(!battle&&player.allies.length&&!itemTargetChosen){openItemTargets(id);return;}const actor=battle?.waiting?battle.actors.find(a=>a.id===battle.activeId&&a.side==="ally"):!itemTargetChosen||itemTargetIndex===null?heroBody():companionActor(itemTargetIndex);return readSchoolBook(id,actor||heroBody());}
   if(id==='apricusAcid')return useApricusAcid();
   if(studyForeignBook(id))return;
   if(id==='dryWood')return notify('부싯돌 또는 틴더박스를 사용하면 불을 피울 때 마른나무를 사용합니다.');
@@ -477,6 +494,8 @@ function finishCombatItemTurn(label='물품 사용') {
   if (!battle?.waiting) return;
   const active=battle.actors.find(a=>a.id===battle.activeId);
   if (!active) return;
+  const slime=spellState(active,'독 점액');
+  if(slime&&slime.last!==battle.round){slime.last=battle.round;spellPoison(spellActor(slime.source),active,1);}
   actionNotice(active,label);
   active.ap=Math.max(0,active.ap-100);
   active.guarding=false;
@@ -494,6 +513,7 @@ function useEnemyCombatItem(actor) {
   for (const [id, quantity] of Object.entries(actor.inventory || {})) {
     const item = GOODS[id], effects = foodRecoveryEffects(item);
     if (quantity < 1 || item?.kind !== 'item' || !effects) continue;
+    if(item.magicBook){const result=learnSchoolMagic(actor,item.effects.learnMagic[0]);if(!result.attempt)continue;actor.ap-=100;if(result.success)actor.magic=rankCombatSkills(actor,"magic",actor.knownMagic);log(actorName(actor)+": "+result.issue);return true;}
     const healing = (effects.restore?.hp || 0) > 0 && actor.current.hp < stats.hp * .65;
     const resources = ['sp','mp'].filter(key =>
       (effects.restore?.[key] || 0) > 0 && actor.current[key] < stats[key] * .35);

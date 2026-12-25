@@ -62,8 +62,12 @@ const PixelPanels=(()=>{
   const loaded=[...paperImages.values()].filter(img=>img.complete&&img.naturalWidth).length;
   const height=el.getBoundingClientRect().height,nativeWidth=Math.round(m.size/m.pixelScale),nativeHeight=Math.max(32,Math.ceil(height/m.pixelScale));
   const signature=[nativeWidth,nativeHeight,loaded].join(':');let canvas=el.querySelector(':scope > .pixel-paper-art');
-  if(canvas?.dataset.signature===signature)return;
+
   if(canvas?.tagName!=='CANVAS'){canvas?.remove();canvas=document.createElement('canvas');canvas.classList.add('pixel-paper-art');canvas.setAttribute('aria-hidden','true');el.prepend(canvas);}
+  canvas.style.width=nativeWidth*m.pixelScale+'px';
+  canvas.style.height=nativeHeight*m.pixelScale+'px';
+  canvas.style.clipPath='inset(0 0 '+Math.max(0,nativeHeight*m.pixelScale-height)+'px 0)';
+  if(canvas.dataset.signature===signature)return;
   canvas.width=nativeWidth;canvas.height=nativeHeight;canvas.dataset.signature=signature;canvas.dataset.pixelScale=String(m.pixelScale);
   paintPaper(canvas.getContext('2d'),nativeWidth,nativeHeight);
  }

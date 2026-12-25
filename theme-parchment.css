@@ -60,7 +60,7 @@ progress::-moz-progress-bar{background:#68845b!important}
   inset: 0;
   z-index: 6;
   pointer-events: none;
-  background: url("assets/hp-base.svg") center / 100% 100% no-repeat;
+  background: url("assets/hp-base.svg") center / contain no-repeat;
 }
 .hp-drawing.has-tail::before {
   background-image: url("assets/hp-base.svg"), url("assets/hp-tail.svg");
@@ -100,6 +100,7 @@ progress::-moz-progress-bar{background:#68845b!important}
   gap: 6px;
 }
 .illustrated-tab img {
+  object-fit:contain;
   width: 32px;
   height: 32px;
   image-rendering: pixelated;

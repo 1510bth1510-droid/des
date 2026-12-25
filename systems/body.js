@@ -63,7 +63,7 @@ function applyMissing(stats, missing, useProsthetics = false, equipped = null, a
   return stats;
 }
 function stateStacks(a, id) {
-  return a.statuses.filter(s => s.id === id).reduce((n, s) => n + s.stacks, 0);
+  return (a.statuses||[]).filter(s => s.id === id).reduce((n, s) => n + s.stacks, 0);
 }
 function hasStatus(a, id) {
   return stateStacks(a, id) > 0;
@@ -192,6 +192,14 @@ function syncBodyMax(entity, maxHp) {
   enforceVitalBody(entity);
 }
 function damagePart(entity, part, damage, redirected = false, severing = false) {
+  if(spellState(entity,'차원 격리')||spellState(entity,'수정 관'))return 0;
+  const barrier=battle?.spellLedger?.[entity?.id];
+  if(barrier?.halo&&damage>0){const n=Math.min(barrier.halo,damage);barrier.halo-=n;damage-=n;barrier.blocked+=n;}
+  if(barrier?.shield&&damage>0){
+   const n=Math.min(barrier.shield,damage);barrier.shield-=n;damage-=n;barrier.blocked+=n;barrier.lastShield=n;
+  }else if(barrier)barrier.lastShield=0;
+  const icePrison=spellState(entity,'빙옥');
+  if(icePrison&&damage>0){const n=Math.floor(damage*.6);icePrison.count+=n;damage-=n;spellLedger(entity).blocked+=n;}
   if (!redirected && thomasTakeDamage(entity,part,damage,severing)) return 0;
   if (battle?.sparringLoser || towerPatternOf(entity)==='apex' && !entity.towerFinisherHit) return 0;
   if (!redirected && damage > 0 && battle && entity.side === 'ally' && !entity.player) {
@@ -229,7 +237,13 @@ function damagePart(entity, part, damage, redirected = false, severing = false) 
     if (actual>=p.hp && traitOn('protagonist') && Math.random()<.025) actual=Math.max(0,p.hp-1);
     if (p.hp-actual<=p.max*.2 && traitOn('extra') && Math.random()<.025) actual=p.hp;
   }
+  if(battle)actual=spellSurvive(entity,actual,p,part);
   if(triggerSplendidRescue(entity,part,actual))return 0;
+  if(battle&&actual>0&&entity.id){
+    const ledger=spellLedger(entity);
+    ledger.damage+=actual;ledger.roundDamage+=actual;ledger.timesHit=(ledger.timesHit||0)+1;
+    for(const q of battle.spellQueue||[])if(q.name==='폭화구'&&q.source===entity.id)q.count++;
+  }
   const hpBefore=p.hp;p.hp -= actual;recordPainExchange(entity,actual,damageCause);rememberInjury(entity,part,actual,hpBefore);
   if(actual>0 && battle){entity.hitUntil=Date.now()+300;if(battle.animation)battle.animation.target=entity.id;else battle.animation={target:entity.id};}
   if (p.hp <= 0 && !ucusProtect(entity,part) && (bodyRecoveryBlocked(entity) || !phoenixDestruction(entity,part))) {
@@ -272,19 +286,31 @@ function damagePart(entity, part, damage, redirected = false, severing = false) 
     const losses=battle.ucusOpening.losses ||= {};
     losses[entity.id]=(losses[entity.id]||0)+Math.max(0,ucusLoss(entity)-missingBefore);
   }
+  if(barrier?.deferredShield){barrier.shield=(barrier.shield||0)+barrier.deferredShield;barrier.deferredShield=0;}
+  const doom=spellState(entity,'죽음의 표식');
+  if(doom&&actual&&spellAlive(entity)&&entity.current.hp<=effective(entity).hp*.15){doom.left=0;spellHarm(spellActor(doom.source),entity,MAGIC[doom.id],effective(entity).hp*.05,true);}
   return actual;
 }
 function healBody(entity, amount) {
+  if(spellState(entity,'차원 격리')||spellState(entity,'수정 관')||spellState(entity,'빙옥'))return;
+  if(battle&&entity?.id)amount*=1-.04*Math.min(5,stateStacks(entity,'magicRot'));
+  if(spellState(entity,'죽음의 문턱')&&entity.current.hp<=effective(entity).hp*.1)amount*=1.5;
+  const ledger=battle?.spellLedger?.[entity?.id];
+  if(ledger?.healCut&&amount>0){amount*=1-ledger.healCut;ledger.healCut=0;}
   if (!entity?.body || isZakd(entity) || bodyRecoveryBlocked(entity) || enforceVitalBody(entity)) return;
   const missing = missingParts(entity.player ? null : entity);
   let remaining = Math.max(0, Math.floor(amount));
   const parts = Object.entries(entity.body.parts).filter(([p, x]) => x.hp > 0 && !missing.has(p) && x.hp < x.max).sort((a, b) => a[1].hp / a[1].max - b[1].hp / b[1].max);
   for (const [, v] of parts) {
     const n = Math.min(remaining, v.max - v.hp);
+    if(battle&&entity.id&&n>0)spellLedger(entity).healed+=n;
     v.hp += n;
     remaining -= n;
     if (remaining <= 0) break;
   }
+  if(battle&&entity.id)spellHealed(entity,Math.floor(amount)-remaining,remaining);
+  const ash=spellState(entity,'재의 낙인');
+  if(ash&&amount>remaining)spellHarm(spellActor(ash.source),entity,MAGIC[ash.id],Math.floor(amount-remaining)*.2,true);
 }
 function heroBody() {
   return battle?.actors.find(a => a.player) || player;
@@ -324,6 +350,23 @@ function gainWorldState(id, stacks = 1) {
   } else if (!player.states.includes(id)) player.states.push(id);
 }
 function addStatus(a, spec, sourceActor=null) {
+  if(spellState(a,'수정 관')||spellState(a,'차원 격리'))return;
+  if(spec.id==='poison'&&spellState(a,'백독불침'))return;
+  const change=spec.id==='wet'?spellState(a,'변질'):spec.id==='bleeding'&&!stateStacks(a,'magicRot')?spellState(a,'썩은 손길'):null;
+  if(change){change.left=0;return spellTargetStatus(a,'magicRot',3,2,spellActor(change.source));}
+  if(spellState(a,'공기 방울')&&['poison','smoke'].includes(spec.id)&&spec.inhaled)return;
+  if(spellState(a,'불괴의 무장')&&spec.id==='magicDisarm'||spellState(a,'석화 피부')&&spec.id==='bleeding')return;
+  if(battle?.spellLedger?.[a.id]?.lockImmune===spec.id){spellLedger(a).lockImmune=null;return;}
+  if(spellState(a,'수중 호흡')&&['drowning','suffocation'].includes(spec.id))return;
+  if(spec.id==='wet'&&spellState(a,'열막')){
+   spellLedger(a).heatShield=5;spellState(a,'열막').left=0;return;
+  }
+  if(spec.id==='burning'){
+   const chill=spellState(a,'냉각'),snow=spellState(a,'만년설');
+   if(chill){chill.left=0;return;}
+   if(snow&&snow.last!==battle.round){snow.last=battle.round;spellLedger(a).iceShield=Math.ceil(effective(a).hp*.05);return;}
+  }
+  if(sourceActor&&spec.id==='burning')spec={...spec,sourceId:sourceActor.id};
   if (thomasTakeStatus(a,spec,sourceActor)) return;
   const retaliate=isZakd(a) && sourceActor && zakdPositiveStatus(spec);
   if (isZakd(a)) {
@@ -336,6 +379,8 @@ function addStatus(a, spec, sourceActor=null) {
     return;
   }
   if (!battle || a.current.hp <= 0) return;
+  spec=spellSpiritStatus(a,spec,sourceActor);
+  if(!spec)return;
   const id = spec.id;
   if (!BATTLE_STATUSES[id]) return;
   STATE_LABELS[id] = BATTLE_STATUSES[id].name;
@@ -345,12 +390,24 @@ function addStatus(a, spec, sourceActor=null) {
   }
   const guardResistance=a.guarding&&!BATTLE_STATUSES[id]?.beneficial&&!(id==='stat'&&(spec.amount||0)>0)?a.guardProfile?.statusResistance??1:1;
   let chance = guardResistance * (spec.chance ?? 1) * (developer.forceStatus ? 1 : racialStatusMultiplier(a, id));
+  if(spec.paralysis)chance+=spec.resistanceBonus||0;
   if (a.player && id==="fear" && traitOn("courage")) chance*=.5;
   if (!developer.forceStatus && id === "fear") chance *= flagValue(a, "fearChance", 1);
   if (!developer.forceStatus && id === "control") chance *= flagValue(a, "controlChance", 1);
-  if (Math.random() >= clamp(chance, 0, 1)) return;
+  const uncertain=spellBad(spec)&&spellState(a,'불확정성');
+  let success=Math.random()<clamp(chance,0,1);
+  if(uncertain){uncertain.left=0;const second=Math.random()<chance;if(success!==second){success=true;spec={...spec,stacks:Math.ceil((spec.stacks||1)*.5),amount:spec.amount==null?undefined:spec.amount*.5};}}
+  if(!success){
+   if(spec.paralysis){const l=spellLedger(a);l.paralysisResisted=(l.paralysisResisted||0)+1;}
+   return;
+  }
   if (spec.id === 'stat' && spec.amount < 0) spec = {...spec, amount: spec.amount * flagValue(a, 'debuffAmount', 1)};
   let stacks = spec.stacks || 1;
+  if(battle.randomStack>battle.round&&BATTLE_STATUSES[id].stackable&&id!=='stat'){
+   stacks+=Math.random()<.5?2:-1;if(stacks<=0)return;
+  }
+  if(id==='magicRot'&&sourceActor&&spellLedger(sourceActor).rotBonus){stacks++;spellLedger(sourceActor).rotBonus=false;}
+  const iron=spellState(a,'불굴');if(iron&&spellBad(spec))iron.count=Math.min(3,iron.count+1);
   if (id === "bleeding") stacks *= flagValue(a, "bleedGain", 1);
   if (!developer.forceStatus && id === "burning" && partDefense(a, spec.part || "torso") >= stacks) {
     log(`${actorName(a)}: 방어력으로 연소 무효`);
@@ -362,6 +419,7 @@ function addStatus(a, spec, sourceActor=null) {
     current.stacks = BATTLE_STATUSES[id]?.stackable === false ? 1 : Math.min(BATTLE_STATUSES[id]?.maxStacks || 999, current.stacks + stacks);
     current.turns = Math.max(current.turns, turns);
     current.addedRound = battle.round;
+    if(spec.sourceId)current.sourceId=spec.sourceId;
     if (spec.sourceName) current.sourceName = spec.sourceName;
   } else a.statuses.push({
     ...spec,
@@ -370,6 +428,8 @@ function addStatus(a, spec, sourceActor=null) {
     turns,
     addedRound: battle.round
   });
+  const curse=spellState(a,'저주의 표식');
+  if(curse&&spellBad(spec)){curse.left=0;spellHarm(spellActor(curse.source),a,MAGIC[curse.id],curse.power);}
   if (id === "stun") a.ap = 0;
   clampActor(a);
   log(`${actorName(a)}: ${STATE_LABELS[id]} +${stacks}`);

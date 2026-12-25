@@ -43,7 +43,7 @@ assert.equal(goldenEggStage(egg),'fresh');
 player.elapsedHours=start+239;assert.equal(goldenEggStage(egg),'fresh');
 assert(!simpleIngredientMatches('goldenSunfishEggGold',egg));
 player.elapsedHours=start+240;assert.equal(goldenEggStage(egg),'gold');
-assert.equal(GOODS[egg].price,650);
+assert.equal(GOODS[egg].price,GOODS.goldenSunfishEggGold.price);
 assert(simpleIngredientMatches('goldenSunfishEggGold',egg));
 assert.equal(simpleMatch('dish_goldenEggPearls',{[egg]:2,food_salt:2}),2);
 assert(simpleIngredients().includes(egg));

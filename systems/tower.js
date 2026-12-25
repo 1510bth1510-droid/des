@@ -255,7 +255,7 @@ function applyTowerSpell(actor,id) {
     for (const target of living(actor.side==='ally'?'enemy':'ally')) {
       target.towerCursed=true;
       for (const [id,status] of Object.entries(BATTLE_STATUSES)) {
-        if (status.beneficial || id==='stat' || id.startsWith('spellMark_')) continue;
+        if (status.beneficial || id==='magicIsolation' || id==='stat' || id.startsWith('spellMark_')) continue;
         const stacks=status.stackable===false?1:(status.maxStacks || 999);
         const part=id==='frozen' || id==='bleeding'?'torso':undefined;
         if (thomasTakeStatus(target,{id,part,stacks,turns:status.duration||3},actor)) continue;

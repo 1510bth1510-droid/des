@@ -16,7 +16,10 @@ function matchesEventIdentity(c={}){
  }
  return true;
 }
-function approachAvailable(c){return !approachState().used[currentEvent+':'+c.id]&&choiceAllowed(c)&&canPay(c.effects);}
+function approachAvailable(c){
+ const spells=c.conditions?.magic||[];
+ if(spells.length&&(player.magicSealed||spells.some(id=>!player.knownMagic.includes(id))||player.current.mp<spells.reduce((n,id)=>n+MAGIC[id].cost,0)))return false;
+ return !approachState().used[currentEvent+':'+c.id]&&choiceAllowed(c)&&canPay(c.effects);}
 function chooseEventApproach(index){
  const c=EVENTS[currentEvent]?.approaches?.[index];
  if(!c||battle||hasBattleAftermath()||choiceResult||pendingLoot.length||hasLooseGoods()||encounterShop?.refused||!approachAvailable(c))return false;
@@ -27,7 +30,7 @@ function renderEventApproaches(root){
  const choices=EVENTS[currentEvent]?.approaches||[];
  const available=choices.map((c,i)=>({c,i})).filter(({c})=>approachAvailable(c));if(!available.length)return;
  const group=document.createElement('div');group.className='event-approaches';
- for(const {c,i}of available)group.append(button(c.text,()=>chooseEventApproach(i),false,c));
+ for(const {c,i}of available)group.append(button((c.conditions?.magic||[]).map(id=>MAGIC[id].name+" (MP "+MAGIC[id].cost+") / ").join("")+c.text,()=>chooseEventApproach(i),false,c));
  root.append(group);
 }
 function renderBattleApproaches(root){

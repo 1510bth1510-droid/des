@@ -1,8 +1,12 @@
 'use strict';
 // Rebuild the complete catalogue from current data; retain the authored historical overview.
 const fs=require('fs'),path=require('path'),{create}=require('../tests/harness.cjs'),editor=require('../editor/model.js');
+const {readSettingSection}=require('./read-setting-section.cjs');
 const root=path.resolve(__dirname,'..'),d=require('../data/content.json'),target=path.join(root,'DISTORTIO_COMPLETE_SETTING.txt');
-let original=fs.readFileSync(target,'utf8').replace(/^\uFEFF/,'').replaceAll('골드','동화').replaceAll('동화 골렘','골드 골렘').replaceAll('2026년 11월 18일','2026년 11월 19일');
+const rawDocument=fs.readFileSync(target,'utf8');
+const archiveAt=rawDocument.indexOf('\n<<<DOCUMENT_ARCHIVE>>>\n');
+const archive=archiveAt>=0?rawDocument.slice(archiveAt):'';
+let original=(archiveAt>=0?rawDocument.slice(0,archiveAt):rawDocument).replace(/^\uFEFF/,'').replaceAll('골드','동화').replaceAll('동화 골렘','골드 골렘').replaceAll('2026년 11월 18일','2026년 11월 19일');
 original=original.replaceAll('하늘의 천체는 디스토르티오와 태양 두 개입니다.','낮에는 태양이, 밤에는 달과 별이 보입니다. 천체의 수를 제한하지 않습니다.').replaceAll('1동화는 표준 금화 1닢, 은화 10닢, 동화 100닢입니다.','금화 1닢은 은화 50닢 또는 동화 500닢이며, 은화 1닢은 동화 10닢입니다.');
 original=original.replaceAll('인간형·어류형·조류형의 신체 구조','인간형·조류형·물고기·두족류·고래·갑각류·인어형의 신체 구조').replaceAll('어류형과 조류형은 각 구조의 중요 부위가 적용됩니다.','조류형·물고기·두족류·고래·갑각류·인어형에는 각 구조의 중요 부위가 적용됩니다.');
 original=original.replaceAll('bodies：디스토르티오 / 태양','하늘：태양·달·별이 보이며 천체 수를 제한하지 않습니다.');
@@ -25,8 +29,8 @@ emit('\n[화폐 가치와 구매력]\n동화 1개=2,000원, 은화 1개=20,000�
 emit('\n[수생 신체 구조]\n물고기: 머리(중요), 몸통(중요), 꼬리, 꼬리지느러미, 등지느러미, 가슴지느러미.\n두족류: 머리(중요), 몸통(중요), 번호로 구분한 다리. 기본 8개이며 에디터에서 1~32개로 설정합니다.\n고래: 머리(중요), 몸통(중요), 가슴지느러미, 꼬리, 꼬리지느러미.\n갑각류: 머리(중요), 몸통(중요), 왼집게, 오른집게, 번호로 구분한 다리. 기본 8개이며 에디터에서 1~32개로 설정합니다.\n인어형: 인간형의 상체와 중요 부위를 유지하며 양다리 대신 꼬리, 양발 대신 꼬리지느러미 하나를 사용합니다.\n다리 수에 따라 HP의 분배와 부위별 그림·선택 영역이 달라집니다. 다리·집게·꼬리의 결손은 이동 능력이나 기술에 영향을 줍니다. 실제로 없는 부위에는 해당 부위 장비를 착용할 수 없습니다. 이전 물고기형으로 저장된 해당 적은 불러올 때 새 구조로 이행하며 부상 비율을 보존합니다.');
 const c=create();const constants=['STAT_DEFS','BASE_STATS','SLOTS','ELEMENTS','COMBAT_RULES','BODY_PARTS','VITAL_BODY_PARTS','BODY_PLANS','KNIGHT_REQUIREMENTS','MAGIC_REQUIREMENTS','KNIGHT_SUBJECTS','MAGIC_SUBJECTS','KNIGHT_WEAPONS','ARENA_ROUNDS','ARENA_STYLES','SMITH_MODES','SMITH_FACILITIES','SMITH_CUSTOMER_LINES','SMITH_CONTRACTS','SMITH_ACCEPTANCE','WORKSHOP_TIERS','CUSTOMER_TIERS','TEACHER_STORIES','UCUS_CONDITIONS','UCUS_EFFECTS','RACIAL_ABILITIES','ACHIEVEMENTS','ADDICTION','ORIENTATIONS','PLANT_RECIPES','TOWER_ROOMS','TOWER_ROSTERS'];
 for(const name of constants){emit('\n['+name+']');show(JSON.parse(c.run('JSON.stringify('+name+')')));}
-emit('\n[요리와 식당 운영]\n'+fs.readFileSync(root+'/CAMP_COOKING_GUIDE.txt','utf8'));
-emit('\n[자유 조리 엔진과 성장 규칙]\n'+fs.readFileSync(path.join(root,'CAMP_COOKING_GUIDE.txt'),'utf8'));
+emit('\n[요리와 식당 운영]\n'+readSettingSection('CAMP_COOKING_GUIDE.txt',rawDocument));
+
 emit('\n[세계 공통 설정]');const settings={...d.settings};delete settings.worldLore;show(settings);
 title('8. 전체 등록 자료');emit('수치 범위의 두 값은 최소·최대이며 양 끝값을 포함합니다. 사건 가중치는 후보들 사이의 상대 비중입니다. 물품·보상·조건의 금액 필드는 모두 동화 기준입니다.');
 for(const[cat,table]of Object.entries(d.tables)){title((editor.categories[cat]?.label||editor.categories[cat]||cat)+' ('+Object.keys(table).length+'개)');for(const[id,v]of Object.entries(table)){emit('\n【'+(v.name||v.title||id)+'】 ['+id+']');show(v);}}
@@ -34,4 +38,4 @@ title('8-1. 지역별 기후·생산지·특산품·생물 분포');show(d.setti
 for(const [id,r]of Object.entries(d.tables.regions)){emit('\n【'+r.name+'】');show(r.geography||{});}
 title('9. 생태·역사 기록 전체 목록');for(const v of d.settings.worldLore.creatures){emit('\n【'+v.name+'】');show(v);}
 if(tail)emit(sep+tail);
-const text='\uFEFF'+out.join('\n')+'\n';fs.writeFileSync(target,text);if(process.argv[2])fs.writeFileSync(path.resolve(process.argv[2]),text);console.log('설정집 생성: '+Buffer.byteLength(text)+' bytes');
+const text='\uFEFF'+out.join('\n')+'\n'+archive;fs.writeFileSync(target,text);if(process.argv[2])fs.writeFileSync(path.resolve(process.argv[2]),text);console.log('설정집 생성: '+Buffer.byteLength(text)+' bytes');

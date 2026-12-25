@@ -5,7 +5,7 @@ create(undefined,.01).run(start+`
  listenBard();tipBard(100);assert.equal(bardChance(),0);
  arrive('bardPerformance');listenBard();tipBard(1);assert.equal(bardChance(),.02);recruitBard();assert(bardInParty());
  const bard=companionActor(player.allies.indexOf('named:bard'));assert(bard.arts.length);assert(bard.arts.every(id=>ARTS[id].action==='buff'));
- const gold=player.gold;advanceHours(72);assert(player.gold>gold);assert(player.fame>=1);
+ const climate=weatherAt;weatherAt=(...args)=>({...climate(...args),temperature:20,humidity:50,windSpeed:0});const gold=player.gold;advanceHours(72);assert(player.gold>gold);assert(player.fame>=1);
  loadGameSave(JSON.stringify(createGameSave()));assert(bardInParty());
 `);
 create().run(start+`

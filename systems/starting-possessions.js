@@ -108,8 +108,8 @@ function triggerSplendidRescue(actor,part,damage){
 }
 function useNecronomicon(){
  if(!genuineCount('necronomicon')||player.dead||!canUseCombatItem(battle?heroBody():null))return;
- const choices=Object.keys(MAGIC).filter(id=>!MAGIC[id].requiredNamed&&MAGIC[id].grade>=1&&MAGIC[id].grade<=5&&!player.knownMagic.includes(id));
- const learned=choices.length?pick(choices):null;if(learned){player.knownMagic.push(learned);recordJourney('네크로노미콘에서 '+MAGIC[learned].name+'을 배웠습니다.');}
- recordLanguageReading('necronomicon');$('inventory-dialog').close();player.current.sanity=0;loseSanity();if(!player.dead&&!genuineCount('necronomicon'))addGood('necronomicon');render();notify((learned?MAGIC[learned].name+'을 배웠습니다. ':'')+'책을 읽자 정신이 무너졌습니다.');
+ const choices=Object.keys(MAGIC).filter(id=>MAGIC[id].schoolMagic&&MAGIC[id].grade>=1&&MAGIC[id].grade<=5&&!player.knownMagic.includes(id));
+ const learned=choices.length?pick(choices):null;
+ recordLanguageReading('necronomicon');$('inventory-dialog').close();player.current.sanity=0;loseSanity();if(learned&&!player.dead){addGood('book_'+learned,1);recordJourney('네크로노미콘에서 '+MAGIC[learned].name+' 마법서를 얻었습니다.');}if(!player.dead&&!genuineCount('necronomicon'))addGood('necronomicon');render();notify((learned?MAGIC[learned].name+' 마법서를 얻었습니다. ':'')+'책을 읽자 정신이 무너졌습니다.');
 }
 function validateOriginItems(owner){const r=owner.originItems;if(!r)return;if(typeof r.debtResolved!=='boolean'||typeof r.revivalSpent!=='boolean'||r.debtRegion!==null&&!REGIONS[r.debtRegion]||![null,'refused','done','combat'].includes(r.debtStage)||r.goblinMeat!==null&&!GOODS[r.goblinMeat])throw Error('초기 물품 사건 기록 오류');}

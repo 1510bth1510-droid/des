@@ -45,7 +45,7 @@ function smithVariant(id,getBase) {
   return {...original,name:original.name+(mark?" / "+mark:''),
     qualityBase:base,quality:scale,initials:mark,price:Math.max(1,Math.round(original.price*scale*(scale===10?1.5:1))),
     weaponPower:original.weaponPower===undefined?undefined:original.weaponPower*scale,
-    bonuses:scaled(original.bonuses),runeBonuses:scaled(original.runeBonuses)};
+    bonuses:scaled(original.bonuses)};
 }
 function basicWeaponRoll(id) {
   const item=GOODS[id];

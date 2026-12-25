@@ -108,6 +108,12 @@ function companionUseOwned(index, id, part = null) {
     g = GOODS[id],
     e = g?.effects;
   if (!a || !a.inventory[id] || !e || g.kind !== 'item' || !canUseCombatItem(a)) return;
+  if(id==='blessedWater'&&battle)return drinkBlessedWater(a,a.inventory);
+  if(g.magicBook){
+    const result=learnSchoolMagic(a,e.learnMagic[0]);
+    if(result.attempt){finishCombatItemTurn();companionRefresh(index,a);}
+    return notify(result.issue);
+  }
   if (e.restore?.hp || e.restoreLimb) {
     if (!part) {
       const root = $('healing-parts');

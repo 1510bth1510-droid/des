@@ -24,8 +24,9 @@ function partDefense(actor, part) {
   let defense = effective(actor).def;
   for (const id of equippedItems(actor)) {
     const item = GOODS[id];
-    if (item && equipmentCoverage(id).includes(part) && !item.slots.some(slot => slotBlocked(slot, actor))) defense += gainAmount((item.bonuses?.def || 0)-(item.runeBonuses?.def||0), actor.player ? player.traits : actor.traits || []);
+    if (item && equipmentCoverage(id).includes(part) && !item.slots.some(slot => slotBlocked(slot, actor))) defense += gainAmount((item.bonuses?.def || 0), actor.player ? player.traits : actor.traits || []);
   }
+  if(spellState(actor,'부식의 안개'))defense-=Math.max(0,defense-effective(actor).def)*Math.min(.25,stateStacks(actor,'magicRot')*.05);
   const guardWeapon=GOODS[actor.guardWeaponId],mat=materialForGood(guardWeapon);
   if(actor.guarding && mat)defense=defense*mat.guardDefense+(mat.guardStrength||0)*effective(actor).str;
   return Math.max(0, defense) * (emptySaintActive(actor) ? 2 : 1);
@@ -42,7 +43,6 @@ function equipmentSpec(id) {
   const lines = [`[${item.grade}급] ${item.name}`, item.description || ''];
   lines.push(itemRequirementsText(item));
   if(item.accessoryBonus)lines.push('악세사리 착용 한도 +'+item.accessoryBonus+'칸');
-  if(item.runes?.length)lines.push(item.runes.map(id=>CONTENT_DATA.tables.runes[id]?.description).join(" / "));
   if (item.attackRange) lines.push('공격 가능 열: ' + (ATTACK_RANGES[item.attackRange] || '무기 기준'));
   if (item.material)lines.push('소재: '+materialForGood(item)?.name||item.material);
   if (item.weaponCategory) {

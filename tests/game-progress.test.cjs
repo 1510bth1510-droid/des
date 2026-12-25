@@ -120,12 +120,12 @@ hero.current.sp=100;
 battle.bodyTargets={[target.id]:'torso'};
 Math.random=()=>.99;
 assert(doAction(hero,target,'art','basic')!==false);
-assert(battle.log.some(line=>/내림.*공격.*방어.*→.*몸통.*피해/.test(line)));
+assert(battle.log.some(line=>/내림.*공격.*방어.*->.*몸통.*피해/.test(line)));
 
 const renderLine=battleLogRenderer([{name:'플레이어(a)',side:'ally'},{name:'고블린',side:'enemy'}]);
 const line='플레이어(a)의 공격 10 − 방어 2 → 고블린 8 피해';
 const entry=renderLine(line);
-assert.equal(entry.textContent,line);
+assert.equal(entry.textContent,line.replace('−','-').replace('→','->'));
 assert(entry.children.some(el=>el.className==='log-ally'&&el.textContent==='플레이어(a)'));
 assert(entry.children.some(el=>el.className==='log-enemy'&&el.textContent==='고블린'));
 `);

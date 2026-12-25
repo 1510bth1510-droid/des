@@ -52,8 +52,8 @@ boot().run(`
   testSetMoney(1000);
   buy('smallHealingPotion');
   assert.equal(player.morielTrade.total,GOODS.smallHealingPotion.price);
-  player.inventory={...testCoinBag(),weapon_longsword:2,spellbook_earth:1,smallHealingPotion:1};
-  sell('weapon_longsword');sell('weapon_longsword');sell('spellbook_earth');sell('smallHealingPotion');
+  player.inventory={...testCoinBag(),weapon_longsword:2,book_spell_earth_5_1:1,smallHealingPotion:1};
+  sell('weapon_longsword');sell('weapon_longsword');sell('book_spell_earth_5_1');sell('smallHealingPotion');
   assert.equal(player.morielTrade.sold.weapon_longsword,2);
   player.morielTrade.total=99999;assert(!choiceAllowed(recruit));
   player.morielTrade.total=100000;assert(choiceAllowed(recruit));
@@ -65,7 +65,7 @@ boot().run(`
   assert(foe.equipped.includes('weapon_longsword'));
   assert.equal(foe.stats.morielWeaponPower,GOODS.weapon_longsword.weaponPower*(.5+.25));
   assert.equal(foe.inventory.weapon_longsword,2);
-  assert(GOODS.spellbook_earth.effects.learnMagic.every(id=>foe.knownMagic.includes(id)));
+  assert(GOODS.book_spell_earth_5_1.effects.learnMagic.every(id=>foe.knownMagic.includes(id)));
   assert(foe.magic.length>0);
   for (const [part, state] of Object.entries(foe.body.parts)) {
     if (state.hp > 1) damagePart(foe,part,state.hp-1);

@@ -2,12 +2,12 @@ const {create,assert,fs}=require('./harness.cjs'),path=require('path'),data=requ
 const html=fs.readFileSync(path.resolve(__dirname,'../index.html'),'utf8');
 assert(/id="library-skip"[^>]*>skip<\/button>/.test(html));assert.deepEqual(data.settings.libraryIntro.scenes[7].choices.map(c=>c[0]),['여성','남성']);assert(!html.includes('다음 사건을 만나거나 모험을 준비하세요.'));assert(!html.includes('인과 손실'));
 create().run(`
- showCreator();openLibraryScene(10);draft=newTestDraft();meta.bank=draftCost();renderCreator();
+ showCreator();libraryNameEntered=true;openLibraryScene(10);draft=newTestDraft();meta.bank=draftCost();renderCreator();
  const bank=meta.bank;assert(toggleStartingItem('splendidNecklace'));assert(draft.startItems.splendidNecklace);assert.equal($('creator-points').textContent,'잔여 인과 -20');assert($('create-button').disabled);assert.equal(meta.bank,bank);assert(!hasRun);commitCharacter();assert(!hasRun);
  assert(saveCreationPreset());draft=newTestDraft();assert(loadCreationPreset());assert(draft.startItems.splendidNecklace);assert.equal($('creator-points').textContent,'잔여 인과 -20');assert($('create-button').disabled);
  assert(toggleStartingItem('splendidNecklace'));assert(!$('create-button').disabled);commitCharacter();assert(hasRun);assert.equal(genuineCount('splendidNecklace'),0);
 `);
-create().run(`showCreator();openLibraryScene(10);draft=newTestDraft();meta.bank=0;renderCreator();const ids=['crackedWatch','rustyThomasDagger','beastToothNecklace','wornDice','blankNotebook'];for(const id of ids)assert(toggleStartingItem(id));assert(!toggleStartingItem('travelTent'));assert(toggleStartingItem('starterPouch'));assert(toggleStartingItem('travelTent'));assert(validStartingPossessions());assert(meta.bank-draftCost()<0);`);
+create().run(`showCreator();libraryNameEntered=true;openLibraryScene(10);draft=newTestDraft();meta.bank=0;renderCreator();const ids=['crackedWatch','rustyThomasDagger','beastToothNecklace','wornDice','blankNotebook'];for(const id of ids)assert(toggleStartingItem(id));assert(!toggleStartingItem('travelTent'));assert(toggleStartingItem('starterPouch'));assert(toggleStartingItem('travelTent'));assert(validStartingPossessions());assert(meta.bank-draftCost()<0);`);
 for(const flags of [[],['greed'],['greed','anosmia','masochist']])create(undefined,.6).run(`
  draft=newTestDraft();commitCharacter();showGame();player.traits.push(...${JSON.stringify(flags)});player.languages={native:'east',read:{west:[],east:[],central:[]}};player.stats.up=1;player.current.sanity=10000;player.stats.sanity=10000;
  arrestPlayer();render();assert.equal(currentEvent,'prisonEscort');const total=player.prison.escort.total;assert(total>0);

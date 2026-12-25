@@ -85,6 +85,7 @@ function thermalRaceProfile(actor){
 }
 function environmentShelter(){
  if(player.travel)return 'outside';
+ if(/^(?:knight|magicSchool)(?:Campus|Dorm|Exam)$/.test(currentEvent)||['teacherClass','teacherOffer','teacherTournament','knightTournamentLodging'].includes(currentEvent))return 'inside';
  if(/mine|prisonCell|apothecaryCellar/i.test(currentEvent))return 'underground';
  const area=REGIONS[player.region]?.areas?.[player.location];
  return ['inn','guild','shop'].includes(area?.kind)||['inn','chefWork','chefPrep','chefTalk','chefIdle','chefRush','bankHall','artisanHall','guildHall','home'].includes(currentEvent)?'inside':'outside';

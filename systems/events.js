@@ -126,7 +126,7 @@ function arrive(id, options = {}) {
   player.eventCount++;
   if (event.weight > 0 && !player.travel) player.wanderEvents = (player.wanderEvents || 0) + 1;
   if(options.appendStory&&player.eventStory){player.eventStory.eventId=id;player.eventStory.eventCount=player.eventCount;player.eventStory.pendingNarrative=true;}else player.eventStory=null;
-  if (!['shop_runeForge','seaVoyage'].includes(id)) discoverRuneForge();
+
   encounterShop = null;
   spendTime(event.timeHours || 0, event.fatigue || 0, event.recovery);
   if (player.dead || forceSleep()) {player.smithShift=null;return true;}
@@ -138,9 +138,8 @@ function arrive(id, options = {}) {
   if (id==='doctorStein') recordNamedMeeting('stein');
   if (event.shop==='moriel') recordNamedMeeting('moriel');
   if (event.shop) {
-    const runeSite=event.shop==='runeForge' ? visitRuneForge() : null;
-    if(event.shop==='runeForge'&&!runeSite)return false;
-    encounterShop = makeEncounterShop(event.shop, runeSite?.grade ?? event.shopGrade ?? null);
+
+    encounterShop = makeEncounterShop(event.shop, event.shopGrade ?? null);
     if (event.shop==='blackMarket') {encounterShop.refused=false;encounterShop.discount=0;encounterShop.shop="\"여기서는 장부에 이름을 적지 않습니다.\"";}
     if (!options.keepLocation && !['peddler','vampireShop','moriel','apothecary','usedBooks','wandering',UCUS_SHOP].includes(event.shop)) player.location = resolveAreaId(player.region, event.shop) || 'gate';
     markService(player.location);
@@ -214,7 +213,7 @@ function chooseEvent(index, stake, inspired, overrideChoice=null) {
     return notify('판돈: 소지금 이내의 양의 정수.');
   }
   if (baseChoice.betSettle && !(player.shellBet > 0)) return;
-  const mushrooms=!overrideChoice&&currentEvent==='twoMushrooms' && player.ecologyKnowledge && player.mushroomPoison;
+  const mushrooms=!overrideChoice&&currentEvent==='twoMushrooms' && player.mushroomPoison;
   const outcome = mushrooms && index<3
     ? baseChoice.outcomes[index<2 ? (mushrooms[index]?0:1) : mushrooms.every(Boolean)?0:mushrooms.some(Boolean)?2:1]
     : outcomeFor(baseChoice,inspired);
@@ -226,8 +225,14 @@ function chooseEvent(index, stake, inspired, overrideChoice=null) {
   };
   if (!choice || !choiceAllowed(choice) || !canPay(choice.effects)) return;
   if(overrideChoice)approachState().used[currentEvent+':'+overrideChoice.id]=true;
+  if(currentEvent==='twoMushrooms'&&overrideChoice?.effects?.eventFlags?.includes('magicMushroomSense')){
+    player.mushroomPoison ||= [Math.random()<.75,Math.random()<.25];
+    const names=['붉은 버섯','푸른 버섯'].filter((_,i)=>player.mushroomPoison[i]);
+    choice.resultText=names.length?names.join(', ')+'에서 독성 반응이 느껴졌다.':'두 버섯 모두 독성 반응이 없다.';
+  }
   if(typeTimer!==null)finishTypewriter();
   clearItemChanges();
+  if(currentEvent==='shortcutBridge'&&overrideChoice?.id?.startsWith('magic_')&&player.travel){const saved=shortenTravel(player.travel);choice.resultText+=' / 남은 이동 이벤트 -'+saved;}
   if (choice.nextEvent==='namedFight') changeAffinity('lyra',-75);
   const opening=currentEvent;
   if(opening==='swimCrossing'&&index===1)soakClothes(heroBody(),1);

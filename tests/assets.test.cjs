@@ -10,4 +10,4 @@ for(const relative of ['index.html','editor/index.html','cooking-editor/index.ht
   assert.equal(depth,0,'Unclosed CSS block');assert(rules>0,'Stylesheet contains no rules');checked++;
  }
 }
-assert.equal(checked,6);console.log('PASS: packaged game/editor stylesheet paths, CSS contents and block structure');
+assert.equal(checked,14);console.log('PASS: packaged game/editor stylesheet paths, CSS contents and block structure');

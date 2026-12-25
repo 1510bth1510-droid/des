@@ -3,8 +3,9 @@ const Economy=require('../shared/economy-model.js'),Spec=require('../shared/item
 const original=require('../data/content.json'),data=Economy.rebalance(JSON.parse(JSON.stringify(original)));
 assert.equal(data.settings.economy.copperWon,1000);assert.equal(data.settings.economy.silverCopper,100);assert.equal(data.settings.economy.goldCopper,10000);
 assert.equal(data.settings.economy.goldWon,10000000);
+assert.equal(data.tables.events.bazaarBeggars.choices[0].effects.gold,-10);
 const once=JSON.stringify(data);Economy.rebalance(data);assert.equal(JSON.stringify(data),once,'repeated imports must not reprice again');
-assert.equal(Object.keys(data.tables.goods).length,2550);
+assert.equal(Object.keys(data.tables.goods).length,2951);
 for(const [id,g]of Object.entries(data.tables.goods)){assert(Number.isFinite(g.price)&&g.price>=0&&Number.isInteger(g.price*2),id);if(g.coinTicks)assert.equal(g.price*2,g.coinTicks,id);if(Number.isFinite(g.monsterSaleValue))assert(g.monsterSaleValue<=g.price/2,id+' buy/resell loop');}
 assert.equal(data.tables.goods.food_bread.price,2);assert.equal(data.tables.goods.weapon_longsword.price>300,true);
 for(const [type,r]of Object.entries({...data.settings.crafting.recipes,...data.settings.crafting.armorRecipes})){
@@ -32,6 +33,9 @@ const g=create();g.run(`
  migrateCurrencyRecords(legacy);assert.equal(coinValue(legacy.player.inventory)/2,1034);assert.equal(coinValue(legacy.player.droppedCoins)/2,500);assert.equal(coinValue(legacy.encounterShop.coins)/2,500);assert.equal(legacy.player.banking.accounts.a.ticks,77);
  const migrated=JSON.stringify(legacy);migrateCurrencyRecords(legacy);assert.equal(JSON.stringify(legacy),migrated);
  player.inventory={coin_gold:1};const save=JSON.stringify(createGameSave());loadGameSave(save);assert.equal(player.gold,10000);assert.equal(player.currencyVersion,2);
- for(const grade of [1,2,3,4,5]){const r='hp_g'+grade;assert(buildRunedGood('weapon_longsword',[r]).price-GOODS.weapon_longsword.price<runePrice(r,true)*2,'no free cash from instant rune resales');}
+ assert(!CONTENT_DATA.tables.runes);assert.equal(typeof buildRunedGood,'undefined');
+ for(const [id,spell] of Object.entries(MAGIC))if(spell.schoolMagic){
+  const book=GOODS['book_'+id];assert(book.price>0);assert.deepEqual(book.effects.learnMagic,[id]);
+ }
 `);
-console.log('PASS: all 2550 item prices, every material recipe, idempotent editor import, denomination tender, old/new save money and rune resale');
+console.log('PASS: all 2951 item prices, every material recipe, idempotent editor import, denomination tender, old/new save money and individual spellbook prices');

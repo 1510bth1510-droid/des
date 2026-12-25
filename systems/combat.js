@@ -5,11 +5,14 @@ function clampActor(a) {
   trimAccessoryEquipment(a);
   if (zakdDisabled(a)) a.ap=0;
   const s = effective(a);
-  if (a.body && a.namedId==='sabra' && a.body.maxTotal!==s.hp) {
+  if (a.body && (a.namedId==='sabra'||a.lifeAmplified||spellState(a,'생명 증폭')) && a.body.maxTotal!==s.hp) {
+    a.lifeAmplified=!!spellState(a,'생명 증폭');
     const ratios=Object.fromEntries(Object.entries(a.body.parts).map(([id,p])=>[id,p.hp/p.max]));
     syncBodyMax(a,s.hp);
     for(const [id,p] of Object.entries(a.body.parts)) if (ratios[id]>0) p.hp=Math.min(p.max,Math.max(.01,p.max*ratios[id]));
   } else if (a.body) syncBodyMax(a, s.hp);
+  const necrosis=spellState(a,'괴사');
+  if(necrosis?.part){const p=a.body.parts[necrosis.part];p.max=necrosis.max*.9;p.hp=Math.min(p.max,p.hp);}
   for (const k of ["sp", "mp"]) a.current[k] = clamp(a.current[k], 0, s[k]);
 }
 function actorName(actor) {
@@ -260,6 +263,7 @@ function canPrepareCast(actor, skill, kind) {
   return !castDelay(skill,kind,actor) || actor.body.parts[castBodyPart(skill,kind,actor)]?.hp > 0;
 }
 function blocked(a) {
+  if(spellState(a,"차원 격리")||spellState(a,"수정 관"))return true;
   if (zakdDisabled(a)) return true;
   if (devFlag('ignoreStatus') && devPartyActor(a)) return false;
   return customStatusFlag(a, 'skipAction') || a.asleep || ["stun", "fear"].some(id => hasStatus(a, id)) || a.statuses.some(s => s.id === "burning" && s.stacks > 0 && s.turns > 0);
@@ -284,6 +288,7 @@ function activeSkills(actor, kind) {
 function beginRound() {
   devProtectVitals();
   battle.round++;
+  spellStartRound();
   tickStrangeCreatures();
   if(!battle)return;
   advanceHuntCombat();
@@ -293,7 +298,8 @@ function beginRound() {
   towerTimeRound();
   for (const a of [...battle.actors]) {
     if (!battle || a.current.hp <= 0) continue;
-    if (towerFrozen(a)) continue;
+    if (towerFrozen(a)||spellState(a,'차원 격리')||spellState(a,'수정 관')) continue;
+    a.magicSnapshot={hp:a.current.hp,mp:a.current.mp,sp:a.current.sp};
     if (!bodyRecoveryBlocked(a)) tickPhoenix(a);
     if (isZakd(a)) zakdRoundRecovery(a);
     applyWithdrawal(a);
@@ -304,8 +310,22 @@ function beginRound() {
     for (const s of a.statuses) {
       if (["bleeding", "poison", "burning"].includes(s.id)) {
         if (s.limbOnly && !(a.body?.parts[s.part]?.hp>0)) continue;
-        const dmg = s.stacks * (s.id === "poison" ? flagValue(a, "poisonDamage", 1) : 1);
-        damageWithCause({kind:'status',status:STATE_LABELS[s.id]||s.id,stacks:s.stacks,source:s.sourceName},()=>damagePart(a, s.part || "torso", dmg));
+        const dmg=s.id==='poison'?spellPoisonDamage(a,s):s.stacks;
+        const blessed=spellState(a,'성수 축성');
+        if(blessed&&s.id==='poison'){blessed.left=0;s.turns--;continue;}
+        const veil=spellState(a,'세류');
+        if(veil&&s.id==='bleeding'){veil.left=0;s.turns--;continue;}
+        const actualLoss=damageWithCause({kind:'status',status:STATE_LABELS[s.id]||s.id,stacks:s.stacks,source:s.sourceName},()=>damagePart(a, s.part || "torso", dmg));
+        if(s.id==='poison')spellPoisonHit(a,actualLoss);
+        if(s.id==='bleeding'&&actualLoss&&spellState(a,'혈독')){s.turns--;damagePart(a,'torso',Math.floor(actualLoss*.2));}
+        const painCurse=spellState(a,'고통의 저주');
+        if(actualLoss&&painCurse){
+         if(painCurse.last!==battle.round){painCurse.last=battle.round;painCurse.count=0;}
+         const fraction=Math.min(.1-painCurse.count,actualLoss*.1/(effective(a).sanity||100));
+         painCurse.count+=fraction;spellMind(a,-fraction);painCurse.mindLoss=(painCurse.mindLoss||0)+fraction;
+        }
+        if(s.id==='burning'&&actualLoss&&spellState(a,'잿빛 대지'))spellLedger(a).ashAt=battle.round+1;
+        if(s.id==='burning'&&s.sourceId&&spellActor(s.sourceId))spellLedger(spellActor(s.sourceId)).burn+=actualLoss||0;
         if (battle.interruption) return;
         if (a.player && a.body.fatal && s.sourceName) battle.lethalAttacker=s.sourceName;
         log(`${actorName(a)} ${STATE_LABELS[s.id]} ${BODY_PARTS[s.part] || "몸통"} ${dmg} 피해`);
@@ -329,14 +349,17 @@ function beginRound() {
     }
     const s = effective(a);
     const speed=a.arenaStyle==='heavy'?.55:a.arenaStyle==='swift'?1.35:1;
-    if (hasStatus(a, "stun") || blocked(a)) a.ap = 0;else a.ap = Math.min(actorAPMax(a), a.ap + Math.max(0, Math.floor(drugAPGain(a,(25 + s.agi * 4 + s.dex + statusAPAdd(a)) * statusAPMultiplier(a) * speed))));
+    if (hasStatus(a, "stun") || blocked(a)) a.ap = 0;else a.ap = Math.min(actorAPMax(a), a.ap + Math.max(0, Math.floor(drugAPGain(a,(25 + s.agi * 4 + s.dex + statusAPAdd(a)) * statusAPMultiplier(a) * spellAPFactor(a) * speed))));
   }
 }
 function finishRound() {
+  spellTick("end");
+  if(!battle||battle.interruption)return;
   for (const a of battle.actors) {
     expireUcusBlessings(a);
-    if (towerFrozen(a)) continue;
+    if (towerFrozen(a)||spellState(a,'차원 격리')||spellState(a,'수정 관')) continue;
     for (const s of a.statuses) {
+      if(spellState(a,'시간 정체'))continue;
       if (s.permanent || s.addedRound >= battle.round) continue;
       if (!BATTLE_STATUSES[s.id]?.builtin) s.stacks = Math.max(0, s.stacks - (BATTLE_STATUSES[s.id]?.stackDecay || 0));
       if (s.id === "frozen") s.stacks--;else if (s.id === "burning") {
@@ -344,7 +367,9 @@ function finishRound() {
         s.turns = Math.max(0, s.turns - 1);
       } else s.turns--;
     }
+    const burnExpired=a.statuses.some(x=>x.id==='burning'&&!x.permanent&&x.stacks<=0);
     a.statuses = a.statuses.filter(s => s.permanent || s.stacks > 0 && (["frozen", "burning"].includes(s.id) || s.turns > 0));
+    if(burnExpired)spellBurnEnded(a,true);
     clampActor(a);
   }
   battle.roundActive = false;
@@ -473,13 +498,18 @@ function pickedTarget(actor, skill) {
   if(skill.target === "self") return actor;
   const side = skill.target === 'ally' ? actor.side : actor.side === 'ally' ? 'enemy' : 'ally';
   const all = living(side).filter(target=>!target.swallowedBy).filter(target => !skill.partnerHeal || target!==actor && target.templateId===actor.templateId);
-  const list = actor.side === 'enemy' && skill.action === 'attack' ? all.filter(target => attackReachable(actor, target, skill)) : all;
+  let list = actor.side === 'enemy' && skill.action === 'attack' ? all.filter(target => attackReachable(actor, target, skill)) : all;
+  if(actor.side==='enemy'&&skill.area==='single'&&skill.target==='enemy'){
+   const filtered=list.filter(x=>!spellState(x,'잊힌 존재')&&!(skill.element&&spellState(x,'그림자 장막'))&&spellState(actor,'실재의 착각')?.source!==x.id);
+   if(filtered.length)list=filtered;
+  }
   if (skill===MAGIC.telekinesis && actor.side==='enemy') return list.find(target=>target.position==='back') || actor;
   if (!list.length) return actor;
   if (actor.side === "ally") {
     const id = side===actor.side ? battle.allyTargetId : battle.targetId;
     return list.find(x => x.id === id) || list[0];
   }
+  const influenced=spellAIChoice(actor,list,skill);if(influenced)return influenced;
   if (skill.action === "heal") return [...list].sort((a, b) => a.current.hp / effective(a).hp - b.current.hp / effective(b).hp)[0];
   return skill.target === "self" ? actor : weightedTarget(list);
 }
@@ -495,28 +525,50 @@ function attackStats(actor, kind, weapon) {
   return stats;
 }
 function dodgeChance(actor, target, skill, part, stats) {
+  if(spellState(actor,'해류 감응')&&hasStatus(target,'wet'))return null;
   if (skill.sureHit || devFlag('alwaysHit') && devPartyActor(actor) || hasStatus(target,'bound') || customStatusFlag(target,'disableDodge')) return null;
   const profile=CONTENT_DATA.settings.combatTargeting;
   const base=profile.baseDodge+partMobility(target,part)*profile.mobilityDodge;
-  let dodge=base+(effective(target).agi-stats.agi)*.01-runeAccuracy(actor)
+  let dodge=base+(effective(target).agi-stats.agi)*.01-(hasStatus(actor,"magicFocus")?.15:0)+(hasStatus(target,"magicEvasion")?.15:0)
     +(target.player && traitOn('quickReflex')?.05:0)-(actor.player && traitOn('quickReflex')?.05:0)
     -(actor.player && traitOn('combatRoutine')?(rememberedAttacks(actor,target)>=20?-.20:.08):0);
   if (drugActive(target,'sensitron')) dodge+=.25*drugPotency(target,'sensitron');
   if (drugActive(actor,'sensitron')) dodge-=.25*drugPotency(actor,'sensitron');
+  const history=battle?.spellLedger?.[actor.id];
+  if(history){dodge+=history.missBonus||0;if(history.accuracyCurse>battle.round)dodge+=.1;if(history.omen===battle.spellSerial)dodge+=.15;}
+  if(spellState(actor,'감각 교란'))dodge+=.1;
+  if(skill.name==='광탄'&&spellState(target,'그림자 장막'))dodge-=.15;
+  if(spellState(actor,'밝은 시야'))dodge-=.2;
+  if(spellState(actor,'빛의 기록')&&battle.spellLedger[actor.id].lastAttacker===target.id)dodge-=.25;
+  if(spellState(actor,'절망의 군세'))dodge+=Math.min(.32,spellDead(actor.side).length*.08);
+  if(spellState(target,'잔광 추적'))dodge-=battle.spellLedger[target.id].trace||0;
+  if(battle?.darkness>battle?.round&&!spellState(actor,'암시야'))dodge+=spellState(actor,'조명')?.1:.2;
+  if(spellState(actor,'청광'))dodge=base+(dodge-base)*.5;
+  if(spellState(actor,'질풍 보행')&&history?.moved===battle.round)dodge=Math.min(base,dodge);
+  if(skill.name==='번개 화살'&&actor.ap>target.ap)dodge-=.2;
+  if(spellState(target,'비행')&&!spellState(target,'비행').count&&skill.area==='single'&&skillAttackRange(actor,skill)==='melee')dodge+=.5;
+  if(spellState(target,'돌갑옷'))dodge-=.1;
+  if(spellState(target,'석화 피부'))dodge-=.2;
+  if(spellState(actor,'연마')&&!skill.element)dodge-=.1;
+  if(spellState(target,'안개 장막')&&spellRow(target)==='back'&&skill.area==='single'&&skillAttackRange(actor,skill)==='ranged')dodge+=.25;
   dodge=clamp(dodge-evolutionTrackingBonus(actor,target,skill)+(skill.accuracyPenalty||0)+phoenixTailPenalty(actor)-phoenixTailPenalty(target),0,.95);
   if (drugActive(target,'overdron')) dodge=clamp(dodge*(1+2*drugPotency(target,'overdron')),0,.9);
   if (drugActive(actor,'overdron')) dodge=1-Math.min(1,(1-dodge)*(1+2*drugPotency(actor,'overdron')));
   return currentEvent==='mineBattle' && player.mine ? 1-.7*(1-dodge*.7) : dodge;
 }
 function attackDamageInputs(actor, target, kind, skill, part, stats, weapon, torsoHpLoss=0) {
-  const baseDamage=kind==='art' ? weaponAttackPower(actor,skill,weapon) : skill.damage+stats.magicPower*2+(skill.maxMpScale ? effective(target).mp*skill.maxMpScale : 0);
-  const ignore=kind==='art' ? Math.max(weapon?.armorIgnore || 0,skill.armorIgnore || 0) : skill.armorIgnore || 0;
-  const localDefense=partDefense(target,part)*(1-Math.min(1,ignore));
+  const schoolFactor=skill.name==='천공 절단'?1+Math.min(10,battle?.spellLedger?.[target.id]?.moves||0)*.15:
+   skill.name==='백열종언'?1+Math.min(8,battle?.spellLedger?.[actor.id]?.flames.length||0)*.25:1;
+  const baseDamage=kind==='art' ? weaponAttackPower(actor,skill,weapon) : schoolFactor*((skill.damage+stats.magicPower*(skill.powerScale??2)*(spellState(actor,'마력 감쇄')?.8:1)+magicDamageBonus(actor,target,skill))*(skill.hitScale??1))+(skill.maxMpScale ? effective(target).mp*skill.maxMpScale : 0);
+  const ignore=kind==='art' ? Math.max(weapon?.armorIgnore || 0,skill.armorIgnore || 0) : skill.wetPierce&&hasStatus(target,'wet') ? .25 : skill.armorIgnore || 0;
+  const localDefense=Math.max(0,partDefense(target,part)*(1-Math.min(1,ignore)*(spellState(target,'강철 피부')?.5:1))-(skill.element==='earth'?battle?.spellLedger?.[target.id]?.defGap||0:0));
   const guardReduction=target.guarding && !skill.ignoreGuard ? baseDamage*(kind==='art' ? target.guardProfile?.block ?? .1 : target.guardProfile?.magicBlock ?? 0) : 0;
-  const multiplier=(neutralSpell(skill) ? 1 : skill.element ? actorResistance(target,skill.element) : actorPhysicalResistance(target))*techniqueDamageMultiplier(actor,target,skill);
+  const multiplier=(skill.name==='백염'?1:neutralSpell(skill) ? 1 : skill.element ? actorResistance(target,skill.element) : actorPhysicalResistance(target))*techniqueDamageMultiplier(actor,target,skill)*magicWardMultiplier(target,skill.element);
   const phasePower=multiplier===0 ? 1 : extremeAttackMultiplier(actor,kind,skill,torsoHpLoss);
   const stylePower=actor.arenaStyle==='heavy' ? 1.2 : actor.arenaStyle==='swift' ? .8 : 1;
-  return {baseDamage,localDefense,guardReduction,multiplier,phasePower,stylePower};
+  const resist=skill.element==='flame'&&spellState(target,'가열')?.25:0;
+  const shock=skill.name==='열충격'?['burning','magicCold','frozen'].filter(key=>hasStatus(target,key)).length:0;
+  return {baseDamage:baseDamage*spellSpiritPower(actor,target,skill)*spellStonePower(actor,target,skill)*(shock>=2?1+shock*.6:1),localDefense,guardReduction:skill.name==='열선'?0:guardReduction,multiplier:multiplier+resist,phasePower,stylePower};
 }
 function calculatedAttackDamage({baseDamage,localDefense,guardReduction,multiplier,phasePower,stylePower}, critical=false) {
   return multiplier===0 ? 0 : Math.max(1,Math.floor((baseDamage-(localDefense+guardReduction))*multiplier*phasePower*stylePower*(critical?1.5:1)));
@@ -544,8 +596,12 @@ function attackPreview(actor,target,kind,skill,part) {
 function doAction(a,target,kind,id,committedPart=null,release=false){return damageWithCause({kind:'attack',attacker:actorName(a),skill:(kind==='magic'?MAGIC:ARTS)[id]?.name||id},()=>performCombatAction(a,target,kind,id,committedPart,release));}
 function performCombatAction(a, target, kind, id, committedPart=null, release=false) {
   let skill = (kind === "magic" ? MAGIC : ARTS)[id];
+  const shock=kind==='art'&&skill?.action==='attack'&&spellState(a,'신경 교란');
+  if(kind==='magic'&&spellState(a,'침묵의 각인')&&spellLedger(a).lastSpell===id)return false;
+  if(skill?.schoolMagic&&skill.cost!==spellCost(a,skill))skill={...skill,cost:spellCost(a,skill)};
   if (kind==='magic' && ['towerStop','towerCurse'].includes(id) && a.current.mp<skill?.cost) return false;
-  if (!skill || !strangeCreatureSkillAllowed(a,skill) || !release && !(devFlag('freeAP')&&devPartyActor(a)) && a.ap<artAPCost(skill) || !weaponSkillReady(a,skill) || !weaponAllowed(a,skill) || (!(devFlag('freeSkills') && devPartyActor(a)) && !canFundSkill(a, kind, skill.cost)) || (committedPart ? !(target?.body?.parts[committedPart]?.hp>0) : !hasAttackTarget(a, skill)) || !attackReachable(a, target || pickedTarget(a, skill), skill)) return false;
+  if (!skill || !strangeCreatureSkillAllowed(a,skill) || !release && !(devFlag('freeAP')&&devPartyActor(a)) && a.ap<spellActionCost(a,skill,kind) || !weaponSkillReady(a,skill) || !weaponAllowed(a,skill) || (!(devFlag('freeSkills') && devPartyActor(a)) && !shock && !canFundSkill(a, kind, kind==='art'?spellStaminaCost(a,skill):skill.cost)) || (committedPart ? !(target?.body?.parts[committedPart]?.hp>0) : !hasAttackTarget(a, skill)) || !attackReachable(a, target || pickedTarget(a, skill), skill)) return false;
+  if(kind==='magic'&&!spellPrerequisite(a,target,skill)){log(skill.name+' / 시전 조건 미충족');return false;}
   if (a.player && kind==='magic' && player.magicSealed) return false;
   if (a.player && kind==='magic' && traitOn('manaSurge')) {
     if (player.surgeDay===timeInfo().day) {
@@ -560,16 +616,27 @@ function performCombatAction(a, target, kind, id, committedPart=null, release=fa
       log("마나 폭주 / 다음 주문이 회로를 파괴합니다.");
     }
   }
+  if(shock){
+    shock.left=0;
+    if(!(devFlag('freeSkills')&&devPartyActor(a))&&!canFundSkill(a,kind,spellStaminaCost(a,skill))){
+      const caster=spellActor(shock.source),bonus=caster?spellLedger(caster).shockBonus||0:0;
+      if(caster)spellLedger(caster).shockBonus=0;
+      if(!release&&!(devFlag('freeAP')&&devPartyActor(a)))a.ap-=spellActionCost(a,skill,kind);
+      actionNotice(a,'신경 교란 / SP 부족으로 공격 취소');
+      spellTargetStatus(a,'stun',1,1,caster,{paralysis:true,resistanceBonus:bonus+(spellLedger(a).shockWeak ? .2 : 0)});
+      return true;
+    }
+  }
   actionNotice(a,skill.name);
   const usedWeapon=kind==='art' ? weaponForSkill(a,skill) : null;
   if(!a.mirrorDefense && usedWeapon?.weaponCategory==='throwing' && skill.action==='attack')consumeThrown(a,usedWeapon,skill);
-  if (!release && !(devFlag('freeAP') && devPartyActor(a))) a.ap -= artAPCost(skill);
+  if (!release && !(devFlag('freeAP') && devPartyActor(a))) a.ap -= spellActionCost(a,skill,kind);
   const focused=skill.action==='attack'&&hasStatus(a,'weaponFocus');
   if(focused){skill={...skill,sureHit:true};a.statuses=a.statuses.filter(s=>s.id!=='weaponFocus');}
   let landed=false;const affectedOnce=new Set();
   a.guarding = false;
   a.guardProfile = null;
-  if (!(devFlag('freeSkills') && devPartyActor(a))) payExtremeSkill(a, kind, skill.cost);
+  if (!(devFlag('freeSkills') && devPartyActor(a))) payExtremeSkill(a, kind, kind==='art'?spellStaminaCost(a,skill):skill.cost);
   if(creatureCombatAction(a,target,skill))return true;
   if (kind==='magic' && resolveGalionCombatSpell(id,a,target)) return true;
   if (kind==='magic' && ['towerStop','towerCurse'].includes(id)) {applyTowerSpell(a,id);return true;}
@@ -593,17 +660,50 @@ function performCombatAction(a, target, kind, id, committedPart=null, release=fa
     const key=attackMemoryKey(actual);
     player.attackMemory[key]=(player.attackMemory[key]||0)+1;
   }
+  skill=spellSkyAction(a,skill,kind);
+  if(kind==='art'&&skill.action==='attack'&&spellLedger(a).skipAttack){spellLedger(a).skipAttack=false;log('마비 전격 / 공격 취소');return true;}
+  battle.spellSerial=(battle.spellSerial||0)+1;
+  skill=spellFateAction(a,actual,skill,kind);
+  actual=spellPreAction(a,actual,skill,kind);
+  const visual=spellState(a,'시각 왜곡');
+  if(visual&&skill.area==='row'&&skill.action==='attack'&&spellRedirectAllowed(a)){
+   visual.left=0;actual=living(actual.side).find(x=>spellRow(x)!==spellRow(actual))||actual;
+  }
+  spellSpiritAction(a,actual,skill,kind,id);
+  if(kind==='art'&&skill.action==='attack')spellLedger(a).lastWeapon=weaponAttackPower(a,skill,usedWeapon);
+  actual=spellStoneAction(a,actual,skill,kind);
+  skill=spellHeatAction(a,skill,id,kind);
+  if(!spellAlive(a))return true;
+  spellRecordCast(a,actual,id,kind,skill);
+  if(kind==='magic'&&spellResolve(a,actual,id,skill))return true;
+  const ice=spellState(a,'동결');
+  if(ice){ice.left=0;if(kind==='art'){if(!spellBoss(a)){log('동결 / 무기술 취소');return true;}skill={...skill,frozenPenalty:true};}}
+  if(skill.name==='빙하 붕괴'){
+   const key=actual.side+spellRow(actual);
+   skill={...skill,hitScale:skill.hitScale*(1+Math.min(10,battle.iceBreaks?.[key]||0)*.15)};
+   if(battle.iceBreaks)battle.iceBreaks[key]=0;
+  }
+  if(skill.name==='화룡의 숨결'){
+   const front=living(actual.side).find(inFrontLine);
+   if(front)actual=front;else skill={...skill,hitScale:skill.hitScale*.6};
+  }
+  if(skill.name==='불꽃비'){actual=living(actual.side).find(x=>spellRow(x)==='back');if(!actual)return true;}
+  if(spellLedger(a).limitedUntil>=battle.round&&skill.hits>2)skill={...skill,hits:2};
+  const frost=kind==='art'&&skill.hits>1&&spellState(a,'서리');
+  if(frost)frost.left=0;
   const affected = skill.area === 'all' ? living(actual.side).filter(t => attackReachable(a, t, skill)) : skill.area === 'row' ? living(actual.side).filter(t => t.position === actual.position && attackReachable(a, t, skill)) : [actual];
   for (const victim of affected) {
     actual = victim;
-    let damageDealt = 0;
+    let damageDealt = 0,hitsLanded=0;
     combatFlash(a, actual);
     if (skill.action === "attack" && !skill.sureHit && !(devFlag('alwaysHit') && devPartyActor(a)) && Math.random() < flagValue(a, "autoMiss", 0)) {
       log(`${actorName(a)}: 조준 실수로 공격 전체 빗나감`);
       return;
     }
     const s=attackStats(a,kind,usedWeapon);
+    if(skill.action==='attack'&&kind==='magic'&&spellState(a,'집중'))spellState(a,'집중').left=0;
     if (skill.action === "guard") {
+      if(spellLedger(a).guardTax)spellLedger(a).guardTax=false;
       actual.guarding = true;
       actual.guardProfile = {...(skill.guardProfile || {block:.1,parry:.05,counter:0})};
       actual.guardWeaponId=usedWeapon ? goodId(usedWeapon) : null;
@@ -633,20 +733,34 @@ function performCombatAction(a, target, kind, id, committedPart=null, release=fa
       const mana=bread ? ` / MP +${(skill.manaRestore||0)}` : '';
       const manaRestored=bread ? ` / MP +${actual.current.mp-mpBefore}` : '';
       log(`${actorName(a)} / ${skill.name} / 회복량 ${breath ? amount : skill.damage}${bread || breath ? '' : ' + 지혜 '+s.wis}${mana} -> ${actorName(actual)} HP +${actual.current.hp-hpBefore}${manaRestored}`);
-      return;
+      if(skill.area==="all")continue;return;
     }
     if (skill.action === "buff") {
+      if(skill.overhaulEffect)magicCombatEffect(a,actual,skill);
       for (const st of skill.statuses || []) addStatus(actual, st, a);
       finishTechnique(a,skill);
       continue;
     }
     for (let hit = 0; hit < skill.hits && actual.current.hp > 0; hit++) {
+      if(skill.name==='불꽃 폭주'){
+       if(hit&&Math.random()<.3)break;
+       a.current.sp=Math.max(0,a.current.sp-Math.ceil(effective(a).sp*.03));
+      }
       const available = Object.entries(actual.body?.parts || {}).filter(([part,p]) => p.hp > 0 && (!skill.targetParts || skill.targetParts.includes(part))).map(([part]) => part);
       if (skill.targetParts && !available.length) break;
-      const preferred = a.side === "ally" && (committedPart || battle.bodyTargets?.[actual.id] || battle.bodyTargets?.[target?.id]);
+      const preferred = !spellState(a,'맹목')&&a.side === "ally" && (committedPart || battle.bodyTargets?.[actual.id] || battle.bodyTargets?.[target?.id]);
       const initial=preferred&&available.includes(preferred)?preferred:weightedBodyPart(actual,available);
-      const part=resolveAttackPart(a,actual,skill,initial,s,available);
-      if(!part)continue;
+      const part=resolveAttackPart(a,actual,frost&&hit?{...skill,accuracyPenalty:(skill.accuracyPenalty||0)+.15}:skill,initial,s,available);
+      if(spellState(actual,'비행')&&skill.area==='single'&&skillAttackRange(a,skill)==='melee')spellState(actual,'비행').count=1;
+      const warp=spellState(actual,'공간 왜곡');
+      if(part&&warp&&skill.area==='single'&&skillAttackRange(a,skill)==='ranged'){
+       warp.left=0;
+       if(Math.random()<Math.min(.95,(dodgeChance(a,actual,skill,part,s)||0)+.2))continue;
+      }
+      if(!part){
+       if(skill.name==='화염 채찍'&&hit===0)skill={...skill,hits:2,hitScale:.4};
+       continue;
+      }
       const weapon=usedWeapon;
       if (kind === 'art' && skillAttackRange(a,skill) === 'melee' && !skill.ignoreGuard && actual.guarding && Math.random() < (actual.guardProfile?.parry || 0)) {
         const counter = (actual.guardProfile?.counter||0)+Math.floor((actual.guardProfile?.counterScale||0)*effective(actual).dex);
@@ -664,10 +778,61 @@ function performCombatAction(a, target, kind, id, committedPart=null, release=fa
         continue;
       }
       const inputs=attackDamageInputs(a,actual,kind,skill,part,s,weapon);
-      const crit=inputs.multiplier>0 && Math.random()<actionCrit(a,actual,s);
-      const damage=towerAdjustedDamage(a,actual,skill,part,calculatedAttackDamage(inputs,crit)*(skill.manaBurst?10:1));
+      inputs.phasePower*=spellLedger(a).actionFactor||1;
+      if(skill.blend)inputs.multiplier=(inputs.multiplier+actorResistance(actual,skill.blend))*.5;
+      if(kind==='art'&&spellState(a,'무장 해제')?.fixed)inputs.phasePower*=.8;
+      if(skill.frozenPenalty)inputs.phasePower*=.7;
+      if(skill.name==='천공 절단')spellLedger(actual).moves=0;
+      if(skill.name==='백열종언')spellLedger(a).flames=[];
+      if(['water','ice'].includes(skill.element))spellLedger(actual).waterHit=battle.round;
+      const crit=!(spellState(a,'연기 생성')&&skill.area==='single')&&inputs.multiplier>0 && spellCritical(a,actual,skill,actionCrit(a,actual,s)+(skill.critStep||0)*hit+(skill.name==='얼음 창'&&hasStatus(actual,'frozen')?.3:0));
+      if(spellState(a,'고통 초월')&&kind==='art')inputs.baseDamage+=Math.max(0,((a.player?player.stats:a.stats).str-effective(a).str)*.8);
+      if(!crit&&battle.reverseArmor>battle.round)inputs.localDefense=Math.max(0,inputs.localDefense-partDefense(actual,part)*.15);
+      let damage=towerAdjustedDamage(a,actual,skill,part,calculatedAttackDamage(inputs,crit)*(skill.manaBurst?10:1));
+      if(skill.name==='수압포'&&spellLedger(actual).lastShield)spellLedger(actual).shield=Math.floor((spellLedger(actual).shield||0)/2);
+      if(!hit&&skill.heatBonus)damage+=skill.heatBonus;
+      if(skill.element==='earth')spellLedger(actual).defGap=0;
+      if(skill.element==='thunder'&&spellState(actual,'강철 피부'))damage=Math.floor(damage*1.15);
+      if(skill.hits>1&&spellState(a,'모래폭풍')&&inputs.baseDamage<=inputs.localDefense+inputs.guardReduction)damage=0;
+      if(skill.extraNerve&&hit===skill.hits-1)damage=spellState(actual,'공간 확장')&&skill.area!=='single'?0:Math.floor(damage*.5);
+      if(skill.name==='질풍 연격'&&hit===3&&hitsLanded===3)damage*=2;
+      const charge=spellState(a,'전하 축적');
+      if(skill.element==='thunder'&&skill.hits===1&&charge?.count){
+       if(crit)damage=Math.floor(damage*(1+charge.count*.2));charge.count=0;spellLedger(a).chargeUsed=battle.round;
+      }
+      damage=spellExtraProtection(a,actual,skill,kind,hit,damage);
+      damage=spellFateDamage(a,actual,skill,hit,damage,crit);
+      if(skill.element==='poison'&&spellState(actual,'백독불침'))damage=0;
+      damage=spellSpiritDamage(a,actual,skill,kind,damage,crit);
+      damage=spellSkyDamage(a,actual,skill,kind,damage,crit);
+      damage=spellStoneDefense(a,actual,skill,kind,damage,crit);
+      damage=spellDamageTaken(a,actual,skill,kind,hit,damage);
+      const veil=spellState(actual,'수막'),clone=spellState(actual,'환영 분신');
+      if(veil&&damage&&['fire','flame'].includes(skill.element)){
+       veil.left=0;spellLedger(actual).blocked+=Math.floor(damage/2);damage=Math.ceil(damage/2);
+       spellTargetStatus(actual,'wet',1,1,a);
+      }
+      if(clone&&skill.area==='all'&&skill.name!=='광검'&&!spellState(actual,'진실의 광역')){
+       const blocked=Math.max(0,Math.min(Math.floor(damage*.3),Math.floor(effective(actual).hp*.2)-clone.count));
+       clone.count+=blocked;damage-=blocked;spellLedger(actual).blocked+=blocked;
+      }
+      if(skill.name==='만물의 부식')damage+=Math.floor(Math.min(spellLedger(actual).blocked*.25,effective(actual).hp*.2));
       const dealt=damageWithCause({kind:'attack',attacker:actorName(a),skill:skill.name},()=>damagePart(actual,part,damage,false,severingAttack(kind,skill,weapon))) || 0;
       damageDealt += dealt;
+      if(dealt){
+       const targetLog=spellLedger(actual);
+       targetLog.trace=0;targetLog.lastAttacker=a.id;targetLog.lastElement=skill.element;targetLog.lastName=skill.name;
+       const blessedWeapon=spellState(a,'축복받은 무장');
+       if(kind==='art'&&blessedWeapon&&blessedWeapon.last!==battle.round){
+        const bad=spellBuffs(a,true).filter(x=>x.sourceId===actual.id);
+        if(bad.length){a.statuses.splice(a.statuses.indexOf(pick(bad)),1);blessedWeapon.last=battle.round;}
+       }
+       if(!spellAlive(actual)&&spellState(a,'영혼 수확')){spellMind(a,.1);spellLedger(a).harvest=Math.min(3,(spellLedger(a).harvest||0)+1);}
+      }
+      if(dealt){
+       hitsLanded++;
+       if(['water','ice'].includes(skill.element))for(const q of battle.spellQueue||[])if(q.name==='열핵 폭발'&&q.source===actual.id)q.left=0;
+      }
       if (dealt && a.side==='enemy' && drugActive(actual,'sensitron') && !drugImmunity(actual,'pain')) addSensitronPain(actual,part);
       if (a.player && kind==='art' && dealt>0 && traitOn('overflow') && s.str>=s.hp*2) {
         const hand=usedWeapon?.slots.includes('leftHand')?'leftHand':'rightHand';
@@ -689,7 +854,7 @@ function performCombatAction(a, target, kind, id, committedPart=null, release=fa
       if (crit) log(actorName(a)+" / 치명타!");
       if (a.arenaStyle==='debuff' && damage>0 && hit===0) addStatus(actual,{id:'stat',key:'dex',amount:-2,turns:2,chance:.45});
       if(damage>0)landed=true;
-      for (const st of [...(skill.statuses || []), ...(weapon?.innateStatuses || [])]) addStatus(actual, {
+      for (const st of (skill.extraNerve&&hit===skill.hits-1?[]:[...(skill.statuses || []), ...spellWeaponEffects(a,weapon)])) addStatus(actual, {
         ...st,
         ...(skill.targetParts && st.id==='bleeding' ? {limbOnly:true} : {}),
         sourceName: a.side==='enemy' ? actorName(a) : undefined,
@@ -710,7 +875,8 @@ function performCombatAction(a, target, kind, id, committedPart=null, release=fa
       healBody(a,Math.ceil(damageDealt*.25));
       if (a.current.hp>hpBefore) log(actorName(a)+" / 몽크 호흡으로 HP +"+(a.current.hp-hpBefore));
     }
-    if(landed&&!affectedOnce.has(actual.id)){hitTechniqueEffects(a,actual,skill);runeHitEffects(a,actual,usedWeapon,damageDealt);affectedOnce.add(actual.id);}
+    spellAfterAttack(a,actual,kind,damageDealt,skill);
+    if(landed&&!affectedOnce.has(actual.id)){hitTechniqueEffects(a,actual,skill);healFromAttack(a,usedWeapon,damageDealt);if(skill.overhaulEffect&&damageDealt>0&&!spellOnHit(a,actual,skill,damageDealt,hitsLanded))magicCombatEffect(a,actual,skill,damageDealt);if(!spellState(actual,"신경 정지")&&skill.name!=="폭압"&&hasStatus(actual,"magicReflect")&&damageDealt>0)damagePart(a,"torso",Math.floor(damageDealt*.15));affectedOnce.add(actual.id);}
   }
   if (landed && skill.researchSelfHeal) {
     const hpBefore=a.current.hp;
@@ -722,6 +888,35 @@ function performCombatAction(a, target, kind, id, committedPart=null, release=fa
     const dealt=recoil ? damageWithCause({kind:'recoil',skill:skill.name},()=>damagePart(a,'torso',recoil,true)) || 0 : 0;
     log(actorName(a)+" / 몸통박치기 반동 "+dealt+' 피해');
   }
+  if(skill.action==='attack')for(const name of ['섬광','밝은 시야','맹목'])if(spellState(a,name))spellState(a,name).left=0;
+  if(kind==='art'&&skill.action==='attack'){
+   for(const name of ['연마','모래 뿌리기'])if(spellState(a,name))spellState(a,name).left=0;
+   if(!landed&&skillAttackRange(a,skill)==='melee'){
+    const army=battle.spellQueue?.find(q=>q.name==='암석 군단'&&q.side===a.side&&q.left&&q.last!==battle.round&&q.count<3);
+    const targets=living(actual.side).filter(inFrontLine);
+    if(army&&targets.length){army.count++;army.last=battle.round;spellHarm(a,pick(targets),MAGIC[army.id],army.power);}
+   }
+  }
+  if(kind==='art'&&skill.action==='attack'){
+   const follow=spellState(a,'속행');
+   if(follow&&spellExtraAction(a)){follow.left=0;a.ap=Math.min(actorAPMax(a),a.ap+100);spellLedger(a).apLoss=.5;}
+   const swirl=spellState(a,'선회풍');
+   if(!landed&&swirl&&spellCanFollow(a,actual)&&swirl.last!==battle.round&&skillAttackRange(a,skill)==='ranged'&&!spellState(a,'신경 정지')){
+    const pool=spellGroup(actual);if(pool.length){swirl.last=battle.round;spellHarm(a,pick(pool),MAGIC[swirl.id],weaponAttackPower(a,skill,usedWeapon)*.5,true);}
+   }
+   const dance=battle.spellQueue?.find(q=>q.name==='폭풍 군무'&&q.side===a.side&&q.left);
+   if(dance){
+    dance.sequence??=[];
+    if(!landed||dance.sequence.includes(actual.id))dance.sequence=[];
+    if(landed) dance.sequence.push(actual.id);
+    if(dance.sequence.length===3){dance.sequence=[];if(spellCanFollow(a,actual))spellHarm(a,actual,MAGIC[dance.id],dance.power);}
+   }
+  }
+  const refund=spellState(a,'수류 조작');
+  if(!landed&&kind==='art'&&refund&&refund.last!==battle.round){refund.last=battle.round;a.current.sp=Math.min(effective(a).sp,a.current.sp+Math.floor(skill.cost/2));}
+  if(kind==='art'&&!landed&&usedWeapon&&spellState(a,'철쇄'))spellLedger(a).chainPenalty=true;
+  if(skill.element==='water'&&skill.area==='single'&&spellState(a,'물길 개척'))spellState(a,'물길 개척').left=0;
+  spellFateEnd(a,actual,skill,kind,landed);
   finishTechnique(a,skill,landed);
 }
 function mindControl(a) {
@@ -798,7 +993,7 @@ function advanceBattleTick(state = battle) {
     }
   }
   if (resolveDueMagic(state)) {render();pumpBattle();return;}
-  const ready = state.actors.filter(a => a.current.hp > 0 && !towerFrozen(a) && a.ap >= 100 && a.waitedRound !== state.round).sort((a, b) => b.ap - a.ap);
+  const ready = state.actors.filter(a => a.current.hp > 0 && !towerFrozen(a) && a.ap >= 100 && a.waitedRound !== state.round).sort((a, b) => spellPriority(b)-spellPriority(a));
   if (!ready.length) {
     finishRound();
     render();
@@ -869,7 +1064,8 @@ function advanceBattleTick(state = battle) {
     id
   }))].filter(x => {
     const skill = (x.kind === 'magic' ? MAGIC : ARTS)[x.id];
-    return (skill.action!=='attack' || living('ally').some(target=>attackReachable(a,target,skill))) && (!skill.needsWound || living(a.side).some(target=>Object.values(target.body.parts).some(p=>p.hp>0 && p.hp<p.max))) && (!skill.partnerHeal || living(a.side).some(target=>target!==a && target.templateId===a.templateId && target.current.hp<effective(target).hp)) && usable(a, x.kind, x.id) && weaponSkillReady(a, skill) && a.ap >= artAPCost(skill) && canPrepareCast(a, skill,x.kind);
+    if(x.kind==='magic'&&skill.schoolMagic&&!living(skill.target==='enemy'?'ally':a.side).some(t=>spellPrerequisite(a,t,skill)))return false;
+    return (skill.action!=='attack' || living('ally').some(target=>attackReachable(a,target,skill))) && (!skill.needsWound || living(a.side).some(target=>Object.values(target.body.parts).some(p=>p.hp>0 && p.hp<p.max))) && (!skill.partnerHeal || living(a.side).some(target=>target!==a && target.templateId===a.templateId && target.current.hp<effective(target).hp)) && usable(a, x.kind, x.id) && weaponSkillReady(a, skill) && a.ap >= spellActionCost(a,skill,x.kind) && canPrepareCast(a, skill,x.kind);
   });
   if (a.position==='back' && !options.some(x=>(x.kind==='magic'?MAGIC:ARTS)[x.id].action==='attack') &&
       (activeSkills(a,'art').some(id=>ARTS[id]?.action==='attack' && skillAttackRange(a,ARTS[id])==='melee') ||
@@ -881,10 +1077,11 @@ function advanceBattleTick(state = battle) {
   }
   if (options.length) {
     const combo=a.templateId==='bloatWorm' && options.find(option=>option.id===(effective(a).def>=ARTS.monster_bodySlam.recoil?'monster_bodySlam':'monster_inflate'));
-    const x = combo || options[Math.floor(Math.random() * options.length)],
+    const x = combo || spellAIPreference(a,options) || options[Math.floor(Math.random() * options.length)],
       skill = (x.kind === 'magic' ? MAGIC : ARTS)[x.id];
-    if(castDelay(skill,x.kind,a)) startSpellCast(a,pickedTarget(a,skill),x.kind,x.id);
-    else doAction(a, pickedTarget(a, skill), x.kind, x.id);
+    let chosen=pickedTarget(a,skill);
+    if(skill.schoolMagic&&!spellPrerequisite(a,chosen,skill))chosen=living(chosen.side).find(t=>spellPrerequisite(a,t,skill));
+    if(!chosen||(castDelay(skill,x.kind,a)?startSpellCast(a,chosen,x.kind,x.id):doAction(a,chosen,x.kind,x.id))===false)a.waitedRound=state.round;
   } else {
     a.waitedRound = state.round;
     log(a.name + " 대기 / 행동력 보존");
@@ -907,6 +1104,7 @@ function playerAction(kind, id) {
     if (!attackReachable(a,pickedTarget(a,skill),skill)) return notify("현재 전열 / 후열 배치에서는 이 공격이 닿지 않습니다.");
     if (!hasAttackTarget(a, skill)) return notify('부위 미선택.');
     const target=pickedTarget(a,skill);
+    if(!spellPrerequisite(a,target,skill))return notify('마법 발동 조건이 충족되지 않았습니다.');
     if (castDelay(skill,kind,a)) {
       if (!startSpellCast(a,target,kind,id)) return notify('영창에 필요한 신체 부위를 사용할 수 없습니다.');
     } else doAction(a,target,kind,id);
@@ -999,7 +1197,7 @@ function resolveAttackPart(actor,target,skill,initial,stats,available){
  const visited=new Set();let part=initial;
  while(part){
   visited.add(part);
-  const dodge=dodgeChance(actor,target,skill,part,stats),roll=dodge===null?1:Math.random();
+  const dodge=dodgeChance(actor,target,skill,part,stats),roll=spellDodgeRoll(actor,target,skill,part,stats,dodge);
   if(roll<dodge){log(actorName(actor)+" / 회피 판정 "+battleNumber(roll*100)+'% < '+battleNumber(dodge*100)+"% -> "+actorName(target)+' '+BODY_PARTS[part]+' 회피');return null;}
   const stray=strayHitChance(actor,target,skill,part);
   if(!stray||Math.random()>=stray)return part;

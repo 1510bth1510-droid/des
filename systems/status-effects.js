@@ -40,7 +40,7 @@ function changeStatusResources(actor, changes = {}, stacks = 1) {
   for (const [key, amount] of Object.entries(changes)) {
     if (key === 'hp') {
       if (amount < 0) damagePart(actor, 'torso', -amount * stacks);else if (amount > 0) healBody(actor, amount * stacks);
-    } else if (['sp', 'mp'].includes(key)) actor.current[key] = clamp(actor.current[key] + (key==='sp' ? staminaDrugGain(actor,amount*stacks) : amount*stacks), 0, stats[key]);
+    } else if (['sp', 'mp'].includes(key)) actor.current[key] = clamp(actor.current[key] + spellResourceDelta(actor,key,key==='sp' ? staminaDrugGain(actor,amount*stacks) : amount*stacks), 0, stats[key]);
   }
 }
 function tickCustomBattleStatuses(actor) {

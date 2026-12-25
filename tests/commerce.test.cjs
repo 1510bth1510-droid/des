@@ -3,7 +3,7 @@ const start='draft=newTestDraft();commitCharacter();showGame();currentEvent="cam
 
 create().run(start+`
   player.traits.push('sociable');player.stats.cha=15;testSetMoney(1000);
-  arrive('shop_general');assert(canBargain());const item=GOODS.food_bread;
+  arrive('shop_general');assert(canBargain());const item=GOODS.weapon_longsword;
   const price=shopPurchasePrice(item);bargainShop();assert(shopPurchasePrice(item)<price);
   const discounted=shopPurchasePrice(item);bargainShop();assert.equal(shopPurchasePrice(item),discounted);
   loadGameSave(JSON.stringify(createGameSave()));assert(encounterShop.bargained);

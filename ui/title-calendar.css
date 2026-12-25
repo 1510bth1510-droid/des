@@ -35,8 +35,16 @@ body #title-background-picker button {
  padding:12px 24px;
  min-height:48px;
 }
-body #title-screen .menu {width:min(512px,calc(100vw - 32px));gap:8px;margin-inline:auto;}
-body #title-screen .menu button {width:100%;min-height:72px;}
+body #title-screen .menu {
+ display:grid;
+ grid-template-columns:minmax(0,1fr);
+ justify-items:center;
+ gap:8px;
+ width:min(512px,calc(100vw - 32px));
+ margin-inline:auto;
+}
+body #title-screen .menu button {width:100%;min-height:72px;margin:0;}
+body #title-screen .menu button:hover:enabled {transform:none;}
 body #title-screen .menu button:disabled {opacity:.55 !important;}
 body #title-screen .menu button:hover:enabled,
 body #title-background-switch:hover,
@@ -51,12 +59,12 @@ body #title-screen .menu button,body #title-background-switch,body #title-backgr
 /* Keep menu labels on one line, with room for both original endcaps. */
 body #title-screen .menu button {
  white-space:nowrap!important;overflow-wrap:normal!important;word-break:keep-all!important;
- font-size:clamp(14px,1.1vw,18px)!important;letter-spacing:0!important;text-align:center;
+ font-size:clamp(15px,calc(8vw - 18px),26px)!important;letter-spacing:0!important;text-align:center;
 }
 
 /* Center flex-based primary buttons as well as ordinary text buttons. */
 body #title-screen {align-items:center!important;text-align:center!important;}
 body #title-screen :is(h1,.subtitle,.intro,.eyebrow,.edition,.menu-note) {text-align:center!important;}
-body #title-screen .menu button {
+body #title-screen .menu button:not([hidden]) {
  display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;
 }

@@ -106,7 +106,7 @@ function goalMet(goal) {
 }
 // 저항은 받는 속성 피해 배율입니다. 0은 면역이며 여러 출처는 곱합니다.
 function actorResistance(actor, element) {
-  const sources = equippedItems(actor).map(id=>GOODS[id].resist||{});
+  const sources = [];
   if (actor.player) {
     sources.push(CONTENT_DATA.settings.playerResist || {}, player.resist || {}, raceInfo(player.appearance.races?.length ? player.appearance : newDraft()).resist, GOALS[player.goal]?.resist || {}, ...player.sideGoals.map(id => SIDE_GOALS[id]?.resist || {}));
   } else sources.push(actor.resist || {}, actorRaceInfo(actor).resist || {});

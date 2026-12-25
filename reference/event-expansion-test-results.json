@@ -427,12 +427,6 @@
       "battle": false
     },
     {
-      "id": "shop_runeForge",
-      "entered": true,
-      "actual": "shop_runeForge",
-      "battle": false
-    },
-    {
       "id": "encounter_orc",
       "entered": true,
       "actual": "encounter_orc",
@@ -2995,12 +2989,6 @@
       "battle": false
     },
     {
-      "id": "runeCorrespondence",
-      "entered": true,
-      "actual": "runeCorrespondence",
-      "battle": false
-    },
-    {
       "id": "specimenReturn",
       "entered": true,
       "actual": "specimenReturn",
@@ -3034,6 +3022,138 @@
       "id": "streetHarassment",
       "entered": true,
       "actual": "streetHarassment",
+      "battle": false
+    },
+    {
+      "id": "evolution_longlegLeafBrowser_observe",
+      "entered": true,
+      "actual": "evolution_longlegLeafBrowser_observe",
+      "battle": false
+    },
+    {
+      "id": "evolution_longlegLeafBrowser_hunt",
+      "entered": true,
+      "actual": "evolution_longlegLeafBrowser_hunt",
+      "battle": true
+    },
+    {
+      "id": "evolution_seaweedJellyfish_observe",
+      "entered": true,
+      "actual": "evolution_seaweedJellyfish_observe",
+      "battle": false
+    },
+    {
+      "id": "evolution_seaweedJellyfish_hunt",
+      "entered": true,
+      "actual": "evolution_seaweedJellyfish_hunt",
+      "battle": true
+    },
+    {
+      "id": "evolution_goldenSunfish_observe",
+      "entered": true,
+      "actual": "evolution_goldenSunfish_observe",
+      "battle": false
+    },
+    {
+      "id": "evolution_goldenSunfish_hunt",
+      "entered": true,
+      "actual": "evolution_goldenSunfish_hunt",
+      "battle": true
+    },
+    {
+      "id": "evolution_backbladeRhino_observe",
+      "entered": true,
+      "actual": "evolution_backbladeRhino_observe",
+      "battle": false
+    },
+    {
+      "id": "evolution_backbladeRhino_hunt",
+      "entered": true,
+      "actual": "evolution_backbladeRhino_hunt",
+      "battle": true
+    },
+    {
+      "id": "evolution_specimens",
+      "entered": true,
+      "actual": "evolution_specimens",
+      "battle": false
+    },
+    {
+      "id": "evolution_specimenTaken",
+      "entered": true,
+      "actual": "evolution_specimenTaken",
+      "battle": false
+    },
+    {
+      "id": "creature_apricus_observe",
+      "entered": true,
+      "actual": "creature_apricus_observe",
+      "battle": false
+    },
+    {
+      "id": "creature_apricus_fight",
+      "entered": true,
+      "actual": "creature_apricus_fight",
+      "battle": true
+    },
+    {
+      "id": "creature_darkbeast_observe",
+      "entered": true,
+      "actual": "creature_darkbeast_observe",
+      "battle": false
+    },
+    {
+      "id": "creature_darkbeast_fight",
+      "entered": true,
+      "actual": "creature_darkbeast_fight",
+      "battle": true
+    },
+    {
+      "id": "creature_earthBear_observe",
+      "entered": true,
+      "actual": "creature_earthBear_observe",
+      "battle": false
+    },
+    {
+      "id": "creature_earthBear_fight",
+      "entered": true,
+      "actual": "creature_earthBear_fight",
+      "battle": true
+    },
+    {
+      "id": "creature_ventriculoris_observe",
+      "entered": true,
+      "actual": "creature_ventriculoris_observe",
+      "battle": false
+    },
+    {
+      "id": "creature_ventriculoris_fight",
+      "entered": true,
+      "actual": "creature_ventriculoris_fight",
+      "battle": true
+    },
+    {
+      "id": "creature_chronospawn_observe",
+      "entered": true,
+      "actual": "creature_chronospawn_observe",
+      "battle": false
+    },
+    {
+      "id": "creature_chronospawn_fight",
+      "entered": true,
+      "actual": "creature_chronospawn_fight",
+      "battle": true
+    },
+    {
+      "id": "injuredTraveler",
+      "entered": true,
+      "actual": "injuredTraveler",
+      "battle": false
+    },
+    {
+      "id": "roadsideField",
+      "entered": true,
+      "actual": "roadsideField",
       "battle": false
     }
   ],
@@ -3139,6 +3259,11 @@
       "ok": true
     },
     {
+      "event": "smithRepair",
+      "id": "magic_spell_metal_5_4",
+      "ok": true
+    },
+    {
       "event": "smithRepairRush",
       "id": "workshop_measure",
       "ok": true
@@ -3161,6 +3286,11 @@
     {
       "event": "smithRepairRush",
       "id": "workshop_leftHand",
+      "ok": true
+    },
+    {
+      "event": "smithRepairRush",
+      "id": "magic_spell_metal_5_4",
       "ok": true
     },
     {
@@ -3354,6 +3484,26 @@
       "ok": true
     },
     {
+      "event": "suspiciousCave",
+      "id": "magic_spell_space_5_2",
+      "ok": true
+    },
+    {
+      "event": "suspiciousCave",
+      "id": "magic_spell_earth_5_4",
+      "ok": true
+    },
+    {
+      "event": "suspiciousCave",
+      "id": "magic_spell_light_5_2",
+      "ok": true
+    },
+    {
+      "event": "suspiciousCave",
+      "id": "magic_spell_dark_5_4",
+      "ok": true
+    },
+    {
       "event": "caveSpring",
       "id": "nature_ecology",
       "ok": true
@@ -3376,6 +3526,21 @@
     {
       "event": "caveSpring",
       "id": "nature_slit",
+      "ok": true
+    },
+    {
+      "event": "caveSpring",
+      "id": "magic_spell_water_5_3",
+      "ok": true
+    },
+    {
+      "event": "caveSpring",
+      "id": "magic_spell_light_5_2",
+      "ok": true
+    },
+    {
+      "event": "caveSpring",
+      "id": "magic_spell_dark_5_4",
       "ok": true
     },
     {
@@ -4364,6 +4529,26 @@
       "ok": true
     },
     {
+      "event": "swamp",
+      "id": "magic_spell_earth_5_5",
+      "ok": true
+    },
+    {
+      "event": "swamp",
+      "id": "magic_spell_wind_4_5",
+      "ok": true
+    },
+    {
+      "event": "swamp",
+      "id": "magic_spell_wind_2_6",
+      "ok": true
+    },
+    {
+      "event": "swamp",
+      "id": "magic_spell_decay_4_4",
+      "ok": true
+    },
+    {
       "event": "cursedRelic",
       "id": "sacred_ward",
       "ok": true
@@ -4396,6 +4581,16 @@
     {
       "event": "cursedRelic",
       "id": "curseProof",
+      "ok": true
+    },
+    {
+      "event": "cursedRelic",
+      "id": "magic_spell_light_3_4",
+      "ok": true
+    },
+    {
+      "event": "cursedRelic",
+      "id": "magic_spell_holy_5_4",
       "ok": true
     },
     {
@@ -4691,6 +4886,41 @@
     {
       "event": "swimCrossing",
       "id": "flyAcross",
+      "ok": true
+    },
+    {
+      "event": "swimCrossing",
+      "id": "magic_spell_water_4_2",
+      "ok": true
+    },
+    {
+      "event": "swimCrossing",
+      "id": "magic_spell_ice_3_4",
+      "ok": true
+    },
+    {
+      "event": "swimCrossing",
+      "id": "magic_spell_space_4_1",
+      "ok": true
+    },
+    {
+      "event": "swimCrossing",
+      "id": "magic_spell_wind_2_6",
+      "ok": true
+    },
+    {
+      "event": "swimCrossing",
+      "id": "magic_spell_water_4_5",
+      "ok": true
+    },
+    {
+      "event": "swimCrossing",
+      "id": "magic_spell_water_1_6",
+      "ok": true
+    },
+    {
+      "event": "swimCrossing",
+      "id": "magic_spell_earth_3_6",
       "ok": true
     },
     {
@@ -5239,6 +5469,26 @@
       "ok": true
     },
     {
+      "event": "ruinedPassage",
+      "id": "magic_spell_earth_4_5",
+      "ok": true
+    },
+    {
+      "event": "ruinedPassage",
+      "id": "magic_spell_space_5_2",
+      "ok": true
+    },
+    {
+      "event": "ruinedPassage",
+      "id": "magic_spell_earth_5_4",
+      "ok": true
+    },
+    {
+      "event": "ruinedPassage",
+      "id": "magic_spell_dark_5_4",
+      "ok": true
+    },
+    {
       "event": "shop_weaponShop",
       "id": "trade_accounts",
       "ok": true
@@ -5286,31 +5536,6 @@
     {
       "event": "shop_armorShop",
       "id": "trade_voice",
-      "ok": true
-    },
-    {
-      "event": "shop_runeForge",
-      "id": "workshop_measure",
-      "ok": true
-    },
-    {
-      "event": "shop_runeForge",
-      "id": "workshop_load",
-      "ok": true
-    },
-    {
-      "event": "shop_runeForge",
-      "id": "workshop_fingers",
-      "ok": true
-    },
-    {
-      "event": "shop_runeForge",
-      "id": "workshop_magicHeat",
-      "ok": true
-    },
-    {
-      "event": "shop_runeForge",
-      "id": "workshop_leftHand",
       "ok": true
     },
     {
@@ -5486,6 +5711,16 @@
     {
       "event": "twoMushrooms",
       "id": "nature_slit",
+      "ok": true
+    },
+    {
+      "event": "twoMushrooms",
+      "id": "magic_spell_poison_5_2",
+      "ok": true
+    },
+    {
+      "event": "twoMushrooms",
+      "id": "magic_spell_decay_5_4",
       "ok": true
     },
     {
@@ -5544,6 +5779,26 @@
       "ok": true
     },
     {
+      "event": "bridgeBandits",
+      "id": "magic_spell_dark_3_6",
+      "ok": true
+    },
+    {
+      "event": "bridgeBandits",
+      "id": "magic_spell_illusion_2_4",
+      "ok": true
+    },
+    {
+      "event": "bridgeBandits",
+      "id": "magic_spell_illusion_5_4",
+      "ok": true
+    },
+    {
+      "event": "bridgeBandits",
+      "id": "magic_spell_dark_4_6",
+      "ok": true
+    },
+    {
       "event": "eerieCemetery",
       "id": "sacred_ward",
       "ok": true
@@ -5571,6 +5826,26 @@
     {
       "event": "eerieCemetery",
       "id": "sacred_worldSign",
+      "ok": true
+    },
+    {
+      "event": "eerieCemetery",
+      "id": "magic_spell_holy_3_2",
+      "ok": true
+    },
+    {
+      "event": "eerieCemetery",
+      "id": "magic_spell_light_5_2",
+      "ok": true
+    },
+    {
+      "event": "eerieCemetery",
+      "id": "magic_spell_dark_5_4",
+      "ok": true
+    },
+    {
+      "event": "eerieCemetery",
+      "id": "magic_spell_death_3_3",
       "ok": true
     },
     {
@@ -5654,6 +5929,11 @@
       "ok": true
     },
     {
+      "event": "abandonedTent",
+      "id": "magic_spell_time_2_3",
+      "ok": true
+    },
+    {
       "event": "shellGame",
       "id": "social_listen",
       "ok": true
@@ -5701,6 +5981,16 @@
     {
       "event": "shellGame",
       "id": "social_upright",
+      "ok": true
+    },
+    {
+      "event": "shellGame",
+      "id": "magic_spell_light_3_5",
+      "ok": true
+    },
+    {
+      "event": "shellGame",
+      "id": "magic_spell_light_4_3",
       "ok": true
     },
     {
@@ -5831,6 +6121,21 @@
     {
       "event": "roadsideStatue",
       "id": "sacred_worldSign",
+      "ok": true
+    },
+    {
+      "event": "roadsideStatue",
+      "id": "magic_spell_time_2_3",
+      "ok": true
+    },
+    {
+      "event": "roadsideStatue",
+      "id": "magic_spell_holy_5_4",
+      "ok": true
+    },
+    {
+      "event": "roadsideStatue",
+      "id": "magic_spell_light_3_4",
       "ok": true
     },
     {
@@ -5924,6 +6229,11 @@
       "ok": true
     },
     {
+      "event": "portLanding",
+      "id": "magic_spell_water_3_6",
+      "ok": true
+    },
+    {
       "event": "seaVoyage",
       "id": "journey_survey",
       "ok": true
@@ -5971,6 +6281,16 @@
     {
       "event": "seaVoyage",
       "id": "journey_tail",
+      "ok": true
+    },
+    {
+      "event": "seaVoyage",
+      "id": "magic_spell_water_3_6",
+      "ok": true
+    },
+    {
+      "event": "seaVoyage",
+      "id": "magic_spell_wind_1_6",
       "ok": true
     },
     {
@@ -6049,6 +6369,11 @@
       "ok": true
     },
     {
+      "event": "coastalFlotsam",
+      "id": "magic_spell_water_3_6",
+      "ok": true
+    },
+    {
       "event": "peddlerTrap",
       "id": "nature_ecology",
       "ok": true
@@ -6074,6 +6399,21 @@
       "ok": true
     },
     {
+      "event": "peddlerTrap",
+      "id": "magic_spell_light_3_5",
+      "ok": true
+    },
+    {
+      "event": "peddlerTrap",
+      "id": "magic_spell_light_4_3",
+      "ok": true
+    },
+    {
+      "event": "peddlerTrap",
+      "id": "magic_spell_earth_5_4",
+      "ok": true
+    },
+    {
       "event": "forestFeast",
       "id": "nature_ecology",
       "ok": true
@@ -6096,6 +6436,26 @@
     {
       "event": "forestFeast",
       "id": "nature_slit",
+      "ok": true
+    },
+    {
+      "event": "forestFeast",
+      "id": "magic_spell_dimension_1_2",
+      "ok": true
+    },
+    {
+      "event": "forestFeast",
+      "id": "magic_spell_dark_3_6",
+      "ok": true
+    },
+    {
+      "event": "forestFeast",
+      "id": "magic_spell_life_5_3",
+      "ok": true
+    },
+    {
+      "event": "forestFeast",
+      "id": "magic_spell_decay_5_4",
       "ok": true
     },
     {
@@ -6619,6 +6979,26 @@
       "ok": true
     },
     {
+      "event": "shortcutDen",
+      "id": "magic_spell_illusion_5_4",
+      "ok": true
+    },
+    {
+      "event": "shortcutDen",
+      "id": "magic_spell_dark_4_6",
+      "ok": true
+    },
+    {
+      "event": "shortcutDen",
+      "id": "magic_spell_dark_3_6",
+      "ok": true
+    },
+    {
+      "event": "shortcutDen",
+      "id": "magic_spell_dimension_1_2",
+      "ok": true
+    },
+    {
       "event": "shortcutBridge",
       "id": "journey_survey",
       "ok": true
@@ -6669,6 +7049,46 @@
       "ok": true
     },
     {
+      "event": "shortcutBridge",
+      "id": "magic_spell_ice_3_4",
+      "ok": true
+    },
+    {
+      "event": "shortcutBridge",
+      "id": "magic_spell_earth_3_6",
+      "ok": true
+    },
+    {
+      "event": "shortcutBridge",
+      "id": "magic_spell_space_4_1",
+      "ok": true
+    },
+    {
+      "event": "shortcutBridge",
+      "id": "magic_spell_wind_2_6",
+      "ok": true
+    },
+    {
+      "event": "shortcutBridge",
+      "id": "magic_spell_time_3_3",
+      "ok": true
+    },
+    {
+      "event": "shortcutBridge",
+      "id": "magic_spell_wind_3_6",
+      "ok": true
+    },
+    {
+      "event": "shortcutBridge",
+      "id": "magic_spell_space_1_3",
+      "ok": true
+    },
+    {
+      "event": "shortcutBridge",
+      "id": "magic_spell_wind_5_5",
+      "ok": true
+    },
+    {
       "event": "shortcutBandits",
       "id": "journey_survey",
       "ok": true
@@ -6719,6 +7139,31 @@
       "ok": true
     },
     {
+      "event": "shortcutBandits",
+      "id": "magic_spell_illusion_5_4",
+      "ok": true
+    },
+    {
+      "event": "shortcutBandits",
+      "id": "magic_spell_dark_4_6",
+      "ok": true
+    },
+    {
+      "event": "shortcutBandits",
+      "id": "magic_spell_dark_3_6",
+      "ok": true
+    },
+    {
+      "event": "shortcutBandits",
+      "id": "magic_spell_illusion_4_3",
+      "ok": true
+    },
+    {
+      "event": "shortcutBandits",
+      "id": "magic_spell_dark_5_6",
+      "ok": true
+    },
+    {
       "event": "shortcutMaze",
       "id": "journey_survey",
       "ok": true
@@ -6766,6 +7211,21 @@
     {
       "event": "shortcutMaze",
       "id": "journey_tail",
+      "ok": true
+    },
+    {
+      "event": "shortcutMaze",
+      "id": "magic_spell_light_4_6",
+      "ok": true
+    },
+    {
+      "event": "shortcutMaze",
+      "id": "magic_spell_space_5_2",
+      "ok": true
+    },
+    {
+      "event": "shortcutMaze",
+      "id": "magic_spell_earth_5_4",
       "ok": true
     },
     {
@@ -6929,6 +7389,21 @@
       "ok": true
     },
     {
+      "event": "dryFord",
+      "id": "magic_spell_earth_5_5",
+      "ok": true
+    },
+    {
+      "event": "dryFord",
+      "id": "magic_spell_wind_4_5",
+      "ok": true
+    },
+    {
+      "event": "dryFord",
+      "id": "magic_spell_wind_2_6",
+      "ok": true
+    },
+    {
       "event": "dryCanal",
       "id": "journey_survey",
       "ok": true
@@ -6979,6 +7454,21 @@
       "ok": true
     },
     {
+      "event": "dryCanal",
+      "id": "magic_spell_water_4_2",
+      "ok": true
+    },
+    {
+      "event": "dryCanal",
+      "id": "magic_spell_water_2_6",
+      "ok": true
+    },
+    {
+      "event": "dryCanal",
+      "id": "magic_spell_decay_4_4",
+      "ok": true
+    },
+    {
       "event": "genkinionArchives",
       "id": "records_compare",
       "ok": true
@@ -7069,6 +7559,21 @@
       "ok": true
     },
     {
+      "event": "ebbSteps",
+      "id": "magic_spell_earth_5_5",
+      "ok": true
+    },
+    {
+      "event": "ebbSteps",
+      "id": "magic_spell_wind_4_5",
+      "ok": true
+    },
+    {
+      "event": "ebbSteps",
+      "id": "magic_spell_wind_2_6",
+      "ok": true
+    },
+    {
       "event": "fallenTower",
       "id": "records_compare",
       "ok": true
@@ -7109,6 +7614,16 @@
       "ok": true
     },
     {
+      "event": "fallenTower",
+      "id": "magic_spell_time_2_3",
+      "ok": true
+    },
+    {
+      "event": "fallenTower",
+      "id": "magic_spell_wind_5_5",
+      "ok": true
+    },
+    {
       "event": "fallenTowerThreshold",
       "id": "records_compare",
       "ok": true
@@ -7146,6 +7661,26 @@
     {
       "event": "fallenTowerThreshold",
       "id": "records_impatient",
+      "ok": true
+    },
+    {
+      "event": "fallenTowerThreshold",
+      "id": "magic_spell_space_5_2",
+      "ok": true
+    },
+    {
+      "event": "fallenTowerThreshold",
+      "id": "magic_spell_earth_5_4",
+      "ok": true
+    },
+    {
+      "event": "fallenTowerThreshold",
+      "id": "magic_spell_dark_5_4",
+      "ok": true
+    },
+    {
+      "event": "fallenTowerThreshold",
+      "id": "magic_spell_wind_5_5",
       "ok": true
     },
     {
@@ -7371,6 +7906,11 @@
     {
       "event": "mageStudy",
       "id": "records_impatient",
+      "ok": true
+    },
+    {
+      "event": "mageStudy",
+      "id": "magic_spell_dark_5_4",
       "ok": true
     },
     {
@@ -7824,6 +8364,21 @@
       "ok": true
     },
     {
+      "event": "knightRescue",
+      "id": "magic_spell_wind_3_4",
+      "ok": true
+    },
+    {
+      "event": "knightRescue",
+      "id": "magic_spell_space_1_3",
+      "ok": true
+    },
+    {
+      "event": "knightRescue",
+      "id": "magic_spell_wind_5_6",
+      "ok": true
+    },
+    {
       "event": "knightRescueFinal",
       "id": "rescue_lever",
       "ok": true
@@ -7864,6 +8419,11 @@
       "ok": true
     },
     {
+      "event": "knightRescueFinal",
+      "id": "magic_spell_life_5_3",
+      "ok": true
+    },
+    {
       "event": "knightInquiry",
       "id": "records_compare",
       "ok": true
@@ -7941,6 +8501,31 @@
     {
       "event": "knightConvoyTrail",
       "id": "records_impatient",
+      "ok": true
+    },
+    {
+      "event": "knightConvoyTrail",
+      "id": "magic_spell_wind_4_5",
+      "ok": true
+    },
+    {
+      "event": "knightConvoyTrail",
+      "id": "magic_spell_space_3_3",
+      "ok": true
+    },
+    {
+      "event": "knightConvoyTrail",
+      "id": "magic_spell_light_5_6",
+      "ok": true
+    },
+    {
+      "event": "knightConvoyTrail",
+      "id": "magic_spell_wind_4_6",
+      "ok": true
+    },
+    {
+      "event": "knightConvoyTrail",
+      "id": "magic_spell_fire_4_6",
       "ok": true
     },
     {
@@ -8299,6 +8884,16 @@
       "ok": true
     },
     {
+      "event": "magicSchoolSeal",
+      "id": "magic_spell_void_3_2",
+      "ok": true
+    },
+    {
+      "event": "magicSchoolSeal",
+      "id": "magic_spell_void_4_4",
+      "ok": true
+    },
+    {
       "event": "magicSchoolSealFinal",
       "id": "arcane_mana",
       "ok": true
@@ -8844,6 +9439,26 @@
       "ok": true
     },
     {
+      "event": "cultEscape",
+      "id": "magic_spell_dimension_1_2",
+      "ok": true
+    },
+    {
+      "event": "cultEscape",
+      "id": "magic_spell_dark_3_6",
+      "ok": true
+    },
+    {
+      "event": "cultEscape",
+      "id": "magic_spell_illusion_4_3",
+      "ok": true
+    },
+    {
+      "event": "cultEscape",
+      "id": "magic_spell_dark_5_6",
+      "ok": true
+    },
+    {
       "event": "inheritanceDispute",
       "id": "social_listen",
       "ok": true
@@ -9041,6 +9656,11 @@
     {
       "event": "herbSearch",
       "id": "nature_slit",
+      "ok": true
+    },
+    {
+      "event": "herbSearch",
+      "id": "magic_spell_poison_5_2",
       "ok": true
     },
     {
@@ -9169,6 +9789,11 @@
       "ok": true
     },
     {
+      "event": "ravagedTent",
+      "id": "magic_spell_time_2_3",
+      "ok": true
+    },
+    {
       "event": "antiqueVisit",
       "id": "trade_accounts",
       "ok": true
@@ -9266,6 +9891,46 @@
     {
       "event": "abandonedMine",
       "id": "nature_slit",
+      "ok": true
+    },
+    {
+      "event": "abandonedMine",
+      "id": "magic_spell_earth_2_5",
+      "ok": true
+    },
+    {
+      "event": "abandonedMine",
+      "id": "magic_spell_space_5_2",
+      "ok": true
+    },
+    {
+      "event": "abandonedMine",
+      "id": "magic_spell_earth_5_4",
+      "ok": true
+    },
+    {
+      "event": "abandonedMine",
+      "id": "magic_spell_light_5_2",
+      "ok": true
+    },
+    {
+      "event": "abandonedMine",
+      "id": "magic_spell_dark_5_4",
+      "ok": true
+    },
+    {
+      "event": "abandonedMine",
+      "id": "magic_spell_metal_5_2",
+      "ok": true
+    },
+    {
+      "event": "abandonedMine",
+      "id": "magic_spell_earth_4_5",
+      "ok": true
+    },
+    {
+      "event": "abandonedMine",
+      "id": "magic_spell_wind_5_6",
       "ok": true
     },
     {
@@ -9449,6 +10114,16 @@
       "ok": true
     },
     {
+      "event": "corpseHeap",
+      "id": "magic_spell_death_3_3",
+      "ok": true
+    },
+    {
+      "event": "corpseHeap",
+      "id": "magic_spell_decay_5_4",
+      "ok": true
+    },
+    {
       "event": "reyPyre",
       "id": "sacred_ward",
       "ok": true
@@ -9554,6 +10229,11 @@
       "ok": true
     },
     {
+      "event": "galionBasementGate",
+      "id": "magic_spell_void_3_2",
+      "ok": true
+    },
+    {
       "event": "galionPrison",
       "id": "arcane_mana",
       "ok": true
@@ -9704,6 +10384,11 @@
       "ok": true
     },
     {
+      "event": "huntShepherdHill",
+      "id": "magic_spell_life_5_3",
+      "ok": true
+    },
+    {
       "event": "huntGriffinNest",
       "id": "nature_ecology",
       "ok": true
@@ -9726,6 +10411,11 @@
     {
       "event": "huntGriffinNest",
       "id": "nature_slit",
+      "ok": true
+    },
+    {
+      "event": "huntGriffinNest",
+      "id": "magic_spell_life_5_3",
       "ok": true
     },
     {
@@ -9924,6 +10614,11 @@
       "ok": true
     },
     {
+      "event": "nerasEastRuins",
+      "id": "magic_spell_time_2_3",
+      "ok": true
+    },
+    {
       "event": "nerasWestRuins",
       "id": "records_compare",
       "ok": true
@@ -9964,6 +10659,11 @@
       "ok": true
     },
     {
+      "event": "nerasWestRuins",
+      "id": "magic_spell_time_2_3",
+      "ok": true
+    },
+    {
       "event": "raodenCommonGranary",
       "id": "records_compare",
       "ok": true
@@ -10041,6 +10741,16 @@
     {
       "event": "accordFerry",
       "id": "records_impatient",
+      "ok": true
+    },
+    {
+      "event": "accordFerry",
+      "id": "magic_spell_water_3_6",
+      "ok": true
+    },
+    {
+      "event": "accordFerry",
+      "id": "magic_spell_wind_1_6",
       "ok": true
     },
     {
@@ -10069,6 +10779,16 @@
       "ok": true
     },
     {
+      "event": "terimenSmelter",
+      "id": "magic_spell_metal_3_4",
+      "ok": true
+    },
+    {
+      "event": "terimenSmelter",
+      "id": "magic_spell_metal_2_4",
+      "ok": true
+    },
+    {
       "event": "steamTestMine",
       "id": "workshop_measure",
       "ok": true
@@ -10091,6 +10811,31 @@
     {
       "event": "steamTestMine",
       "id": "workshop_leftHand",
+      "ok": true
+    },
+    {
+      "event": "steamTestMine",
+      "id": "magic_spell_metal_5_2",
+      "ok": true
+    },
+    {
+      "event": "steamTestMine",
+      "id": "magic_spell_earth_4_5",
+      "ok": true
+    },
+    {
+      "event": "steamTestMine",
+      "id": "magic_spell_wind_5_6",
+      "ok": true
+    },
+    {
+      "event": "steamTestMine",
+      "id": "magic_spell_thunder_5_4",
+      "ok": true
+    },
+    {
+      "event": "steamTestMine",
+      "id": "magic_spell_thunder_4_4",
       "ok": true
     },
     {
@@ -10161,6 +10906,16 @@
     {
       "event": "idiaPilgrimLodge",
       "id": "sacred_worldSign",
+      "ok": true
+    },
+    {
+      "event": "idiaPilgrimLodge",
+      "id": "magic_spell_holy_5_4",
+      "ok": true
+    },
+    {
+      "event": "idiaPilgrimLodge",
+      "id": "magic_spell_light_3_4",
       "ok": true
     },
     {
@@ -10439,6 +11194,31 @@
       "ok": true
     },
     {
+      "event": "ashirmaHeadwaters",
+      "id": "magic_spell_earth_5_5",
+      "ok": true
+    },
+    {
+      "event": "ashirmaHeadwaters",
+      "id": "magic_spell_wind_4_5",
+      "ok": true
+    },
+    {
+      "event": "ashirmaHeadwaters",
+      "id": "magic_spell_wind_2_6",
+      "ok": true
+    },
+    {
+      "event": "ashirmaHeadwaters",
+      "id": "magic_spell_water_4_2",
+      "ok": true
+    },
+    {
+      "event": "ashirmaHeadwaters",
+      "id": "magic_spell_water_2_6",
+      "ok": true
+    },
+    {
       "event": "akanidIrrigation",
       "id": "records_compare",
       "ok": true
@@ -10479,6 +11259,16 @@
       "ok": true
     },
     {
+      "event": "akanidIrrigation",
+      "id": "magic_spell_water_4_2",
+      "ok": true
+    },
+    {
+      "event": "akanidIrrigation",
+      "id": "magic_spell_water_2_6",
+      "ok": true
+    },
+    {
       "event": "vivrenWatermill",
       "id": "records_compare",
       "ok": true
@@ -10516,6 +11306,16 @@
     {
       "event": "vivrenWatermill",
       "id": "records_impatient",
+      "ok": true
+    },
+    {
+      "event": "vivrenWatermill",
+      "id": "magic_spell_water_4_2",
+      "ok": true
+    },
+    {
+      "event": "vivrenWatermill",
+      "id": "magic_spell_water_2_6",
       "ok": true
     },
     {
@@ -10794,6 +11594,11 @@
       "ok": true
     },
     {
+      "event": "woodcutContest",
+      "id": "magic_spell_metal_5_3",
+      "ok": true
+    },
+    {
       "event": "forestLostBag",
       "id": "nature_ecology",
       "ok": true
@@ -10816,6 +11621,11 @@
     {
       "event": "forestLostBag",
       "id": "nature_slit",
+      "ok": true
+    },
+    {
+      "event": "forestLostBag",
+      "id": "magic_spell_light_4_6",
       "ok": true
     },
     {
@@ -10849,6 +11659,21 @@
       "ok": true
     },
     {
+      "event": "mageForestStatue",
+      "id": "magic_spell_time_2_3",
+      "ok": true
+    },
+    {
+      "event": "mageForestStatue",
+      "id": "magic_spell_holy_5_4",
+      "ok": true
+    },
+    {
+      "event": "mageForestStatue",
+      "id": "magic_spell_light_3_4",
+      "ok": true
+    },
+    {
       "event": "mealSkipped",
       "id": "rest_breath",
       "ok": true
@@ -10919,6 +11744,26 @@
       "ok": true
     },
     {
+      "event": "abandonedForge",
+      "id": "magic_spell_metal_5_2",
+      "ok": true
+    },
+    {
+      "event": "abandonedForge",
+      "id": "magic_spell_earth_4_5",
+      "ok": true
+    },
+    {
+      "event": "abandonedForge",
+      "id": "magic_spell_earth_1_6",
+      "ok": true
+    },
+    {
+      "event": "abandonedForge",
+      "id": "magic_spell_fire_3_6",
+      "ok": true
+    },
+    {
       "event": "abandonedForgeInside",
       "id": "workshop_measure",
       "ok": true
@@ -10944,6 +11789,26 @@
       "ok": true
     },
     {
+      "event": "abandonedForgeInside",
+      "id": "magic_spell_light_5_2",
+      "ok": true
+    },
+    {
+      "event": "abandonedForgeInside",
+      "id": "magic_spell_dark_5_4",
+      "ok": true
+    },
+    {
+      "event": "abandonedForgeInside",
+      "id": "magic_spell_metal_3_4",
+      "ok": true
+    },
+    {
+      "event": "abandonedForgeInside",
+      "id": "magic_spell_metal_2_4",
+      "ok": true
+    },
+    {
       "event": "shop_usedBooks",
       "id": "trade_accounts",
       "ok": true
@@ -11009,6 +11874,16 @@
       "ok": true
     },
     {
+      "event": "forestHouseBuilder",
+      "id": "magic_spell_wind_4_5",
+      "ok": true
+    },
+    {
+      "event": "forestHouseBuilder",
+      "id": "magic_spell_earth_3_2",
+      "ok": true
+    },
+    {
       "event": "forestHouseBuilt",
       "id": "rescue_lever",
       "ok": true
@@ -11214,6 +12089,16 @@
       "ok": true
     },
     {
+      "event": "spoiledFood",
+      "id": "magic_spell_decay_5_4",
+      "ok": true
+    },
+    {
+      "event": "spoiledFood",
+      "id": "magic_spell_poison_5_2",
+      "ok": true
+    },
+    {
       "event": "forestBones",
       "id": "nature_ecology",
       "ok": true
@@ -11236,6 +12121,21 @@
     {
       "event": "forestBones",
       "id": "nature_slit",
+      "ok": true
+    },
+    {
+      "event": "forestBones",
+      "id": "magic_spell_death_3_3",
+      "ok": true
+    },
+    {
+      "event": "forestBones",
+      "id": "magic_spell_time_2_3",
+      "ok": true
+    },
+    {
+      "event": "forestBones",
+      "id": "magic_spell_decay_5_4",
       "ok": true
     },
     {
@@ -11336,6 +12236,11 @@
     {
       "event": "lostChild",
       "id": "social_upright",
+      "ok": true
+    },
+    {
+      "event": "lostChild",
+      "id": "magic_spell_wind_4_6",
       "ok": true
     },
     {
@@ -11609,6 +12514,21 @@
       "ok": true
     },
     {
+      "event": "rescueAdventurerAfter",
+      "id": "magic_spell_life_5_1",
+      "ok": true
+    },
+    {
+      "event": "rescueAdventurerAfter",
+      "id": "magic_spell_life_5_2",
+      "ok": true
+    },
+    {
+      "event": "rescueAdventurerAfter",
+      "id": "magic_spell_life_3_1",
+      "ok": true
+    },
+    {
       "event": "rescueAdventurerGuild",
       "id": "social_listen",
       "ok": true
@@ -11984,6 +12904,16 @@
       "ok": true
     },
     {
+      "event": "droppedRations",
+      "id": "magic_spell_decay_5_4",
+      "ok": true
+    },
+    {
+      "event": "droppedRations",
+      "id": "magic_spell_poison_5_2",
+      "ok": true
+    },
+    {
       "event": "rationOwner",
       "id": "social_listen",
       "ok": true
@@ -12056,6 +12986,21 @@
     {
       "event": "forestCoinTrap",
       "id": "nature_slit",
+      "ok": true
+    },
+    {
+      "event": "forestCoinTrap",
+      "id": "magic_spell_light_3_5",
+      "ok": true
+    },
+    {
+      "event": "forestCoinTrap",
+      "id": "magic_spell_light_4_3",
+      "ok": true
+    },
+    {
+      "event": "forestCoinTrap",
+      "id": "magic_spell_earth_5_4",
       "ok": true
     },
     {
@@ -12294,6 +13239,11 @@
       "ok": true
     },
     {
+      "event": "wildlife",
+      "id": "magic_spell_life_5_3",
+      "ok": true
+    },
+    {
       "event": "emptyApothecary",
       "id": "care_dress",
       "ok": true
@@ -12361,6 +13311,16 @@
     {
       "event": "apothecaryCellar",
       "id": "care_coldInjury",
+      "ok": true
+    },
+    {
+      "event": "apothecaryCellar",
+      "id": "magic_spell_light_5_2",
+      "ok": true
+    },
+    {
+      "event": "apothecaryCellar",
+      "id": "magic_spell_dark_5_4",
       "ok": true
     },
     {
@@ -12466,6 +13426,21 @@
     {
       "event": "wanderingDoctor",
       "id": "care_coldInjury",
+      "ok": true
+    },
+    {
+      "event": "wanderingDoctor",
+      "id": "magic_spell_life_5_1",
+      "ok": true
+    },
+    {
+      "event": "wanderingDoctor",
+      "id": "magic_spell_life_5_2",
+      "ok": true
+    },
+    {
+      "event": "wanderingDoctor",
+      "id": "magic_spell_life_3_1",
       "ok": true
     },
     {
@@ -12499,6 +13474,11 @@
       "ok": true
     },
     {
+      "event": "plantEncounter",
+      "id": "magic_spell_poison_5_2",
+      "ok": true
+    },
+    {
       "event": "injuredGuard",
       "id": "care_dress",
       "ok": true
@@ -12581,6 +13561,21 @@
     {
       "event": "injuredGuard",
       "id": "social_upright",
+      "ok": true
+    },
+    {
+      "event": "injuredGuard",
+      "id": "magic_spell_life_3_1",
+      "ok": true
+    },
+    {
+      "event": "injuredGuard",
+      "id": "magic_spell_life_5_1",
+      "ok": true
+    },
+    {
+      "event": "injuredGuard",
+      "id": "magic_spell_life_5_2",
       "ok": true
     },
     {
@@ -12706,6 +13701,26 @@
     {
       "event": "overturnedCart",
       "id": "rescue_earthSupport",
+      "ok": true
+    },
+    {
+      "event": "overturnedCart",
+      "id": "magic_spell_wind_4_5",
+      "ok": true
+    },
+    {
+      "event": "overturnedCart",
+      "id": "magic_spell_space_3_3",
+      "ok": true
+    },
+    {
+      "event": "overturnedCart",
+      "id": "magic_spell_metal_5_4",
+      "ok": true
+    },
+    {
+      "event": "overturnedCart",
+      "id": "magic_spell_fire_4_6",
       "ok": true
     },
     {
@@ -13014,6 +14029,16 @@
       "ok": true
     },
     {
+      "event": "snakeOilShop",
+      "id": "magic_spell_light_3_5",
+      "ok": true
+    },
+    {
+      "event": "snakeOilShop",
+      "id": "magic_spell_light_4_3",
+      "ok": true
+    },
+    {
       "event": "snakeOilExposed",
       "id": "trade_accounts",
       "ok": true
@@ -13079,6 +14104,31 @@
       "ok": true
     },
     {
+      "event": "burningHouse",
+      "id": "magic_spell_water_4_2",
+      "ok": true
+    },
+    {
+      "event": "burningHouse",
+      "id": "magic_spell_water_5_4",
+      "ok": true
+    },
+    {
+      "event": "burningHouse",
+      "id": "magic_spell_wind_3_4",
+      "ok": true
+    },
+    {
+      "event": "burningHouse",
+      "id": "magic_spell_life_5_3",
+      "ok": true
+    },
+    {
+      "event": "burningHouse",
+      "id": "magic_spell_wind_5_6",
+      "ok": true
+    },
+    {
       "event": "emptyNest",
       "id": "nature_ecology",
       "ok": true
@@ -13101,6 +14151,11 @@
     {
       "event": "emptyNest",
       "id": "nature_slit",
+      "ok": true
+    },
+    {
+      "event": "emptyNest",
+      "id": "magic_spell_life_5_3",
       "ok": true
     },
     {
@@ -13486,6 +14541,11 @@
     {
       "event": "wanderingNamelessMage",
       "id": "records_impatient",
+      "ok": true
+    },
+    {
+      "event": "wheelwrightReturn",
+      "id": "magic_spell_metal_5_4",
       "ok": true
     }
   ],
@@ -13557,16 +14617,6 @@
     },
     {
       "id": "portraitSitting",
-      "index": 1,
-      "ok": true
-    },
-    {
-      "id": "runeCorrespondence",
-      "index": 0,
-      "ok": true
-    },
-    {
-      "id": "runeCorrespondence",
       "index": 1,
       "ok": true
     },

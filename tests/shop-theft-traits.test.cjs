@@ -15,7 +15,7 @@ player.stats.agi=10;player.traits=[];assert.equal(shopTheftChance(),.42);const b
 player.stats.agi=10;player.traits=['unnoticed','lucky'];assert(shopTheftChance()>baseline);player.traits=['shakyHands'];assert(shopTheftChance()<baseline);player.traits=[];
 const gold=player.gold,old=genuineCount('dryWood');Math.random=()=>0;
 renderShop();const toggle=$('shop').children.find(x=>x.textContent==='물건 훔치기');assert(toggle);toggle.fire('click');
-const target=$('shop').children.find(x=>x.textContent.startsWith(GOODS.dryWood.name+' · '));assert(target);target.fire('click');
+const target=$('shop').children.find(x=>x.textContent.startsWith(GOODS.dryWood.name+' / '));assert(target);target.fire('click');
 assert.equal(genuineCount('dryWood'),old+1);assert.equal(encounterShop.stock.length,1);assert.equal(player.gold,gold);assert(!battle);assert.equal(player.clockMinutes,5);assert(!lawRecord()?.wanted);
 const count=genuineCount('dryWood');assert.equal(attemptShopTheft('dryWood'),false);assert.equal(genuineCount('dryWood'),count);
 const saved=createGameSave();loadGameSave(JSON.stringify(saved));assert(shopTheftState().attempted);assert.equal(attemptShopTheft('dryWood'),false);

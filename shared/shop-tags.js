@@ -1,6 +1,6 @@
 'use strict';
 const ShopTagRules=(()=>{
- const tags=['무기','방어구','잡화','식재료','음식','술','약품','약재','서적','요리서','소재','금속소재','광물소재','목재','가죽소재','섬유소재','금속장비','목제장비','보석','장신구','의류','룬','밀수품','흡혈장비','소노','특수물품','화폐'];
+ const tags=['무기','방어구','잡화','식재료','음식','술','약품','약재','서적','요리서','소재','금속소재','광물소재','목재','가죽소재','섬유소재','금속장비','목제장비','보석','장신구','의류','밀수품','흡혈장비','소노','특수물품','화폐'];
  const metal=/iron|steel|copper|bronze|silver|gold|mithril|adamant|orich|dwarfAlloy|철|강철|구리|청동|은|금|미스릴|아다만|오리하르/;
  function infer(item={},id=''){
   const out=new Set(),add=t=>out.add(t),c=item.category||'',name=item.name||'',text=c+' '+name,m=item.material||item.defaultMaterial||'';
@@ -14,7 +14,6 @@ const ShopTagRules=(()=>{
   if(item.kind==='equipment'&&metal.test(m))add('금속장비');
   if(item.kind==='equipment'&&/wood|나무|목재/.test(m))add('목제장비');
   if(/보석/.test(c)){add('보석');if(item.kind==='equipment')add('장신구');}
-  if(item.runeStone||c==='룬석')add('룬');
   if(item.lifesteal>0)add('흡혈장비');if(item.ucus)add('소노');
   if(item.cookingGrade)add('요리서');
   if(item.abv!==undefined||c==='술')add('술');
@@ -37,7 +36,7 @@ const ShopTagRules=(()=>{
   if(item.uniqueKey?.startsWith('origin_')||item.questItem||item.storyItem||/^(towerTalent_|crackedWatch$|rustyKnife$|toothNecklace$|beastToothNecklace$|wornDice$|oldDebtBond$|splendidNecklace$|necronomicon$)/.test(id))add('특수물품');
   return [...out];
  }
- const policies={general:['잡화','식재료'],forge:['금속장비','목제장비','금속소재','광물소재','목재'],peddler:['잡화','무기','방어구','식재료','음식','술','약품','약재','서적','요리서','소재','보석','의류','장신구','룬'],bookstore:['서적'],weaponShop:['무기'],armorShop:['방어구'],runeForge:['룬','금속장비','목제장비'],jeweler:['보석','장신구'],vampireShop:['흡혈장비'],moriel:['*'],ucusSculptor:['소노'],apothecary:['약품','약재'],blackMarket:['밀수품','약품','잡화','무기','방어구','소재','보석'],inn:['음식','술','식재료','요리서'],tavern:['음식','술','식재료','요리서'],restaurant:['음식','술','식재료','요리서'],usedBooks:['서적'],wandering:['*']};
+ const policies={general:['잡화','식재료'],forge:['금속장비','목제장비','금속소재','광물소재','목재'],peddler:['잡화','무기','방어구','식재료','음식','술','약품','약재','서적','요리서','소재','보석','의류','장신구'],bookstore:['서적'],weaponShop:['무기'],armorShop:['방어구'],jeweler:['보석','장신구'],vampireShop:['흡혈장비'],moriel:['*'],ucusSculptor:['소노'],apothecary:['약품','약재'],blackMarket:['밀수품','약품','잡화','무기','방어구','소재','보석'],inn:['음식','술','식재료','요리서'],tavern:['음식','술','식재료','요리서'],restaurant:['음식','술','식재료','요리서'],usedBooks:['서적'],wandering:['*']};
  for(let grade=1;grade<=5;grade++)policies['clothier'+grade]=['의류'];
  function matches(itemTags,allowed){return Array.isArray(allowed)&&(allowed.includes('*')||allowed.some(t=>itemTags.some(v=>(v==='우쿠스'?'소노':v)===(t==='우쿠스'?'소노':t))));}
  return {tags,infer,policies,matches};

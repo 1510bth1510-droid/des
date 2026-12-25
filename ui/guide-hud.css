@@ -15,7 +15,7 @@ body.guide-ui #guide-board .guide-slot[hidden]{display:none!important;}
 #guide-board .guide-body :is(.body-health-label,.health-label){font-size:calc(2 * var(--hud-unit))!important;}
 #guide-board .guide-body .body-part{min-width:0;min-height:0;box-shadow:none!important;}
 #guide-board :is(.guide-spBar,.guide-mpBar,.guide-sanityBar,.guide-fatigueBar,.guide-xp){display:block;background:#251d20!important;}
-#guide-board :is(.guide-spBar,.guide-mpBar,.guide-sanityBar,.guide-fatigueBar,.guide-xp)::before{content:'';position:absolute;inset:0 auto 0 0;width:var(--filled);background-image:url('../assets/sheets/bars.webp');background-size:100% 700%;background-position:0 calc(var(--bar-row) * 100% / 6);image-rendering:pixelated;}
+#guide-board :is(.guide-spBar,.guide-mpBar,.guide-sanityBar,.guide-fatigueBar,.guide-xp)::before{content:'';position:absolute;inset:0 auto 0 0;width:var(--filled);background-image:url('../assets/sheets/bars.webp');background-size:auto 700%;background-repeat:repeat-x;background-position:0 calc(var(--bar-row) * 100% / 6);image-rendering:pixelated;}
 #guide-board :is(.guide-spText,.guide-mpText,.guide-sanityText,.guide-fatigueText){font-size:calc(1.8 * var(--hud-unit))!important;}
 #guide-board :is(.guide-equipment,.guide-inventory) img{position:absolute;left:0;top:0;width:50%;height:100%;}
 #guide-board :is(.guide-equipment,.guide-inventory) span{position:absolute;left:50%;width:50%;}
@@ -84,6 +84,6 @@ body #guide-board #choices .pixel-button-art,body #title-screen .menu .pixel-but
 body #library-scene-choices>button>.pixel-button-art{display:none!important;}
 
 /* The full original frame stays intact; a display clip exposes the scene under the paper. */
-body.guide-ui #guide-board::before{content:'';position:absolute;inset:0;pointer-events:none;background:url('../assets/sheets/frame.webp') 0 0/100% 100% no-repeat!important;clip-path:polygon(0 0,100% 0,100% 100%,calc(184 * var(--hud-unit)) 100%,calc(184 * var(--hud-unit)) calc(8 * var(--hud-unit)),calc(56 * var(--hud-unit)) calc(8 * var(--hud-unit)),calc(56 * var(--hud-unit)) 100%,0 100%);}
+body.guide-ui #guide-board::before{content:'';position:absolute;inset:0;pointer-events:none;background:url('../assets/sheets/frame.webp') 0 0/100% auto no-repeat!important;clip-path:polygon(0 0,100% 0,100% 100%,calc(184 * var(--hud-unit)) 100%,calc(184 * var(--hud-unit)) calc(8 * var(--hud-unit)),calc(56 * var(--hud-unit)) calc(8 * var(--hud-unit)),calc(56 * var(--hud-unit)) 100%,0 100%);}
 body.guide-ui.guide-mobile #guide-board::before{content:none!important;}
 #guide-board .guide-slot .coin-art{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;}

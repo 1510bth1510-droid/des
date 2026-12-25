@@ -6,5 +6,15 @@
   ],
   "verified": "All other IDs, numbers, effects, ingredient ratios and event gates match the prior version.",
   "authorizedIntroUpdate": "Concise labels and instruction text, residual-causality display name, shortened starting-item hints. Recursive comparison confirms only intro prose/choice labels, six hints and abandoned-background currency wording changed in content data.",
-  "authorizedShopTraitsUpdate": "Exactly five new selectable traits and editor folder entries were added. A structural comparison against the uploaded game confirms all existing content data remains identical."
+  "authorizedShopTraitsUpdate": "Exactly five new selectable traits and editor folder entries were added. A structural comparison against the uploaded game confirms all existing content data remains identical.",
+  "magic475": {
+    "mechanics": "d44e85ba103967469d94b06b83930af1ae1aeb2331f6381492666d89d046fbd7",
+    "changes": [
+      "475 school spells and individual books",
+      "spell conditions and costs in events",
+      "rune removal",
+      "blessedWater consumable"
+    ],
+    "beforeBlessedWater": "301d4d92a6c9ef4acca4ed0dd0168efe829811c9949ea706a02a54fef7ffeeb0"
+  }
 }

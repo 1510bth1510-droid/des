@@ -16,7 +16,6 @@ const EconomyModel=(()=>{
   if(/마도서|마법서/.test(c)||e.learnMagic)return 'magicBook';
   if(/무기술 교본/.test(c)||e.learnArt||e.learnArts)return 'martialBook';
   if(/교본|제작법|서적|요리책|지식/.test(c)||e.learnSmithing||e.learnRecipes)return 'book';
-  if(/룬석/.test(c))return 'rune';
   if(/물약|회복|재생|치료|자원 회복|확장 가방|신앙 장신구/.test(c))return 'magic';
   if(item.kind==='equipment')return /무기|방어|경갑/.test(c)||item.weaponType||item.materialArmor?'equipment':'handmade';
   if(/의복|속옷|홀스터|가방/.test(c))return 'handmade';
@@ -35,7 +34,6 @@ const EconomyModel=(()=>{
   if(k==='martialBook')return Math.max(100,100*rank**2,round(old*2));
   if(k==='book')return Math.max(40,40*rank**2,round(old*2));
   if(k==='magic')return Math.max(30*rank**2,round(old*2));
-  if(k==='rune')return Math.max(500*rank**3,round(old*2));
   if(k==='equipment')return Math.max(80,round(old*8));
   if(k==='handmade')return Math.max(2,round(old*3));
   if(k==='luxury')return Math.max(200,round(old*3));
@@ -64,13 +62,12 @@ const EconomyModel=(()=>{
   done.clear();for(const id of Object.keys(G))recipePrice(id);
   for(const[id,v]of Object.entries(G))if(v.biologicalSpecimen){const profile=data.settings.evolution?.profiles[v.biologicalSpecimen];if(profile)v.price=Math.ceil((profile.materialIds||[]).reduce((n,k)=>n+(G[k]?.price||0),0)*1.1+30);}
   function walk(value,path=[]){if(!value||typeof value!=='object')return;for(const[k,v]of Object.entries(value)){
-   if(k==='gold'&&Number.isFinite(v))value[k]=round(v*2);
+   if(k==='gold'&&Number.isFinite(v))value[k]=Math.sign(v)*round(Math.abs(v)*2);
    else if(k==='gold'&&v&&typeof v==='object'){for(const bound of ['min','max','eq'])if(Number.isFinite(v[bound]))v[bound]=round(v[bound]*2);}
    else if(k==='cash'&&Number.isFinite(v))value[k]=round(v*8);
    else if(v&&typeof v==='object')walk(v,[...path,k]);
   }}walk(data.tables);
   for(const[id,b]of Object.entries(data.tables.backgrounds))b.gold={abandoned:0,common:0,wealthy:300,baron:1500,viscount:2200,count:3500,marquis:6000,duke:10000,royal:20000,unknown:0}[id]??b.gold;
-  data.settings.runes.npcBaseCost=600;data.settings.runes.selfBaseCost=200;
   data.settings.foodLife.staffWage=rates.unskilledDay;
   for(const b of Object.values(data.settings.foodLife.businesses))b.dailyCost*=10;
   for(const key of Object.keys(data.settings.chef.restaurantPrices))data.settings.chef.restaurantPrices[key]*=10;

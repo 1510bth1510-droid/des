@@ -72,7 +72,7 @@ game().run(`
 `);
 
 game().run(`
-  player.stats.up=30;testSetMoney(500);
+  player.stats.up=30;testSetMoney(500);const climate=weatherAt;weatherAt=(...args)=>({...climate(...args),temperature:20,windSpeed:0,humidity:55});
   recordCrime('bounty');
   assert.equal(lawRecord().bounty,150);
   assert.equal(lawRecord().fine,300);
@@ -86,7 +86,7 @@ game().run(`
   player.inventory={...testCoinBag(),travelBread:1};player.equipped=['weapon_longsword'];
   startBattle('gatekeeper');damagePart(battle.actors[0],'torso',9999);battleResult();
   assert.equal(player.body.parts.torso.hp,1);assert(!player.dead && player.prison);
-  assert(!Object.keys(player.inventory).length && !player.equipped.length);if(player.prison?.escort){const randomBefore=Math.random;Math.random=()=>.6;while(player.prison?.escort)advancePrisonEscort();Math.random=randomBefore;}
+  assert(!Object.keys(player.inventory).length && !player.equipped.length);if(player.prison?.escort){const randomBefore=Math.random;Math.random=()=>.6;for(let steps=player.prison.escort.remaining+1;player.prison?.escort&&steps>0;steps--)advancePrisonEscort();assert(!player.prison?.escort,JSON.stringify([player.deathReason,currentEvent,player.dead,player.prison?.escort,!!battle]));Math.random=randomBefore;}
   assert.equal(player.prison.releaseAt-player.elapsedHours,240);
   developer.enabled=true;assert(devRestore(devCapture()));
   assert(player.prison.stash.inventory.travelBread===1);

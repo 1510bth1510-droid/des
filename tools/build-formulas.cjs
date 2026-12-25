@@ -11,7 +11,7 @@ const formulas=[
  ['수인 계열과 혼혈','systems/content-runtime.js','raceInfo','일반·아종·혼혈을 통합 정의합니다. 재료 종족 목록이 일치하는 혼혈을 찾고, 아종이 있으면 부모 대신 아종 stats를 사용합니다.'],
  ['이벤트 최소 전투력','systems/events.js','encounterMinimumPower','등장 몹 포인트 합계 × 전체 배율 × 이벤트 배율. 올림. 전투력 상한 없음.'],
  ['전열·후열 공격','systems/attack-range.js','attackReachable','전열 공격은 전열에서만 사용할 수 있습니다. 적 전열이 비면 적 후열에도 닿습니다. 전열·후열 공격은 어느 열에서든 사용할 수 있습니다.'],
- ['피해·회피·방어','systems/combat.js','doAction','무기별 위력·능력치 계수·소재 효과를 계산합니다. 흑요석은 능력치 계수를 쓰지 않습니다. 부위 회피율에 민첩 차이를 더하고 명중 룬 보정을 차감합니다. 방어와 패링은 기술별 성능을 따릅니다.'],
+ ['피해·회피·방어','systems/combat.js','doAction','무기별 위력·능력치 계수·소재 효과를 계산합니다. 흑요석은 능력치 계수를 쓰지 않습니다. 부위 회피율에 민첩 차이를 더하고 명중 보정을 적용합니다. 방어와 패링은 기술별 성능을 따릅니다.'],
  ['치명타','systems/combat.js','criticalChance','명중마다 기본 1%에 기술 1당 0.08%p를 더합니다. 일반 최대 12%, 치명타형 선수는 추가 4.5%p와 최대 18%를 적용합니다. 치명타 피해는 1.5배입니다.'],
  ['달력','systems/clock.js','timeInfo','하루 24시간, 한 달 10일, 일 년 120일입니다.'],
  ['행동력·턴 효과','systems/combat.js','beginRound','턴마다 행동력 25+민첩×4+기술 추가. 최대100+민첩×15. 스택당 apGainAdd를 더한 뒤 apGainMultiplier와 apGainPercent를 적용합니다. 대기는 기존 행동력을 보존합니다.'],
@@ -26,8 +26,7 @@ const formulas=[
  ['상태이상 스탯 효과','systems/status-effects.js','modifyStatusStats','가감 보정×스택 수를 더한 후, 배율을 스택 수만큼 거듭제곱해 곱하고 내림합니다.'],
  ['새 전투 상태 효과','systems/status-effects.js','tickCustomBattleStatuses','매 턴 damagePerTurn×스택만큼 부위 피해, resourcePerTurn×스택만큼 자원 증감.'],
  ['새 일반 상태의 주기 효과','systems/status-effects.js','tickCustomWorldStatuses','periodHours마다 statPerPeriod·resourcePerPeriod·damagePerPeriod·randomStatLoss를 스택 수만큼 적용합니다.']
- ,['룬 각인 비용','systems/runes.js','runePrice','NPC 의뢰: 600×(6−등급)²동화. 직접 각인: 200×(6−등급)²동화. 설정에서 비용 변경 가능.']
- ,['상점 희귀도·수요','systems/runes.js','shopSupplyChance','제공 확률×희귀도 배율÷수요 배율. 세계 유일 물품은 소유·예약 기록을 추가 확인합니다.']
+ ,['상점 희귀도·수요','systems/item-helpers.js','shopSupplyChance','제공 확률×희귀도 배율÷수요 배율. 세계 유일 물품은 소유·예약 기록을 추가 확인합니다.']
 ,['소재별 장비 계산','systems/material-model.js','materialEquipment','기준 장비의 위력·방어·패링·보너스에 공통 소재 계수를 적용합니다. 흑요석은 고정 위력을 사용합니다.']
 ,['생물 소재 품질','systems/material-model.js','buildHarvestMaterial','처치 개체의 힘·방어·체력과 지능·마나·마력, 특성·면역·저항으로 품질과 특수 효과를 계산합니다.']
 ,['재료의 장비 크기 제한','systems/material-model.js','materialFitsEquipment','가죽·모피·비늘·뼈는 원재료 크기까지, 이빨은 원재료보다 한 단계 작은 장비까지. 소형이 최저이며 초대형 가죽은 모든 장비 크기를 지원합니다.']
