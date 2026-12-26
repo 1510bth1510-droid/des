@@ -13,7 +13,13 @@ const TitleCalendar=(()=>{
  function readScene(){try{const saved=JSON.parse(localStorage.getItem(sceneKey)||'null');if(!saved||typeof saved!=='object')return;for(const id of Array.isArray(saved.discovered)?saved.discovered:[])if(Object.hasOwn(sceneNames,id))discovered.add(id);if(Number.isInteger(saved.year)&&saved.year>=-9999&&saved.year<=theaterYear)year=saved.year;else year=1487;band=classify(year);background=band;discovered.add(band);numbersHidden=band!=='library';}catch{}}
  function saveScene(){try{localStorage.setItem(sceneKey,JSON.stringify({year:band==='theater'?committedYear:1487,discovered:[...discovered],numbersHidden:band==='theater'}));}catch{}}
  function refreshPicker(){if(!picker)return;picker.replaceChildren();for(const id of Object.keys(sceneNames)){if(!discovered.has(id))continue;const b=document.createElement('button');b.type='button';b.textContent=sceneNames[id];b.setAttribute('aria-pressed',String(id===band));b.addEventListener('click',()=>selectBackground(id));picker.append(b);}}
- function selectBackground(id){if(!Object.hasOwn(sceneNames,id)||!discovered.has(id))return false;if(id===band){numbersHidden=id!=='library';render();if(picker)picker.hidden=true;if(switcher)switcher.setAttribute('aria-expanded','false');return true;}stop();year=classify(year)===id?year:({library:1487,ruins:-1,theater:theaterYear}[id]);committedYear=year;band=id;numbersHidden=id!=='library';setBackground(id);render();syncTitle();saveScene();refreshPicker();if(picker)picker.hidden=true;if(switcher)switcher.setAttribute('aria-expanded','false');return true;}
+ function selectBackground(id){
+  if(!Object.hasOwn(sceneNames,id)||!discovered.has(id))return false;
+  if(picker)picker.hidden=true;
+  if(switcher)switcher.setAttribute('aria-expanded','false');
+  if(id!==band)setYear(classify(year)===id?year:({library:1487,ruins:-1,theater:theaterYear}[id]));
+  return true;
+ }
  readScene();committedYear=year;
  function asset(n){return images[n];}
  function setBackground(name){numbersHidden=name!=='library';background=name;discovered.add(name);const file=(name==='ruins'?'theater_ruins':name)+'.png';if(backdrop){backdrop.src=TITLE_CALENDAR_IMAGES[file];backdrop.dataset.file=file;}document.body.dataset.titleEra=name;saveScene();refreshPicker();}
@@ -33,7 +39,18 @@ const TitleCalendar=(()=>{
  function calendarLayers(){if(numbersHidden)return [];const n=Math.abs(year).toString().padStart(4,'0');return ['library_calender.png',...(year<0?['library_calender_minus.png']:[]),...Array.from(n,(v,i)=>`library_calender_${v}_${i+1}.png`).filter(name=>TITLE_CALENDAR_IMAGES[name])];}
  function render(){if(!art)return;art.replaceChildren();for(const name of calendarLayers()){const img=document.createElement('img');img.src=TITLE_CALENDAR_IMAGES[name];img.alt='';art.append(img);}hit.setAttribute('aria-valuenow',String(year));hit.setAttribute('aria-valuetext',year+'년');layout();}
  function stop(){generation++;if(animation)cancelAnimationFrame(animation);if(timer)clearTimeout(timer);animation=timer=0;if(layer){const gl=layer.getContext('webgl');gl?.getExtension('WEBGL_lose_context')?.loseContext();layer.remove();layer=null;}}
- function setYear(value){const next=clampYear(value),nextBand=classify(next),changed=nextBand!==band;year=committedYear=next;render();syncTitle();if(!changed){saveScene();return;}band=nextBand;numbersHidden=nextBand!=='library';render();saveScene();stop();if(nextBand==='ruins')transition();else setBackground(nextBand);}
+ function setYear(value){
+  year=committedYear=clampYear(value);
+  const nextBand=classify(year),changed=nextBand!==band;
+  if(changed){
+   stop();
+   band=nextBand;
+   setBackground(band);
+  }else saveScene();
+  render();
+  syncTitle();
+  if(changed&&band!=='library')playGlitch();
+ }
  // Rasterize the visible title DOM into an origin-clean framebuffer. The shader samples UI pixels too.
  function capture(){const c=document.createElement('canvas'),w=window.innerWidth,h=window.innerHeight;c.width=w;c.height=h;const ctx=c.getContext('2d');ctx.imageSmoothingEnabled=false;ctx.fillStyle='#101827';ctx.fillRect(0,0,w,h);
   const cover=img=>{
@@ -61,7 +78,7 @@ const TitleCalendar=(()=>{
  vec2 cell=floor(p*vec2(28.,19.));float block=step(.91,hash(cell+tick));p+=power*block*vec2((hash(cell+7.)-.5)*rangeAmount,(hash(cell+3.)-.5)*rangeAmount*.35);p=clamp(p,vec2(0.),vec2(1.));
  float rgb=power*rangeAmount*(.025+.065*hash(vec2(tick,9.)));vec3 col=vec3(texture2D(screen,clamp(p+vec2(rgb,0.),0.,1.)).r,texture2D(screen,p).g,texture2D(screen,clamp(p-vec2(rgb,.002*power),0.,1.)).b);
  float damage=power*step(.76,hash(cell+tick+39.));col=mix(col,1.-col,damage*.8);col=mix(col,col.brg,damage);col=mix(col,floor(col*4.)/4.,power*.55);gl_FragColor=vec4(col,1.);}`;
- function transition(){setBackground('ruins');const token=generation;const finish=()=>{if(token!==generation)return;stop();if(band==='ruins')setBackground('ruins');};
+ function playGlitch(){const token=generation;const finish=()=>{if(token===generation)stop();};
   timer=setTimeout(finish,Math.max(.1,config.duration)*1000);
   try{layer=document.createElement('canvas');layer.id='calendar-glitch';layer.setAttribute('aria-hidden','true');layer.width=window.innerWidth;layer.height=window.innerHeight;const gl=layer.getContext('webgl',{alpha:false,antialias:false});if(!gl)throw Error('WebGL unavailable');
    const compile=(type,source)=>{const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;};

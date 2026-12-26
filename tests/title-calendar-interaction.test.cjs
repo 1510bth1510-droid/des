@@ -5,7 +5,15 @@ g.hit.fire('pointerdown',{button:0,pointerId:1,clientX:1500,preventDefault});g.h
 assert(g.run('TitleCalendar.year')<0);assert.equal(g.bg.dataset.file,'library.png');assert.equal(g.nodes['game-title'].textContent,'디스토르티오');assert.equal(g.state.uploads,0);
 g.hit.fire('pointerup',{pointerId:1});assert.equal(g.bg.dataset.file,'theater_ruins.png');assert.equal(g.nodes['game-title'].textContent,'?');assert.equal(g.art.children.length,0);assert.equal(g.state.uploads,1);g.frames();assert(g.state.draws>0);g.advance(3000);assert(!g.body.children.some(x=>x.id==='calendar-glitch'&&!x.removed));
 g.run('TitleCalendar.setYear(-4999)');assert.equal(g.bg.dataset.file,'theater_ruins.png');
+const beforeTheater=g.state.uploads,drawsBeforeTheater=g.state.draws;
 g.run('TitleCalendar.setYear(-5000)');assert.equal(g.bg.dataset.file,'theater.png');assert.equal(g.nodes['game-title'].textContent,'페르페투아');
-g.frames();g.frames();g.advance(0);assert.deepEqual(g.state.alerts,[]);assert.equal(g.state.closed,0);assert.equal(g.state.redirect,null);
+assert.equal(g.state.uploads,beforeTheater+1);g.frames();assert(g.state.draws>drawsBeforeTheater);
+g.advance(3000);assert.equal(g.bg.dataset.file,'theater.png');assert(!g.body.children.some(x=>x.id==='calendar-glitch'&&!x.removed));
+assert.deepEqual(g.state.alerts,[]);assert.equal(g.state.closed,0);assert.equal(g.state.redirect,null);
+g.run("TitleCalendar.selectBackground('library')");
 g.switcher.fire('click');assert.equal(g.picker.hidden,false);
+const beforePicker=g.state.uploads;
+g.picker.children.find(button=>button.textContent==='극장').fire('click');
+assert.equal(g.picker.hidden,true);assert.equal(g.bg.dataset.file,'theater.png');assert.equal(g.state.uploads,beforePicker+1);
+g.run("TitleCalendar.selectBackground('theater')");assert.equal(g.state.uploads,beforePicker+1);
 console.log('PASS: calendar drag, glitch transition, and silent theater entry with working background picker');
